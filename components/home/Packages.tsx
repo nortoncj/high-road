@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import styles from "./Packages.module.css";
 
-/** Three fixed-price tiers. The switch adds the optional care plan line to each card. */
+/** Three tiers, each priced up to a ceiling. The switch adds the optional care plan line to each card. */
 export function Packages() {
   const [care, setCare] = useState(false);
 
@@ -44,6 +44,7 @@ export function Packages() {
                 {tier.badge ? <span className={styles.badge}>{tier.badge}</span> : null}
               </div>
               <p className={styles.price}>
+                <span className={styles.priceNote}>{packages.upTo} </span>
                 {tier.price}
                 <span className={styles.priceNote}> {tier.priceNote}</span>
               </p>

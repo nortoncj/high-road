@@ -45,14 +45,20 @@ export const book = {
     heading: "Rather write it out?",
     body: "Tell me a little about your business and what's not working. I'll reply by email, usually the same day.",
     // Submits through submitLead (components/contact/actions.ts), the same as /contact.
+    // One question per step, in this order. Opening on the problem gets people invested before
+    // asking who they are. Everything is still sent in one submit at the end.
+    progress: (n: number, total: number) => `Step ${n} of ${total}`,
+    next: "Next",
+    back: "Back",
+    replyHeading: "Where should I reply?",
     fields: {
-      name: { label: "Your name", placeholder: "Dana Ruiz" },
+      name: { label: "What's your name?", placeholder: "Dana Ruiz" },
       email: { label: "Email", placeholder: "dana@ruizheating.com" },
       phone: { label: "Phone", placeholder: "(555) 555-0142", hint: "Optional. Only if you'd rather I call." },
-      website: { label: "Current website", placeholder: "ruizheating.com", hint: "Optional. Leave blank if you don't have one yet." },
+      website: { label: "Do you have a website?", placeholder: "ruizheating.com", hint: "Optional. Leave blank if you don't have one yet." },
       message: { label: "What's going on?", placeholder: "We get calls but the website form never sends anything..." },
     },
-    submit: "Send my message",
+    submit: "Send message",
     sending: "Sending",
     privacy: "I'll only use this to reply to you. No newsletters, no list.",
   },

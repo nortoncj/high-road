@@ -24,7 +24,7 @@ const whileYouWait: { heading: string; links: LinkCard[] } = {
   heading: "While you wait",
   links: [
     { label: "See my work", body: "Real sites for real local businesses.", href: "/work" },
-    { label: "See pricing", body: "Three fixed prices, no surprise invoices.", href: "/pricing" },
+    { label: "See pricing", body: "Three tiers, quoted before I start.", href: "/pricing" },
     { label: "About me", body: "The person who'll answer when you call.", href: "/about" },
   ],
 };

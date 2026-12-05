@@ -27,7 +27,7 @@ export const localSeo: Service = {
     intro:
       "When a pipe bursts, nobody scrolls to page two. I get your business on the map looking open, active and trusted, so the call comes to you instead of a lead site.",
     badge: "Included in Grow and Run",
-    reassurances: ["Free 15 minute call", "Fixed prices, no surprise invoices", "No ranking promises I can't keep"],
+    reassurances: ["Free 15 minute call", "Quoted up front, no surprise invoices", "No ranking promises I can't keep"],
   },
   pains: {
     heading: "Great work doesn't help if nobody can find you.",

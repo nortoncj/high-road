@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
   output: "standalone",
   experimental: {
     agentFeedback: true,
+    agentUpgrade: "security",
     inlineCss:true,
     // Two root layouts ((frontend) and (admin)) need app/global-not-found.tsx for unmatched URLs.
     globalNotFound: true,

@@ -23,15 +23,15 @@ export function PayMonthly() {
 
           <div className={styles.tableWrap}>
             <table className={styles.table}>
-              <caption className="visually-hidden">Package prices, paid once or monthly</caption>
+              <caption className="visually-hidden">Package prices, paid monthly or once up front</caption>
               <thead>
                 <tr>
                   <th scope="col">{payMonthly.columns.pkg}</th>
                   <th scope="col" className={styles.num}>
-                    {payMonthly.columns.once}
+                    {payMonthly.columns.monthly}
                   </th>
                   <th scope="col" className={styles.num}>
-                    {payMonthly.columns.monthly}
+                    {payMonthly.columns.once}
                   </th>
                 </tr>
               </thead>
@@ -39,11 +39,11 @@ export function PayMonthly() {
                 {packages.items.map((p) => (
                   <tr key={p.id}>
                     <th scope="row">{p.name}</th>
-                    <td className={styles.num}>{usd(p.once)}</td>
                     <td className={styles.num}>
                       {usd(p.monthly)}
                       <span className={styles.per}>/mo</span>
                     </td>
+                    <td className={styles.num}>{usd(p.once)}</td>
                   </tr>
                 ))}
               </tbody>

@@ -99,7 +99,7 @@ export const site = {
   oneLiner:
     "Websites for service businesses that answer the phone, book the job and help you hire.",
   altOneLiner:
-    "Fast, phone-first websites for HVAC, plumbing, roofing, cleaning and home care businesses. Leads that come straight to you, after-hours booking, and a hiring page. Fixed prices.",
+    "Fast, phone-first websites for HVAC, plumbing, roofing, cleaning and home care businesses. Leads that come straight to you, after-hours booking, and a hiring page. Tiered prices, quoted up front.",
   phone: "727-808-9853",
   phoneHref: "tel:+17278089853", // TODO: real number, digits only
   email: "chris@webtechninjas.com",
@@ -133,7 +133,7 @@ export const hero = {
   secondaryCta: { label: "See how it works", href: "#how" },
   reassurances: [
     "Free 15-minute call",
-    "Fixed price before work starts",
+    "Price agreed before work starts",
     "Built for phones",
   ],
   pickerLabel: "BUILT FOR",
@@ -312,7 +312,7 @@ export const processSection = {
       checklist: [
         "Website and mobile experience reviewed",
         "Google Business Profile reviewed",
-        "Scope and fixed price agreed upfront",
+        "Scope and price agreed upfront",
       ],
     },
     {
@@ -457,25 +457,35 @@ export const recentWork = {
   ] satisfies Project[],
 };
 
+// Same math as content/pricing.ts, which imports this file and so can't be imported back.
+// Monthly leads, the one-time price follows with what it saves.
+const tierPrice = (once: number, multiplier: number) => {
+  const monthly = Math.round((once * multiplier) / 12);
+  return {
+    price: `$${monthly}/mo`,
+    priceNote: `for the first year, no money down. Or up to $${Math.round(once).toLocaleString("en-US")} one time, save $${Math.round(monthly * 12 - once)}.`,
+  };
+};
+
 export const packages = {
   eyebrow: "Straightforward pricing",
   heading: "Choose the right starting point.",
   careToggle: "Add ongoing website care",
+  upTo: "Up to",
 
   careLine:
     "+ Care plan: hosting, updates, backups, security monitoring, and monthly reporting. $79/mo",
 
   careOnNote: "Care plan selected. Cancel any time.",
-  careOffNote: "One-time project pricing. The care plan is optional.",
+  careOffNote: "Each price is the most that tier costs. Your quote can come in lower. The care plan is optional.",
   budgetNote:
     "Working with a smaller budget? Tell me what you've got and I'll tell you exactly what it buys. No pressure to upgrade.",
-  tiers: [
+  tiers: <Tier[]>[
     {
       name: "Launch",
       blurb:
         "A professional website that gives customers a better way to reach you.",
-      price: `\$${site.priceFloor.toLocaleString("en-US")}`,
-      priceNote: `one time, or $${Math.round((site.priceFloor * 1.192) / 12)}/mo for 12 months`,
+      ...tierPrice(site.priceFloor, 1.192),
       features: [
         "Up to 5 pages, built for phones first",
         "Click-to-call on every page",
@@ -488,8 +498,7 @@ export const packages = {
     {
       name: "Grow",
       blurb: "A complete local presence built to turn searches into inquiries.",
-      price: `$${Math.round(site.priceFloor / 0.6).toLocaleString("en-US")}`,
-      priceNote: `one time, or $${Math.round((site.priceFloor * 1.1952) / 0.6 / 12)}/mo for 12 months`,
+      ...tierPrice(site.priceFloor / 0.6, 1.1952),
       featured: true,
       badge: "Most popular",
       features: [
@@ -506,8 +515,7 @@ export const packages = {
       blurb:
         "For businesses ready to connect their website to more of their operation.",
       // price: "$4,500",
-      price: `$${Math.round(site.priceFloor / 0.6 / 0.55555).toLocaleString("en-US")}`,
-      priceNote: `one time, or $${Math.round((site.priceFloor * 1.064) / 0.6 / 0.55555 / 12)}/mo for 12 months`,
+      ...tierPrice(site.priceFloor / 0.6 / 0.55555, 1.064),
       features: [
         "Everything in Grow, up to 15 pages",
         "Lead dashboard to track every call and form",
@@ -516,7 +524,7 @@ export const packages = {
       ],
       cta: "Start with Run",
     },
-  ] satisfies Tier[],
+  ],
 };
 
 export const faq = {

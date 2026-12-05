@@ -12,21 +12,21 @@ export const websiteDesign: Service = {
   title: "A website that makes your phone ring",
   summary: "A fast, good-looking site built for phones and written to get calls, not just compliments.",
   highlights: ["Built for phones first", "Click-to-call on every page", "You approve every word"],
-  price: `From ${price.launch}`,
+  price: `From ${price.from}`,
   image: {
     src: serviceWebsites,
     alt: "Landscaping business owner smiling at a tablet on the tailgate of his truck",
   },
   meta: {
     title: "Website design for local businesses",
-    description: `Fast, phone-first websites for local businesses that live on calls, bookings and form leads. Click-to-call on every page, copy written for you, fixed prices from ${price.launch}.`,
+    description: `Fast, phone-first websites for local businesses that live on calls, bookings and form leads. Click-to-call on every page, copy written for you, tiered pricing from ${price.from}.`,
   },
   hero: {
     eyebrow: "Website design for local businesses",
     intro:
       "If you make money when someone calls, books or fills out a form, I build the site that gets them to do it, then texts you the second they do.",
-    badge: `Fixed price from ${price.launch}`,
-    reassurances: ["Free 15 minute call", "Fixed prices, no surprise invoices", "No tech talk"],
+    badge: `As low as ${price.from}`,
+    reassurances: ["Free 15 minute call", "Quoted up front, no surprise invoices", "No tech talk"],
   },
   pains: {
     heading: "Most small business websites lose customers in the same three places.",
@@ -111,14 +111,14 @@ export const websiteDesign: Service = {
     ],
   },
   pricing: {
-    heading: "Three fixed prices",
-    body: "You know the price before I start, you see every page before it goes live, and you own the site when we're done.",
+    heading: "Three tiers. Pay for what you need.",
+    body: "Each price is the most that tier costs. I quote your site before I start, so it can come in under the tier but never over. You see every page before it goes live, and you own the site when we're done.",
     lines: [
       { label: "Launch", price: price.launch, note: "Up to 5 pages, click-to-call and a contact form that lands in your inbox" },
       { label: "Grow", price: price.grow, note: "Up to 10 pages, copy written for you, booking with text alerts, Google set up" },
       { label: "Run", price: price.run, note: "Up to 15 pages, a lead dashboard and 2 custom automations" },
     ],
-    note: "Or pay monthly over 12 months, with no money down.",
+    note: `Monthly prices cover your first year, with no money down. Or pay once up front and save: up to ${price.launchOnce}, ${price.growOnce} or ${price.runOnce}.`,
   },
   faqs: [
     {

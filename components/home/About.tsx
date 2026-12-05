@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { TbMail, TbMapPin, TbPhone } from "react-icons/tb";
 import { about, site } from "@/content/home";
+import { lowestMonthly, usd } from "@/content/pricing";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import styles from "./About.module.css";
@@ -29,8 +30,8 @@ export function About() {
             </Button>
           </div>
           <p className={styles.fine}>
-            Website packages start at{" $"}
-            <span className={styles.price}>{site.priceFloor}</span>.
+            Websites start as low as{" "}
+            <span className={styles.price}>{usd(lowestMonthly)}</span> a month.
           </p>
         </div>
 

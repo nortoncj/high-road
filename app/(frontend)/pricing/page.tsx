@@ -29,6 +29,20 @@ const offer = (name: string, price: number, description?: string, monthly = fals
     : {}),
 });
 
+// Packages are tiers, so they carry the most they cost instead of a set price.
+const tierOffer = (name: string, maxPrice: number, description?: string, monthly = false) => ({
+  "@type": "Offer",
+  name,
+  ...(description ? { description } : {}),
+  priceCurrency: "USD",
+  priceSpecification: {
+    "@type": monthly ? "UnitPriceSpecification" : "PriceSpecification",
+    maxPrice: Math.round(maxPrice),
+    priceCurrency: "USD",
+    ...(monthly ? { unitCode: "MON" } : {}),
+  },
+});
+
 // Real prices from content/pricing.ts, so search and AI answers quote you correctly.
 const jsonLd = [
   {
@@ -41,8 +55,8 @@ const jsonLd = [
       "@type": "OfferCatalog",
       name: "Website packages and care plans",
       itemListElement: [
-        ...packages.items.map((p) => offer(`${p.name} website package`, p.once, p.blurb)),
-        ...packages.items.map((p) => offer(`${p.name}, paid monthly for ${p.months} months`, p.monthly, undefined, true)),
+        ...packages.items.map((p) => tierOffer(`${p.name} website package`, p.once, p.blurb)),
+        ...packages.items.map((p) => tierOffer(`${p.name}, paid monthly for the first year`, p.monthly, undefined, true)),
         ...care.plans.map((c) => offer(`${c.name} care plan`, c.price, undefined, true)),
         ...addOns.items.map((a) => offer(a.name, a.price)),
       ],

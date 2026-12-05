@@ -98,7 +98,7 @@ export const servicesFaq = {
     },
     {
       q: "How much does it cost?",
-      a: `Website packages start at ${price.launch}, care plans start at ${price.hosted}, and every price is on the pricing page. You'll know the exact price before I start.`,
+      a: `Websites start as low as ${price.from}, care plans start at ${price.hosted}, and every price is on the pricing page. Package prices are the most each tier costs, and you'll get an exact quote before I start.`,
     },
   ],
 };
@@ -111,7 +111,7 @@ export const servicesCta = {
   person: { name: about.name, line: "Answers his own phone", photo: about.photo },
   primaryCta: { label: "Book a free call", href: site.bookHref },
   secondaryCta: { label: "See pricing", href: "/pricing" },
-  fine: `Website packages start at ${price.launch}.`,
+  fine: `Websites start as low as ${price.from}.`,
 };
 
 /** Labels for the frame around every /services/<slug> page. Anything a service fills in wins. */

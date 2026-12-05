@@ -31,24 +31,33 @@ export const usd = (n: number) =>
 const monthlyPrice = (once: number, multiplier: number, months = 12) =>
   Math.round((once * multiplier) / months);
 
+/** What paying up front saves over a year of monthly payments. */
+export const savings = (p: Package) => Math.round(p.monthly * p.months - p.once);
+
+// Launch paid monthly is the lowest price there is. Copy across the site leads with it.
+export const lowestMonthly = monthlyPrice(site.priceFloor, 1.192);
+
 export const hero = {
   eyebrow: "Pricing",
-  headline: "Three fixed prices. No surprise invoices.",
-  body: "You know the price before I start. You see every page before it goes live. And you own the site when we're done.",
+  headline: "Three tiers. You only pay for what you need.",
+  body: `Each price is the most a tier costs, not a fixed price. I quote your site before I start, so it can come in under the tier but never over it. Websites start as low as ${usd(lowestMonthly)} a month.`,
   cta: { label: "Book a free call", href: site.bookHref },
-  reassurances: ["Pay once or pay monthly", "You own your site", "No contracts on care plans"],
+  reassurances: ["Pay monthly or up front", "You own your site", "No contracts on care plans"],
 };
 
 export const packages = {
   eyebrow: "Packages",
   heading: "Pick the one that fits where your business is now.",
-  toggle: { once: "Pay once", monthly: "Pay monthly" },
+  toggle: { monthly: "Pay monthly", once: "Pay up front" },
+  /** Chip on the up-front toggle, followed by the biggest saving across the packages. */
+  saveChip: "Save up to",
+  upTo: "Up to",
   items: [
     {
       id: "launch",
       name: "Launch",
       once: site.priceFloor,
-      monthly: monthlyPrice(site.priceFloor, 1.192),
+      monthly: lowestMonthly,
       months: 12,
       blurb: "Get a real site up, fast. For new businesses, or anyone who needs to look legit this month.",
       features: [
@@ -104,6 +113,9 @@ export const packages = {
 
 
 
+/** The most any package saves by paying up front. */
+export const maxSavings = Math.max(...packages.items.map(savings));
+
 /** Links each package CTA to the booking page with the package preselected. */
 export const packageHref = (id: Package["id"], billing: Billing) =>
   `${site.bookHref}?package=${id}&billing=${billing}`;
@@ -112,8 +124,8 @@ export const packageHref = (id: Package["id"], billing: Billing) =>
 export const payMonthly = {
   eyebrow: "Pay monthly",
   heading: "No money down.",
-  body: "Rather not drop it all at once? Spread any package over 12 months. The Handled care plan is included the whole time, and the site is 100% yours once the 12 months are done.",
-  columns: { pkg: "Package", once: "Pay once", monthly: "Pay monthly" },
+  body: "Rather not drop it all at once? Spread any package over your first year. The Handled care plan is included the whole time, and the site is 100% yours once the year is done.",
+  columns: { pkg: "Package", monthly: "Pay monthly, up to", once: "Pay up front, up to" },
 };
 
 const careRows: CareRow[] = [
@@ -140,7 +152,7 @@ export const care = {
 
 export const meta = {
   title: "Pricing",
-  description: `Fixed website prices for local businesses: Launch $${packages.items[0].once.toLocaleString("en-US")}, Grow $${packages.items[1].once.toLocaleString("en-US")}, Run $${packages.items[2].once.toLocaleString("en-US")}, or pay monthly over 12 months with no money down. Optional care plans from $${care.plans[0].price}/month.`,
+  description: `Tiered website pricing for local businesses, from ${usd(lowestMonthly)}/month for the first year with no money down. Or pay once up front: Launch up to ${usd(packages.items[0].once)}, Grow up to ${usd(packages.items[1].once)}, Run up to ${usd(packages.items[2].once)}. Optional care plans from ${usd(care.plans[0].price)}/month.`,
   path: "/pricing",
 };
 
@@ -182,12 +194,16 @@ export const faq = {
   heading: "Straight answers about money.",
   items: [
     {
+      q: "Why do your prices say \"up to\"?",
+      a: `Because not every site needs everything in a tier. Each price is the most that tier costs. After our call I quote what your site actually needs, so it can come in lower, and it never goes over. Websites start as low as ${usd(lowestMonthly)} a month.`,
+    },
+    {
       q: "Why don't you just charge $500 like the template guys?",
       a: "Because a $500 site is a template with your logo on it. You're paying for a site that's built to bring in leads, with copy that sells, alerts so you never miss one, and tracking so you know it's working.",
     },
     {
       q: "How do payments work?",
-      a: "Half up front to get on the schedule, half at launch. Run is split into three payments: 40% up front, 30% at the design approval and 30% at launch.",
+      a: "Pay monthly and there's no money down, just the monthly payment for your first year. Pay up front and it's a one-time cost: half to get on the schedule, half at launch. Run up front is split into three payments: 40% to start, 30% at the design approval and 30% at launch.",
     },
     {
       q: "What if I go over on revisions?",
@@ -199,7 +215,7 @@ export const faq = {
     },
     {
       q: "Do I own the website?",
-      a: "Yes. Your domain, your content and your photos are yours. On pay monthly, the site is fully yours once the 12 months are done.",
+      a: "Yes. Your domain, your content and your photos are yours. On pay monthly, the site is fully yours once the first year is done.",
     },
     {
       q: "Can I upgrade later?",

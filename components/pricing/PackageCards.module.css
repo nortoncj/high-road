@@ -45,7 +45,23 @@
   font-weight: 700;
   font-size: 15px;
   cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
   transition: color var(--dur-base) var(--ease-settle);
+}
+
+/* Small enough that the monthly price stays the headline. Stacks under the label on phones. */
+.saveChip {
+  padding: 1px 8px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  white-space: nowrap;
 }
 
 .toggleBtn[aria-pressed="true"] {
@@ -68,7 +84,7 @@
   transition: transform var(--dur-base) var(--ease-settle);
 }
 
-.toggleThumb[data-pos="monthly"] {
+.toggleThumb[data-pos="once"] {
   transform: translateX(100%);
 }
 
@@ -210,6 +226,11 @@
 }
 
 @media (min-width: 720px) {
+  .toggleBtn {
+    flex-direction: row;
+    gap: 8px;
+  }
+
   .card {
     padding: 32px;
   }

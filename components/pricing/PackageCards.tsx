@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import { TbCheck } from "react-icons/tb";
-import { packageHref, packages, usd, type Billing } from "@/content/pricing";
+import { maxSavings, packageHref, packages, savings, usd, type Billing } from "@/content/pricing";
 import { Button } from "@/components/ui/Button";
 import styles from "./PackageCards.module.css";
 
-/** The three packages, with a pay once / pay monthly switch that swaps every price at once. */
+/** The three packages, with a pay monthly / pay up front switch that swaps every price at once. Monthly leads. */
 export function PackageCards() {
-  const [billing, setBilling] = useState<Billing>("once");
+  const [billing, setBilling] = useState<Billing>("monthly");
 
   return (
     <section id="packages" className={styles.section} aria-labelledby="packages-heading">
@@ -18,7 +18,7 @@ export function PackageCards() {
             {packages.heading}
           </h2>
           <div className={styles.toggle} role="group" aria-label="Billing">
-            {(["once", "monthly"] as const).map((b) => (
+            {(["monthly", "once"] as const).map((b) => (
               <button
                 key={b}
                 type="button"
@@ -27,6 +27,11 @@ export function PackageCards() {
                 onClick={() => setBilling(b)}
               >
                 {packages.toggle[b]}
+                {b === "once" ? (
+                  <span className={styles.saveChip}>
+                    {packages.saveChip} {usd(maxSavings)}
+                  </span>
+                ) : null}
               </button>
             ))}
             <span className={styles.toggleThumb} data-pos={billing} aria-hidden="true" />
@@ -42,21 +47,23 @@ export function PackageCards() {
               </div>
 
               <div className={styles.priceBlock} aria-live="polite">
-                {billing === "once" ? (
+                {billing === "monthly" ? (
+                  <p key="monthly" className={styles.price}>
+                    <span className={styles.per}>{packages.upTo} </span>
+                    {usd(p.monthly)}
+                    <span className={styles.per}>/month for the first year</span>
+                  </p>
+                ) : (
                   <p key="once" className={styles.price}>
+                    <span className={styles.per}>{packages.upTo} </span>
                     {usd(p.once)}
                     <span className={styles.per}> one time</span>
                   </p>
-                ) : (
-                  <p key="monthly" className={styles.price}>
-                    {usd(p.monthly)}
-                    <span className={styles.per}>/month for {p.months} months</span>
-                  </p>
                 )}
                 <p className={styles.alt}>
-                  {billing === "once"
-                    ? `or ${usd(p.monthly)}/month for ${p.months} months`
-                    : `or ${usd(p.once)} once. Handled care plan included.`}
+                  {billing === "monthly"
+                    ? `No money down, Handled care plan included. Or pay up front: up to ${usd(p.once)} one time, save ${usd(savings(p))}.`
+                    : `Save ${usd(savings(p))} over paying monthly. Or up to ${usd(p.monthly)}/month for the first year, no money down.`}
                 </p>
               </div>
 
