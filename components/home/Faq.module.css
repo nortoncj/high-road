@@ -32,8 +32,129 @@
   color: var(--ink-muted);
 }
 
-.list {
+/* Jump links: one per group, colored like the group heading */
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.jumpLink {
+  --c: var(--brand-text);
+  --bg: var(--brand-tint);
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--c);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: filter var(--dur-quick) ease;
+}
+
+.jumpLink:hover {
+  filter: brightness(0.96);
+}
+
+.jumpLink svg {
+  font-size: 16px;
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.jumpLink[data-icon="tracking"],
+.group[data-icon="tracking"] {
+  --c: var(--accent-text);
+  --bg: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.jumpLink[data-icon="ownership"],
+.group[data-icon="ownership"] {
+  --c: var(--status-good);
+  --bg: color-mix(in srgb, var(--status-good) 14%, transparent);
+}
+
+.jumpLink[data-icon="working"],
+.group[data-icon="working"] {
+  --c: var(--ink-muted);
+  --bg: var(--surface-sunken);
+}
+
+.topicsLabel {
+  margin: 6px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* Home page: featured questions, then the link to /faq */
+.teaser {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  min-width: 0;
+}
+
+.teaser .list {
+  align-self: stretch;
   border-top: 1px solid var(--border);
+}
+
+.groups {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  min-width: 0;
+}
+
+.group {
+  --c: var(--brand-text);
+  --bg: var(--brand-tint);
+
+  scroll-margin-top: calc(var(--nav-height) + 16px);
+}
+
+.groupTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c);
+}
+
+.groupIcon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  color: var(--c);
+  font-size: 19px;
+}
+
+.list {
+  border-top: 2px solid var(--c);
 }
 
 .item {

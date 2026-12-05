@@ -557,40 +557,170 @@ export const packages = {
   ],
 };
 
+export type FaqGroup = {
+  id: string;
+  label: string;
+  /** Picks the group's icon in components/home/Faq.tsx */
+  icon: "seo" | "tracking" | "ownership" | "working";
+  /** featured: also shown in the short FAQ on the home page */
+  items: (Faq & { featured?: boolean })[];
+};
+
+// Every question lives on /faq, grouped, with FAQPage structured data (app/(frontend)/faq/page.tsx).
+// The home page shows only the ones marked featured, plus a link to the rest.
 export const faq = {
   eyebrow: "FAQ",
   heading: "Straight answers.",
-  body: "Here are a few things business owners usually want to know.",
-  items: [
+  body: "The questions owners ask me most. The full list covers Google, lead tracking, ownership and more.",
+  jumpLabel: "Jump to",
+  /** Home page link to /faq; {n} becomes the question count */
+  allLabel: "See all {n} questions",
+  topicsLabel: "Browse by topic",
+  href: "/faq",
+  groups: [
     {
-      q: "Who writes the content for my website?",
-      a: "It depends on the package. With Launch, you provide the information and I refine it. With Grow and Run, I write the website copy around your services, customers, and service areas.",
+      id: "faq-seo",
+      label: "Getting found on Google",
+      icon: "seo",
+      items: [
+        {
+          featured: true,
+          q: "Will my new website help me show up on Google?",
+          a: "That's what it's built for. It loads fast, works on phones, and is set up so Google can read what you do and where. On Grow and Run you also get a page for each service and each town you cover, which gives you more ways to show up close to home.",
+        },
+        {
+          q: "What's the difference between my website and my Google Business Profile?",
+          a: "Your Google Business Profile is your free listing on Google Maps, and it's often the first thing customers see. Your website is where they go to learn more and contact you. Google uses your site to understand your business, so the two work best together. Profile setup is included in Grow and Run, and is an add-on for Launch.",
+        },
+        {
+          q: "How long does it take to show up in local search?",
+          a: "It depends on your town and your competition. A verified Google Business Profile can start showing up quickly. New pages usually take a few months to settle in. I'll show you the numbers as they move.",
+        },
+        {
+          q: "Can you guarantee a #1 ranking?",
+          a: "No, and nobody honest can. What I can promise is a profile and site built the way Google and your customers expect, plus the numbers to show what's working.",
+        },
+        {
+          q: "Do I have to keep paying for SEO every month?",
+          a: "No. The local SEO setup is part of Grow and Run, not a monthly retainer. After launch, what matters most is keeping your profile active and getting reviews, and you'll get a review link that makes asking easy. If you want me watching the numbers, the Growth care plan adds a monthly report.",
+        },
+      ],
     },
     {
-      q: "What happens during the free call?",
-      a: "We'll spend 15 minutes reviewing your website, Google Business Profile, and how customers currently contact you. You'll leave with an honest assessment and recommendations, whether we work together or not.",
+      id: "faq-tracking",
+      label: "Tracking your leads",
+      icon: "tracking",
+      items: [
+        {
+          featured: true,
+          q: "How will I know where my leads come from?",
+          a: "Calls, forms and bookings from your site are tracked back to where the customer found you, like Google search, Maps, Facebook or a referral. On Run, every lead lands in one list you can check from your phone. The Growth care plan adds a monthly report in plain English: what came in, from where, and what I'd fix next.",
+        },
+        {
+          q: "Can you track phone calls, not just forms?",
+          a: "Yes. When someone taps your number on the website, it's counted along with where that visitor came from. Calls made straight from your Google Business Profile show up in the profile's own stats.",
+        },
+        {
+          q: "What happens if I miss a lead?",
+          a: "On Grow and Run, you get a text and an email the second a form or booking comes in, so you can call back while they're still looking. Every lead is saved before any alert goes out, so even if an email goes missing, the lead doesn't.",
+        },
+        {
+          q: "Do you track my visitors personally?",
+          a: "No. My visitor counter uses no cookies and stores nothing personal. It counts visits and where they came from, not who someone is. If you also want Google Analytics, I set it up so calls and forms count as wins.",
+        },
+        {
+          q: "Which package includes lead tracking?",
+          a: "Grow includes a booking or quote form with instant alerts, plus a launch report on your speed and search setup. Run adds the lead dashboard and two custom automations. The monthly report comes with the Growth care plan, and single automations can be added to any package.",
+        },
+      ],
     },
     {
-      q: "Do you guarantee a certain number of leads?",
-      a: "No. Results depend on factors like competition, demand, search visibility, and how quickly inquiries are handled. The goal is to build a stronger digital presence and make it easier for customers to contact your business.",
+      id: "faq-ownership",
+      label: "What you own",
+      icon: "ownership",
+      items: [
+        {
+          featured: true,
+          q: "Who owns my website, domain and content?",
+          a: "You do. Your domain is registered in your name, and your words and photos are yours. Pay up front and the site is yours at launch. Pay monthly and it's fully yours once the first year is paid.",
+        },
+        {
+          q: "Who owns my Google Business Profile and analytics?",
+          a: "You do. They're set up in your business's name, and I'm added as a manager while we work together. You can remove me any time.",
+        },
+        {
+          q: "Who owns my leads and customer data?",
+          a: "You do. Leads are stored in a private, secure database, and they're your records, not mine. If we ever part ways, I'll send you a full export.",
+        },
+        {
+          q: "What happens to my site if I stop working with you?",
+          a: "It stays yours. Hosted is the minimum care plan to stay on my hosting. If you'd rather not keep a plan, I'll move the site to a hosting account you own and hand over everything. If you're on pay monthly and leave before the first year is done, the remaining balance is due, and that's spelled out in plain English before we start.",
+        },
+        {
+          q: "Am I locked into a contract?",
+          a: "Care plans have no contract, so you can cancel any time. Pay monthly is a 12-month payment plan for the site itself. Pay up front and there's nothing ongoing unless you choose a care plan.",
+        },
+      ],
     },
     {
-      q: "Is the care plan required?",
-      a: "No. The care plan is optional. It covers ongoing hosting, updates, backups, security monitoring, and monthly reporting.",
+      id: "faq-working",
+      label: "Working together",
+      icon: "working",
+      items: [
+        {
+          q: "Who writes the content for my website?",
+          a: "It depends on the package. With Launch, you provide the information and I refine it. With Grow and Run, I write the website copy around your services, customers, and service areas.",
+        },
+        {
+          featured: true,
+          q: "What happens during the free call?",
+          a: "We'll spend 15 minutes reviewing your website, Google Business Profile, and how customers currently contact you. You'll leave with an honest assessment and recommendations, whether we work together or not.",
+        },
+        {
+          q: "Do you guarantee a certain number of leads?",
+          a: "No. Results depend on factors like competition, demand, search visibility, and how quickly inquiries are handled. The goal is to build a stronger digital presence and make it easier for customers to contact your business.",
+        },
+        {
+          featured: true,
+          q: "Is the care plan required?",
+          a: "Only if you want me to host your site, and then Hosted is the minimum. Otherwise I'll move it to a hosting account you own. Care plans cover hosting, updates, backups and security, and the bigger plans add edits and a monthly report.",
+        },
+        {
+          q: "How long does a website take to build?",
+          a: "About 2 weeks for Launch, 3 to 4 weeks for Grow and 5 to 6 weeks for Run, as long as photos and approvals come back on time. Your timeline is agreed before work begins.",
+        },
+        {
+          q: "Do you only work with one industry?",
+          a: "No. I work with local service businesses including HVAC, plumbing, electric, roofing, cleaning, home care, contractors, and other businesses that serve customers at their location.",
+        },
+        {
+          q: "Can my website connect to my existing business tools?",
+          a: "Yes. Depending on the project, websites can connect to booking tools, contact forms, notification systems, CRMs, and other business applications.",
+        },
+      ],
     },
-    {
-      q: "How long does a website take to build?",
-      a: "Timelines depend on the size of the project, the package you select, and how quickly we receive the required information and assets. Your timeline is agreed upon before work begins.",
-    },
-    {
-      q: "Do you only work with one industry?",
-      a: "No. I work with local service businesses including HVAC, plumbing, electric, roofing, cleaning, home care, contractors, and other businesses that serve customers at their location.",
-    },
-    {
-      q: "Can my website connect to my existing business tools?",
-      a: "Yes. Depending on the project, websites can connect to booking tools, contact forms, notification systems, CRMs, and other business applications.",
-    },
-  ] satisfies Faq[],
+  ] satisfies FaqGroup[],
+};
+
+export const faqPage = {
+  meta: {
+    title: "FAQ",
+    description:
+      "Straight answers about websites for local service businesses: showing up on Google, tracking your leads, who owns what, pricing and how we work together.",
+    path: "/faq",
+  },
+  hero: {
+    eyebrow: "FAQ",
+    headline: "Straight answers before you book.",
+    body: "Everything owners ask me about getting found on Google, tracking leads, owning their site and working together. Pick a topic or scroll.",
+  },
+  cta: {
+    eyebrow: "Still have a question?",
+    heading: "Ask me on a free 15 minute call",
+    body: "You'll get a straight answer from me, not a sales team, whether we work together or not.",
+    primaryCta: { label: "Book a free call", href: site.bookHref },
+    secondaryCta: { label: "See pricing", href: "/pricing" },
+  },
 };
 
 export const book = {

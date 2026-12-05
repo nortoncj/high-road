@@ -36,6 +36,9 @@ export function Footer() {
                 </li>
               ))}
               <li>
+                <Link href="/faq">FAQ</Link>
+              </li>
+              <li>
                 <Link href={site.bookHref}>Book a free call</Link>
               </li>
             </ul>

@@ -133,5 +133,9 @@ export const localSeo: Service = {
       q: "What about the lead sites I'm paying for now?",
       a: "Keep them while they pay off. The point is a way for customers to reach you directly, so over time you depend less on leads that get sold to four other companies.",
     },
+    {
+      q: "Who owns my Google Business Profile?",
+      a: "You do. It's set up in your business's name, and I'm added as a manager while we work together. You can remove me any time, and your reviews stay with your business.",
+    },
   ],
 };

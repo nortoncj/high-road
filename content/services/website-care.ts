@@ -98,7 +98,7 @@ export const websiteCare: Service = {
   },
   pricing: {
     heading: "Three care plans, cancel any time",
-    body: "Care plans are optional, and your site keeps running either way. They just mean you never have to think about it.",
+    body: "Hosted is the minimum to stay on my hosting. Rather not have a plan? I'll move your site to a hosting account you own. A plan just means you never have to think about it.",
     lines: [
       { label: "Hosted", price: price.hosted, note: "Hosting, SSL and daily backups" },
       { label: "Handled", price: price.handled, note: "Adds updates, security monitoring and 30 minutes of edits a month" },
@@ -111,7 +111,7 @@ export const websiteCare: Service = {
   faqs: [
     {
       q: "Do I need a care plan?",
-      a: "No. Care plans are optional, and your site keeps running either way. They just mean you never have to think about hosting, updates or backups.",
+      a: "Only if you want me to host your site, and then Hosted is the minimum. Otherwise I'll move it to a hosting account you own. A care plan just means you never have to think about hosting, updates or backups.",
     },
     {
       // TODO: confirm you take on care for sites you didn't build, or reword.

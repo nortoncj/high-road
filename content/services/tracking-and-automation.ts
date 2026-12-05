@@ -125,5 +125,9 @@ export const trackingAndAutomation: Service = {
       q: "Do you track people personally?",
       a: "No. The visitor counter I use stores no cookies and nothing personal. It counts visits and where they came from, not who someone is.",
     },
+    {
+      q: "Who owns my leads and data?",
+      a: "You do. Leads are stored in a private, secure database, and they're your records, not mine. If we ever part ways, I'll send you a full export.",
+    },
   ],
 };

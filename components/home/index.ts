@@ -9,6 +9,7 @@ export { RecentWork } from "./RecentWork";
 export { About } from "./About";
 export { Packages } from "./Packages";
 export { Faq } from "./Faq";
+export { FaqDirectory } from "./FaqGroups";
 export { BookCta } from "./BookCta";
 export { Footer } from "./Footer";
 export { MobileCtaBar } from "./MobileCtaBar";

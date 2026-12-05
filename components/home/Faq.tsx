@@ -1,12 +1,13 @@
-import { TbPlus } from "react-icons/tb";
 import { faq } from "@/content/home";
+import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { FaqList, FaqTopics } from "./FaqGroups";
 import styles from "./Faq.module.css";
 
-/**
- * Native <details> accordion: works without JavaScript and is crawlable.
- * The shared `name` makes it one-open-at-a-time in current browsers.
- */
+const featured = faq.groups.flatMap((g) => g.items.filter((i) => i.featured));
+const total = faq.groups.reduce((n, g) => n + g.items.length, 0);
+
+/** Home page FAQ: a handful of the most asked questions, then a link to the full list on /faq. */
 export function Faq() {
   return (
     <section id="faq" className={styles.section} aria-labelledby="faq-heading">
@@ -17,20 +18,15 @@ export function Faq() {
             {faq.heading}
           </h2>
           <p className={styles.lead}>{faq.body}</p>
+          <p className={styles.topicsLabel}>{faq.topicsLabel}</p>
+          <FaqTopics base={faq.href} label={faq.topicsLabel} />
         </header>
 
-        <div className={styles.list}>
-          {faq.items.map((item, i) => (
-            <details key={item.q} name="faq" className={styles.item} open={i === 0}>
-              <summary className={styles.q}>
-                <span>{item.q}</span>
-                <span className={styles.pm} aria-hidden="true">
-                  <TbPlus />
-                </span>
-              </summary>
-              <p className={styles.a}>{item.a}</p>
-            </details>
-          ))}
+        <div className={styles.teaser}>
+          <FaqList items={featured} openFirst />
+          <Button href={faq.href} variant="secondary" arrow className={styles.all}>
+            {faq.allLabel.replace("{n}", String(total))}
+          </Button>
         </div>
       </div>
     </section>

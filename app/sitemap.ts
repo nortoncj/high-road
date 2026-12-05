@@ -16,6 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/book",
     "/demo",
     "/pricing",
+    "/faq",
     "/privacy",
     "/services",
     ...services.map((s) => serviceHref(s.slug)),
