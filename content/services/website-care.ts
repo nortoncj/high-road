@@ -1,4 +1,4 @@
-// Copy for /services/website-care. Edit words here, not in components.
+// Copy for /services/website-maintenance. Edit words here, not in components.
 // Plan prices and what each plan covers come from content/pricing.ts.
 
 import { pillarLeads } from "@img/home";
@@ -8,10 +8,11 @@ import { price } from "./prices";
 import type { Service } from "./types";
 
 export const websiteCare: Service = {
-  slug: "website-care",
+  slug: "website-maintenance",
   label: "Website care",
   icon: "shield",
   title: "Your website, looked after",
+  keyword: "Website maintenance services",
   summary: "Hosting, backups, updates and small edits, handled by the person who built it. Text me a change and it's done.",
   highlights: ["Hosting, SSL and daily backups", "Updates and security watched", "Small edits by text"],
   price: `From ${price.hosted}`,
@@ -20,13 +21,14 @@ export const websiteCare: Service = {
     alt: "Cleaning business owner smiling at her laptop at the kitchen table in the evening",
   },
   meta: {
-    title: "Website hosting, maintenance and care plans",
-    description: `Hosting, daily backups, updates, security monitoring and small edits for your business website, from ${price.hosted}. Cancel any time, and you keep your site.`,
+    title: "Website Maintenance Services & Care Plans",
+    description: `Website maintenance services for small businesses: hosting, daily backups, updates, security monitoring and small edits, from ${price.hosted}. Cancel any time.`,
   },
   hero: {
     eyebrow: "Hosting, updates and care plans",
+    headline: "Website maintenance services, handled for you",
     intro:
-      "A website isn't done at launch. Software needs updates, backups need checking, and your hours change. I look after all of it, so your site keeps working while you do.",
+      "A website isn't done at launch. Software needs updates, backups need checking, and your hours change. My website maintenance services cover all of it, so your site keeps working while you do.",
     badge: `Care plans from ${price.hosted}`,
     reassurances: ["Cancel any time", "You own your site", "Same-day response on Growth"],
   },
@@ -39,7 +41,7 @@ export const websiteCare: Service = {
     ],
   },
   features: {
-    heading: "What a care plan covers",
+    heading: "What website maintenance covers",
     items: [
       {
         title: "Fast, secure and backed up",
@@ -109,6 +111,10 @@ export const websiteCare: Service = {
     note: care.fine,
   },
   faqs: [
+    {
+      q: "What do your website maintenance services include?",
+      a: "Every plan includes hosting, SSL and daily backups. Handled adds software updates, security monitoring and 30 minutes of edits a month. Growth adds up to 2 hours of edits, a monthly report of visits, calls and leads, and same-day response.",
+    },
     {
       q: "Do I need a care plan?",
       a: "Only if you want me to host your site, and then Hosted is the minimum. Otherwise I'll move it to a hosting account you own. A care plan just means you never have to think about hosting, updates or backups.",

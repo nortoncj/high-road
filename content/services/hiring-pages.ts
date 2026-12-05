@@ -1,4 +1,4 @@
-// Copy for /services/hiring-pages. Edit words here, not in components.
+// Copy for /services/recruitment-websites. Edit words here, not in components.
 
 import { pillarHiring } from "@img/home";
 import { serviceHiring } from "@img/services";
@@ -6,10 +6,11 @@ import { price } from "./prices";
 import type { Service } from "./types";
 
 export const hiringPages: Service = {
-  slug: "hiring-pages",
+  slug: "recruitment-websites",
   label: "Hiring pages",
   icon: "users",
   title: "Hire from your own website",
+  keyword: "Recruitment websites for small businesses",
   summary: "A careers page that sells the job and a short application people finish on their phone, so good help finds you first.",
   highlights: ["Pay and hours up front", "An application built for phones", "A text when someone applies"],
   price: "Add to any package",
@@ -18,14 +19,15 @@ export const hiringPages: Service = {
     alt: "Business owner shaking hands with a new technician outside his shop",
   },
   meta: {
-    title: "Careers pages and job applications for service businesses",
+    title: "Recruitment Websites for Small Businesses",
     description:
-      "A careers page and a short, phone-friendly job application on your own website, with an alert every time someone applies. Hire without living on job boards.",
+      "Recruitment websites for small businesses: a careers page that sells the job, a short phone-friendly application, and an alert every time someone applies.",
   },
   hero: {
     eyebrow: "Careers pages and job applications",
+    headline: "Recruitment websites that help small businesses hire",
     intro:
-      "Good techs job hunt on their phones, on a lunch break. I build a careers page that sells the job and an application they can finish in a few minutes, then text you the moment they apply.",
+      "Good techs job hunt on their phones, on a lunch break. I build recruitment pages right into your website: a careers page that sells the job and an application they can finish in a few minutes, then a text to you the moment they apply.",
     badge: "Apply from a phone in minutes",
     reassurances: ["Free 15 minute call", "Built into your website", "Every applicant in one list"],
   },
@@ -38,7 +40,7 @@ export const hiringPages: Service = {
     ],
   },
   features: {
-    heading: "What I build for hiring",
+    heading: "What goes into your recruitment website",
     items: [
       {
         title: "A careers page that sells the job",
@@ -110,6 +112,10 @@ export const hiringPages: Service = {
     ],
   },
   faqs: [
+    {
+      q: "What should a small business recruitment website include?",
+      a: "A careers page that shows what the job is really like, a short application people can finish on a phone, an alert to you the moment someone applies, and every applicant in one list. That's what I build, right on your own website, so you hire without living on job boards.",
+    },
     {
       q: "Will this replace Indeed?",
       a: "It doesn't have to. Keep posting where it works, and link those posts to your own careers page. Applicants see the real job, apply in a few minutes, and land in your list instead of a job board's inbox.",

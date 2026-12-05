@@ -1,4 +1,4 @@
-// Copy for /services/website-design. Edit words here, not in components.
+// Copy for /services/small-business-website-design. Edit words here, not in components.
 // The overview card on /services reads label, title, summary, highlights, price and image.
 
 import { serviceWebsites } from "@img/services";
@@ -6,10 +6,11 @@ import { price } from "./prices";
 import type { Service } from "./types";
 
 export const websiteDesign: Service = {
-  slug: "website-design",
+  slug: "small-business-website-design",
   label: "Websites",
   icon: "website",
   title: "A website that makes your phone ring",
+  keyword: "Small business website design",
   summary: "A fast, good-looking site built for phones and written to get calls, not just compliments.",
   highlights: ["Built for phones first", "Click-to-call on every page", "You approve every word"],
   price: `From ${price.from}`,
@@ -18,13 +19,14 @@ export const websiteDesign: Service = {
     alt: "Landscaping business owner smiling at a tablet on the tailgate of his truck",
   },
   meta: {
-    title: "Website design for local businesses",
-    description: `Fast, phone-first websites for local businesses that live on calls, bookings and form leads. Click-to-call on every page, copy written for you, tiered pricing from ${price.from}.`,
+    title: "Small Business Website Design in Tampa Bay",
+    description: `Small business website design for Tampa Bay service businesses: fast, phone-first sites with click-to-call, copy written for you, from ${price.from}.`,
   },
   hero: {
-    eyebrow: "Website design for local businesses",
+    eyebrow: "Website design for Tampa Bay businesses",
+    headline: "Small business website design that makes your phone ring",
     intro:
-      "If you make money when someone calls, books or fills out a form, I build the site that gets them to do it, then texts you the second they do.",
+      "If you make money when someone calls, books or fills out a form, I design and build the small business website that gets them to do it, then text you the second they do.",
     badge: `As low as ${price.from}`,
     reassurances: ["Free 15 minute call", "Quoted up front, no surprise invoices", "No tech talk"],
   },
@@ -37,7 +39,7 @@ export const websiteDesign: Service = {
     ],
   },
   features: {
-    heading: "What I build in",
+    heading: "What goes into your small business website",
     items: [
       {
         title: "Look like the business you actually are",
@@ -71,7 +73,7 @@ export const websiteDesign: Service = {
           "Every lead saved, even if an email fails",
         ],
         visual: { mockup: "alerts" },
-        link: { label: "More on lead alerts", href: "/services/lead-alerts-and-booking" },
+        link: { label: "More on lead alerts", href: "/services/lead-management-automation" },
       },
     ],
   },
@@ -121,6 +123,10 @@ export const websiteDesign: Service = {
     note: `Monthly prices cover your first year, with no money down. Or pay once up front and save: up to ${price.launchOnce}, ${price.growOnce} or ${price.runOnce}.`,
   },
   faqs: [
+    {
+      q: "How much does small business website design cost?",
+      a: `It's tiered, and each price is the most a tier can cost: Launch up to ${price.launchOnce}, Grow up to ${price.growOnce} and Run up to ${price.runOnce}. Or spread it over your first year from ${price.from} with no money down. I quote your site before I start, so it can come in lower, never higher.`,
+    },
     {
       q: "How long does a website take?",
       a: "About 2 weeks for Launch, 3 to 4 weeks for Grow and 5 to 6 weeks for Run, as long as photos and approvals come back on time.",

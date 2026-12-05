@@ -1,4 +1,4 @@
-// Copy for /services/local-seo. Edit words here, not in components.
+// Copy for /services/local-seo-services. Edit words here, not in components.
 
 import { ctaBg } from "@img/home";
 import { serviceLocalSeo } from "@img/services";
@@ -6,10 +6,11 @@ import { price } from "./prices";
 import type { Service } from "./types";
 
 export const localSeo: Service = {
-  slug: "local-seo",
+  slug: "local-seo-services",
   label: "Google & Maps",
   icon: "map",
   title: "Show up when neighbors search",
+  keyword: "Local SEO services",
   summary: "Get on the map, look trusted, and win the next town over, without paying for shared leads.",
   highlights: ["Google Business Profile set up right", "A page for every service and town", "More reviews, less awkward asking"],
   price: "Included in Grow and Run",
@@ -18,14 +19,15 @@ export const localSeo: Service = {
     alt: "Homeowner with a leaky sink searching a map on her phone for a plumber",
   },
   meta: {
-    title: "Local SEO and Google Business Profile setup",
+    title: "Local SEO Services in Tampa Bay",
     description:
-      "Show up on Google Maps and local search when people nearby need what you do. Google Business Profile setup, service and town pages, and an easy way to get more reviews. No ranking promises.",
+      "Local SEO services for Tampa Bay service businesses: Google Business Profile setup, a page for every service and town, and more reviews. No ranking promises.",
   },
   hero: {
     eyebrow: "Google Maps and local search",
+    headline: "Local SEO services that put you on the map",
     intro:
-      "When a pipe bursts, nobody scrolls to page two. I get your business on the map looking open, active and trusted, so the call comes to you instead of a lead site.",
+      "When a pipe bursts, nobody scrolls to page two. My local SEO services get your business on the map looking open, active and trusted, so the call comes to you instead of a lead site.",
     badge: "Included in Grow and Run",
     reassurances: ["Free 15 minute call", "Quoted up front, no surprise invoices", "No ranking promises I can't keep"],
   },
@@ -38,7 +40,7 @@ export const localSeo: Service = {
     ],
   },
   features: {
-    heading: "How I get you found",
+    heading: "What my local SEO services include",
     items: [
       {
         title: "Show up on the map",
@@ -117,6 +119,10 @@ export const localSeo: Service = {
     ],
   },
   faqs: [
+    {
+      q: "What's included in your local SEO services?",
+      a: "Your Google Business Profile claimed, verified and filled out completely, your name, address and phone the same everywhere, a page for every service and town you want work in, and a review link that makes asking easy. It's included in the Grow and Run packages.",
+    },
     {
       q: "How long until I show up on Google?",
       a: "It depends on your town and your competition. A verified profile can start showing up quickly, and new pages usually take a few months to settle in. I'll show you the numbers as they move, and I won't promise a ranking.",

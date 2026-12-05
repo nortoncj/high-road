@@ -56,13 +56,17 @@ async function Service({ params }: Props) {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      serviceType: s.label,
+      serviceType: s.keyword,
       name: s.meta.title,
       description: s.meta.description,
       url: new URL(path, SITE_URL).toString(),
       image: new URL(s.image.src.src, SITE_URL).toString(),
       provider: { "@type": "ProfessionalService", name: site.name, email: site.email, url: SITE_URL },
-      areaServed: { "@type": "Country", name: "United States" },
+      // Local first, remote anywhere in the U.S. (matches the footer's service areas)
+      areaServed: [
+        { "@type": "Place", name: "Tampa Bay, FL" },
+        { "@type": "Country", name: "United States" },
+      ],
     },
     breadcrumbJsonLd(serviceCrumbs(s), SITE_URL, path),
     {

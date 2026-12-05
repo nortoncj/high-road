@@ -29,7 +29,7 @@ export function ServiceHero({ service: s }: { service: Service }) {
             <Eyebrow>{s.hero.eyebrow}</Eyebrow>
           </div>
           <h1 id="service-heading" className={`settle ${styles.headline}`} style={stagger(1)}>
-            {s.title}
+            {s.hero.headline}
           </h1>
           <p className={`settle ${styles.body}`} style={stagger(2)}>
             {s.hero.intro}

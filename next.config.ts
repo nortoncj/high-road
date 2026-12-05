@@ -54,6 +54,13 @@ const nextConfig: NextConfig = {
       { source: "/case-studies/:slug", destination: "/work/:slug", permanent: true },
       { source: "/field-notes", destination: "/blog", permanent: true },
       { source: "/field-notes/:slug", destination: "/blog/:slug", permanent: true },
+      // Service pages renamed to their target keywords (December 2026). Keep these: old links and Google still point here.
+      { source: "/services/website-design", destination: "/services/small-business-website-design", permanent: true },
+      { source: "/services/local-seo", destination: "/services/local-seo-services", permanent: true },
+      { source: "/services/lead-alerts-and-booking", destination: "/services/lead-management-automation", permanent: true },
+      { source: "/services/hiring-pages", destination: "/services/recruitment-websites", permanent: true },
+      { source: "/services/tracking-and-automation", destination: "/services/marketing-automation", permanent: true },
+      { source: "/services/website-care", destination: "/services/website-maintenance", permanent: true },
     ];
   },
 

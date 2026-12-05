@@ -1,4 +1,4 @@
-// Copy for /services/tracking-and-automation. Edit words here, not in components.
+// Copy for /services/marketing-automation. Edit words here, not in components.
 
 import { reportBg } from "@img/home";
 import { serviceTracking } from "@img/services";
@@ -6,10 +6,11 @@ import { price } from "./prices";
 import type { Service } from "./types";
 
 export const trackingAndAutomation: Service = {
-  slug: "tracking-and-automation",
+  slug: "marketing-automation",
   label: "Tracking & automation",
   icon: "chart",
   title: "Know what's working. Skip the busywork.",
+  keyword: "Marketing automation for small businesses",
   summary: "Every lead in one list, a plain English report of where they came from, and the repeat tasks set to run on their own.",
   highlights: ["Every lead in one list", "A monthly report you can read", "Review requests that send themselves"],
   price: `From ${price.automation}`,
@@ -18,14 +19,15 @@ export const trackingAndAutomation: Service = {
     alt: "Office manager of a small service company smiling at a sales chart on her laptop",
   },
   meta: {
-    title: "Lead tracking, reports and automation for small businesses",
+    title: "Marketing Automation for Small Businesses",
     description:
-      "See every call, form and booking in one list, know which marketing brings in work, and let the repeat tasks run themselves. Plain English reports, no jargon.",
+      "Marketing automation for small businesses: every lead tracked to its source, a plain English monthly report, and follow-ups that run on their own.",
   },
   hero: {
-    eyebrow: "Lead tracking and automation",
+    eyebrow: "Lead tracking and reporting",
+    headline: "Marketing automation that shows what's working",
     intro:
-      "You shouldn't have to guess which ad, listing or referral brought in last month's jobs. I track every lead back to where it came from, and set up the busywork to run on its own.",
+      "You shouldn't have to guess which ad, listing or referral brought in last month's jobs. I set up marketing automation that tracks every lead back to where it came from, and runs the busywork on its own.",
     badge: "A report you can actually read",
     reassurances: ["Free 15 minute call", "No cookies, nothing personal stored", "Built around the tools you use"],
   },
@@ -38,7 +40,7 @@ export const trackingAndAutomation: Service = {
     ],
   },
   features: {
-    heading: "What I set up",
+    heading: "The marketing automation I set up",
     items: [
       {
         title: "Every lead in one list",
@@ -114,7 +116,7 @@ export const trackingAndAutomation: Service = {
       a: "Only if you want to. Most owners just read the monthly report, which says in plain English what happened and what to do next.",
     },
     {
-      q: "What can be automated?",
+      q: "What can marketing automation do for a small business?",
       a: "Anything you do the same way every time. Common ones are a review request after each job, a follow-up text when a quote goes quiet, and new leads sent to your scheduling or customer app. We start with the one that saves you the most time.",
     },
     {

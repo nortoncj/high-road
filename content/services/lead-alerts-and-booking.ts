@@ -1,4 +1,4 @@
-// Copy for /services/lead-alerts-and-booking. Edit words here, not in components.
+// Copy for /services/lead-management-automation. Edit words here, not in components.
 
 import { pillarNight } from "@img/home";
 import { serviceLeadAlerts } from "@img/services";
@@ -6,10 +6,11 @@ import { price } from "./prices";
 import type { Service } from "./types";
 
 export const leadAlerts: Service = {
-  slug: "lead-alerts-and-booking",
+  slug: "lead-management-automation",
   label: "Lead alerts & booking",
   icon: "bell",
   title: "Never miss another lead",
+  keyword: "Lead management automation",
   summary: "A text the second someone reaches out, an instant reply so they stop shopping around, and booking that works while you're on a job.",
   highlights: ["Text alerts in seconds", "Online booking and quote requests", "Every lead saved, nothing lost"],
   price: "Included in Grow and Run",
@@ -18,14 +19,15 @@ export const leadAlerts: Service = {
     alt: "Plumber kneeling at a kitchen sink with his phone beside his toolbox",
   },
   meta: {
-    title: "Lead alerts and online booking for service businesses",
+    title: "Lead Management Automation & Online Booking",
     description:
-      "Get a text the second a lead comes in, send an instant reply, and let customers book while you're on a job. Every lead saved, even when an email fails.",
+      "Lead management automation for small businesses: a text the second a lead comes in, an instant reply, online booking, and every lead saved so none slip away.",
   },
   hero: {
     eyebrow: "Lead alerts and online booking",
+    headline: "Lead management automation, so you never miss a lead",
     intro:
-      "The first business to call back usually gets the job. I set up your site so every form, booking and after-hours request reaches your phone in seconds, even when your hands are full.",
+      "The first business to call back usually gets the job. My lead management automation sends every form, booking and after-hours request to your phone in seconds, even when your hands are full.",
     badge: "Text alerts in seconds",
     reassurances: ["Free 15 minute call", "Alerts to the phone you already have", "Every lead saved"],
   },
@@ -38,7 +40,7 @@ export const leadAlerts: Service = {
     ],
   },
   features: {
-    heading: "How every lead reaches you",
+    heading: "How the automation gets every lead to you",
     items: [
       {
         title: "A text the second someone reaches out",
@@ -116,6 +118,10 @@ export const leadAlerts: Service = {
     ],
   },
   faqs: [
+    {
+      q: "What is lead management automation?",
+      a: "It's the system that catches every new lead and moves it along without you lifting a finger: a text and email to you the second it comes in, an instant reply to the customer, a booking on your calendar, and a saved record so nothing gets lost. You just call back.",
+    },
     {
       q: "Do I need a special app for the alerts?",
       a: "No. Alerts come in as a regular text and email on the phone you already have. Tap the number in the text to call the customer back.",

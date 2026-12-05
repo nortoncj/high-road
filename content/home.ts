@@ -256,7 +256,7 @@ export const pillars = {
       },
       link: {
         label: "Learn more",
-        href: "/services/local-seo",
+        href: "/services/local-seo-services",
       },
     },
     {
@@ -269,7 +269,7 @@ export const pillars = {
       },
       link: {
         label: "Learn more",
-        href: "/services/lead-alerts-and-booking",
+        href: "/services/lead-management-automation",
       },
     },
     {
@@ -282,7 +282,7 @@ export const pillars = {
       },
       link: {
         label: "Learn more",
-        href: "/services/hiring-pages",
+        href: "/services/recruitment-websites",
       },
     },
   ] satisfies Pillar[],

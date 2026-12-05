@@ -26,7 +26,7 @@ export function buildMetadata({
 
   const fullDescription =
     description ||
-    "Bilingual, phone-first websites that help home care agencies in Sarasota and Orlando hire caregivers and win families.";
+    "Websites and lead systems for Tampa Bay service businesses: phone-first sites, local SEO, lead tracking and automation.";
 
   // Ensure absolute OG image URL
   const absoluteImage = image.startsWith("http") ? image : `${url}${image}`;

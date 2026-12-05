@@ -77,8 +77,10 @@ export type Service = {
   /** Short name for tags, breadcrumbs and links, e.g. "Websites". */
   label: string;
   icon: ServiceIcon;
-  /** What the owner gets, in their words. The card title and the page headline. */
+  /** What the owner gets, in their words. The card title on /services. */
   title: string;
+  /** The search phrase this page targets. Goes in the structured data; work it into meta, headline and intro by hand. */
+  keyword: string;
   /** One or two sentences on the card. */
   summary: string;
   /** Three short points on the card. */
@@ -89,6 +91,8 @@ export type Service = {
   meta: { title: string; description: string };
   hero: {
     eyebrow: string;
+    /** The page's H1. Lead with the keyword, end with the benefit. */
+    headline: string;
     intro: string;
     /** Chip on the hero photo. Keep it short and true. */
     badge: string;
