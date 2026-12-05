@@ -15,6 +15,20 @@ export function Hero() {
   const { trades } = hero;
   const [active, setActive] = useState(0);
   const [auto, setAuto] = useState(true);
+  // Only the first photo loads with the page; it's the LCP element. The other five used to
+  // download alongside it and split the bandwidth. They load once the page has, well before
+  // the first rotation.
+  const [loadRest, setLoadRest] = useState(false);
+
+  useEffect(() => {
+    const go = () => setLoadRest(true);
+    if (document.readyState === "complete") {
+      const t = window.setTimeout(go, 0);
+      return () => window.clearTimeout(t);
+    }
+    window.addEventListener("load", go, { once: true });
+    return () => window.removeEventListener("load", go);
+  }, []);
 
   // Rotate trades until someone picks one. Reduced motion: never rotate.
   useEffect(() => {
@@ -38,19 +52,21 @@ export function Hero() {
   return (
     <section className={styles.hero} aria-labelledby="hero-heading">
       <div className={styles.media} aria-hidden="true">
-        {trades.map((t, i) => (
-          <Image
-            key={t.id}
-            src={t.image.src}
-            alt=""
-            fill
-            priority={i === 0}
-            fetchPriority={i === 0 ? "high" : undefined}
-            sizes="100vw"
-            className={styles.bg}
-            data-active={i === active}
-          />
-        ))}
+        {trades.map((t, i) =>
+          i === 0 || i === active || loadRest ? (
+            <Image
+              key={t.id}
+              src={t.image.src}
+              alt=""
+              fill
+              priority={i === 0}
+              fetchPriority={i === 0 ? "high" : undefined}
+              sizes="100vw"
+              className={styles.bg}
+              data-active={i === active}
+            />
+          ) : null,
+        )}
         <div className={styles.shade} />
       </div>
 
