@@ -246,6 +246,42 @@
   }
 }
 
+/* Phones: behind a tall column of text the photo crops to a dark sliver. Give it its own band
+   at the top instead, clear of the shade, and start the copy where it fades out. */
+@media (max-width: 639px) {
+  .hero {
+    --photo: 78vw;
+    display: block;
+    min-height: 0;
+  }
+
+  .media {
+    bottom: auto;
+    height: calc(var(--nav-height) + var(--photo));
+    /* The drift zoom scales past the band; clip it so the fade meets the background cleanly */
+    overflow: hidden;
+  }
+
+  .body {
+    font-size: 17px;
+    line-height: 1.6;
+  }
+
+  .shade {
+    background: linear-gradient(
+      180deg,
+      rgba(15, 29, 32, 0.55) 0%,
+      rgba(15, 29, 32, 0) 28%,
+      rgba(15, 29, 32, 0) 55%,
+      #0f1d20 100%
+    );
+  }
+
+  .inner {
+    padding-top: calc(var(--photo) - 48px);
+  }
+}
+
 @media (min-width: 640px) {
   .actions {
     flex-direction: row;
