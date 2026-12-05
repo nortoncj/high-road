@@ -11,6 +11,7 @@ async function CurrentYear() {
 }
 
 export function Footer() {
+  const { areas } = footer;
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.inner}`}>
@@ -41,15 +42,6 @@ export function Footer() {
           </nav>
 
           <div className={styles.col}>
-            <p className={styles.colTitle}>Service areas</p>
-            <ul>
-              {footer.serviceAreas.map((area) => (
-                <li key={area}>{area}</li>
-              ))}
-            </ul>
-          </div>
-
-          <div className={styles.col}>
             <p className={styles.colTitle}>Contact</p>
             <ul>
               {/* <li>
@@ -75,6 +67,21 @@ export function Footer() {
             </ul>
           </div>
         </div>
+
+        <section className={styles.areas} aria-labelledby="footer-areas">
+          <h2 id="footer-areas" className={styles.areasHeading}>
+            {areas.heading}
+          </h2>
+          <p className={styles.areasIntro}>{areas.intro}</p>
+          <ul className={styles.regions}>
+            {areas.regions.map((r) => (
+              <li key={r.name}>
+                <strong>{r.name}:</strong> {r.cities.join(", ")}
+              </li>
+            ))}
+          </ul>
+          <p className={styles.areasIntro}>{areas.remote}</p>
+        </section>
 
         <div className={styles.bottom}>
           <p>

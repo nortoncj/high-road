@@ -18,6 +18,8 @@ export type CaseStudy = {
   /** Leave undefined until you have a real one. The block hides itself. */
   result?: string;
   href?: string;
+  /** Slug of the full write-up in Sanity (/work/<slug>). Projects with one are left out of the "More projects" grid. */
+  caseStudy?: string;
   /** Background behind the devices. One of the token tints. */
   tint: "foam" | "brass" | "mist" | "glass";
   desktop: Shot;
@@ -51,10 +53,18 @@ export const labels = {
   problem: "The problem",
   built: "What I built",
   result: "The result",
-  view: "View the site",
+  view: "View the live site",
+  caseStudy: "Read the case study",
   desktop: "Desktop",
   mobile: "Phone",
   hoverHint: "Hover to scroll the page",
+};
+
+/** Every other case study in Sanity, as cards under the showcases. */
+export const moreWork = {
+  eyebrow: "More projects",
+  heading: "More sites I've built",
+  linkLabel: "Read the case study",
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -77,6 +87,7 @@ export const caseStudies: CaseStudy[] = [
     // TODO: swap for before/after estimate requests per month once you have them.
     result: "Every estimate request now lands in his inbox within seconds.",
     href: "https://johnrclarkco.com",
+    caseStudy: "john-r-clark-handyman-website-development",
     tint: "foam",
     desktop: shot(
       "john-clark",
@@ -109,6 +120,7 @@ export const caseStudies: CaseStudy[] = [
     result:
       "23 confirmed sales in the first month from about 800 impressions (2.9% of viewers), verified through customer reviews.",
     href: "https://nortoncj.github.io/ButcherBlockGuy/", // TODO: live domain
+    caseStudy: "butcher-block-guy-custom-countertops-website",
     tint: "brass",
     desktop: shot(
       "butcher-block",
@@ -135,6 +147,7 @@ export const caseStudies: CaseStudy[] = [
     // TODO: a result, or a quote from the owner.
     result: undefined,
     href: "https://nortoncj.github.io/highTyde/", // TODO: live URL
+    caseStudy: "high-tyde-sushi",
     tint: "glass",
     desktop: shot("high-tyde", "desktop", "High Tyde Sushi website on desktop"),
     mobile: shot("high-tyde", "mobile", "High Tyde Sushi website on a phone"),
@@ -152,6 +165,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     result: undefined,
     href: "https://www.cdpliving.com",
+    caseStudy: "casa-de-la-paz-independent-living-website",
     tint: "mist",
     desktop: shot(
       "casa-de-la-paz",

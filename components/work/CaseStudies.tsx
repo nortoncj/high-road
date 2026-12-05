@@ -1,5 +1,7 @@
-import { TbArrowUpRight, TbCheck, TbHeart, TbTrendingUp } from "react-icons/tb";
+import Link from "next/link";
+import { TbArrowRight, TbArrowUpRight, TbCheck, TbHeart, TbTrendingUp } from "react-icons/tb";
 import { caseStudies, labels, type CaseStudy } from "@/content/work";
+import { caseStudyHref } from "@/components/blog/views";
 import { DeviceShowcase } from "./DeviceShowcase";
 import styles from "./CaseStudies.module.css";
 
@@ -79,12 +81,23 @@ function Study({ study: s, index }: { study: CaseStudy; index: number }) {
           </div>
         ) : null}
 
-        {s.href ? (
-          <a href={s.href} className={styles.link} target="_blank" rel="noopener noreferrer">
-            {labels.view}
-            <TbArrowUpRight aria-hidden="true" />
-            <span className="visually-hidden">: {s.name} (opens in a new tab)</span>
-          </a>
+        {s.caseStudy || s.href ? (
+          <div className={styles.links}>
+            {s.caseStudy ? (
+              <Link href={caseStudyHref(s.caseStudy)} className={styles.primary}>
+                {labels.caseStudy}
+                <TbArrowRight aria-hidden="true" />
+                <span className="visually-hidden">: {s.name}</span>
+              </Link>
+            ) : null}
+            {s.href ? (
+              <a href={s.href} className={styles.link} target="_blank" rel="noopener noreferrer">
+                {labels.view}
+                <TbArrowUpRight aria-hidden="true" />
+                <span className="visually-hidden">: {s.name} (opens in a new tab)</span>
+              </a>
+            ) : null}
+          </div>
         ) : null}
       </div>
     </article>

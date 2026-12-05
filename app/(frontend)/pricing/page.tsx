@@ -2,6 +2,7 @@ import {
   AddOns,
   CarePlans,
   NotIncluded,
+  OngoingCosts,
   PackageCards,
   PayMonthly,
   PricingCta,
@@ -85,6 +86,7 @@ export default function PricingPage() {
       <PackageCards />
       <PayMonthly />
       <CarePlans />
+      <OngoingCosts />
       <AddOns />
       <NotIncluded />
       <PricingFaq />

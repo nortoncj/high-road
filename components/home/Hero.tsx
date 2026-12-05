@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useState, type CSSProperties } from "react";
-import { TbCheck } from "react-icons/tb";
+import Link from "next/link";
+import { TbArrowRight, TbCheck, TbMapPin } from "react-icons/tb";
 import { hero, site } from "@/content/home";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -72,9 +73,11 @@ export function Hero() {
 
       <div className={`container ${styles.inner}`}>
         <div className={styles.copy}>
-          <div className="settle" style={stagger(0)}>
-            <Eyebrow>{hero.eyebrow}</Eyebrow>
-          </div>
+          {hero.eyebrow ? (
+            <div className="settle" style={stagger(0)}>
+              <Eyebrow>{hero.eyebrow}</Eyebrow>
+            </div>
+          ) : null}
           <h1
             id="hero-heading"
             className={`settle ${styles.headline}`}
@@ -82,9 +85,15 @@ export function Hero() {
           >
             {hero.headline}
           </h1>
-          <p className={`settle ${styles.body}`} style={stagger(2)}>
-            {hero.body}
-          </p>
+          <div className={`settle ${styles.body}`} style={stagger(2)}>
+            {hero.body.map((para) => (
+              <p key={para}>{para}</p>
+            ))}
+            <p className={styles.local}>
+              <TbMapPin aria-hidden="true" />
+              <strong>{hero.local}</strong>
+            </p>
+          </div>
           <div className={`settle ${styles.actions}`} style={stagger(3)}>
             <Button href={site.bookHref} arrow>
               {hero.primaryCta}
@@ -131,6 +140,15 @@ export function Hero() {
           <p className={styles.line} aria-live="polite">
             <span key={trades[active].id}>{trades[active].line}</span>
           </p>
+          {/* Outside the live region, so screen readers don't announce it on every rotation */}
+          <Link
+            key={`link-${trades[active].id}`}
+            href={trades[active].link.href}
+            className={styles.industryLink}
+          >
+            {trades[active].link.label}
+            <TbArrowRight aria-hidden="true" />
+          </Link>
           <span className={styles.timer} data-paused={!auto} aria-hidden="true">
             <i
               key={active}

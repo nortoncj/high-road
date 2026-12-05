@@ -31,6 +31,8 @@ export type Trade = {
   label: string;
   /** One line under the headline that changes with the trade. */
   line: string;
+  /** The trade's industry page, linked under the line. */
+  link: NavLink;
   image: Img;
 };
 
@@ -126,9 +128,15 @@ export const navLinks: NavLink[] = [
 ];
 
 export const hero = {
-  eyebrow: "Websites and lead systems for local service businesses",
-  headline: "Leads you don't have to share.",
-  body: "Turn local searches into direct inquiries. Give customers an easy way to call, request service, or book online, even when you're out on a job. Get a website built to capture opportunities and keep your business moving.",
+  // Optional pill above the headline. Left out: it would repeat the headline.
+  eyebrow: "",
+  headline: "Websites and lead systems for Tampa Bay service businesses",
+  // One string per paragraph.
+  body: [
+    "WebTech Ninjas helps contractors and local service businesses across Tampa Bay turn Google searches into direct calls, quote requests, and booked jobs.",
+    "From website development and local SEO to lead tracking and automation, we build the systems that help local businesses get found and convert more customers.",
+  ],
+  local: "Based in Florida. Built for businesses across Tampa Bay.",
   primaryCta: "Book a free call",
   secondaryCta: { label: "See how it works", href: "#how" },
   reassurances: [
@@ -141,6 +149,10 @@ export const hero = {
   trades: [
     {
       id: "hvac",
+      link: {
+        label: "See websites for HVAC companies",
+        href: "/industries/hvac",
+      },
       label: "HVAC",
       line: "When the AC fails in July, customers need a way to reach you fast. Make the next step obvious.",
       image: {
@@ -150,6 +162,10 @@ export const hero = {
     },
     {
       id: "plumbing",
+      link: {
+        label: "See websites for plumbers",
+        href: "/industries/plumbing",
+      },
       label: "Plumbing",
       line: "A burst pipe can't wait. Put your services and contact options one tap away.",
       image: {
@@ -159,6 +175,10 @@ export const hero = {
     },
     {
       id: "electricians",
+      link: {
+        label: "See websites for electricians",
+        href: "/industries/electricians-electrical-contractors",
+      },
       label: "Electricians",
       line: "When the power goes out, they call whoever can get there fast. Make it you.",
       image: {
@@ -168,6 +188,7 @@ export const hero = {
     },
     {
       id: "roofing",
+      link: { label: "See websites for roofers", href: "/industries/roofing" },
       label: "Roofing",
       line: "After a storm, homeowners compare roofers quickly. Show your work and make requesting an inspection easy.",
       image: {
@@ -177,6 +198,10 @@ export const hero = {
     },
     {
       id: "cleaning",
+      link: {
+        label: "See websites for cleaning services",
+        href: "/industries/cleaning-services",
+      },
       label: "Cleaning",
       line: "Make it easy to compare services, request a quote, and book recurring cleanings.",
       image: {
@@ -186,6 +211,10 @@ export const hero = {
     },
     {
       id: "homecare",
+      link: {
+        label: "See websites for home care",
+        href: "/industries/senior-living-and-home-care",
+      },
       label: "Home care",
       line: "Families need to trust the people caring for a loved one. Make your services, team, and next steps clear.",
       image: {
@@ -477,7 +506,8 @@ export const packages = {
     "+ Care plan: hosting, updates, backups, security monitoring, and monthly reporting. $79/mo",
 
   careOnNote: "Care plan selected. Cancel any time.",
-  careOffNote: "Each price is the most that tier costs. Your quote can come in lower. The care plan is optional.",
+  careOffNote:
+    "Each price is the most that tier costs. Your quote can come in lower. The care plan is optional.",
   budgetNote:
     "Working with a smaller budget? Tell me what you've got and I'll tell you exactly what it buys. No pressure to upgrade.",
   tiers: <Tier[]>[
@@ -599,13 +629,43 @@ export const about = {
 };
 
 export const footer = {
-  serviceAreas: [
-    "Sarasota",
-    "Venice and North Port",
-    "Lakewood Ranch",
-    "Orlando",
-    "Remote, anywhere in the U.S.",
-  ],
+  areas: {
+    heading: "Serving Tampa Bay and Florida's Gulf Coast",
+    intro: "WebTech Ninjas works with local service businesses throughout:",
+    regions: [
+      {
+        name: "Pinellas County",
+        cities: [
+          "Clearwater",
+          "St. Petersburg",
+          "Largo",
+          "Palm Harbor",
+          "Tarpon Springs",
+          "Dunedin",
+        ],
+      },
+      {
+        name: "Hillsborough County",
+        cities: [
+          "Tampa",
+          "Brandon",
+          "Riverview",
+          "Plant City",
+          "Wesley Chapel",
+        ],
+      },
+      {
+        name: "Pasco County",
+        cities: ["New Port Richey", "Trinity", "Land O' Lakes", "Holiday"],
+      },
+      {
+        name: "Manatee & Sarasota Counties",
+        cities: ["Bradenton", "Lakewood Ranch", "Sarasota", "Venice"],
+      },
+    ],
+    remote:
+      "Remote projects are available for businesses throughout the United States.",
+  },
   legal: [
     { label: "Privacy policy", href: "/privacy" },
     { label: "Terms of service", href: "/terms" },

@@ -84,6 +84,8 @@ export const INDUSTRY_QUERY = `*[_type == "industry" && slug.current == $slug][0
   "others": *[_type == "industry" && defined(slug.current) && _id != ^._id] | ${INDUSTRY_ORDER}{ name, group, "slug": slug.current }
 }`;
 
+export const CASE_STUDIES_QUERY = `*[_type == "caseStudy" && defined(slug.current)] | order(featured desc, publishedAt desc){ ${CASE_STUDY_CARD} }`;
+
 export const CASE_STUDY_SLUGS_QUERY = `*[_type == "caseStudy" && defined(slug.current)].slug.current`;
 
 export const CASE_STUDY_QUERY = `*[_type == "caseStudy" && slug.current == $slug][0]{

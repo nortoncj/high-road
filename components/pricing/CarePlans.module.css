@@ -5,12 +5,68 @@
   scroll-margin-top: var(--nav-height);
 }
 
+.intro {
+  display: grid;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
 .header {
   display: flex;
   flex-direction: column;
   gap: 14px;
   max-width: 720px;
-  margin-bottom: 32px;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lift);
+}
+
+.photoImg {
+  object-fit: cover;
+}
+
+/* Row icons: each feature gets its own color so the list scans */
+.rowHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.rowIcon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-md);
+  font-size: 18px;
+  background: var(--brand-tint);
+  color: var(--brand-text);
+}
+
+.rowIcon[data-icon="security"] {
+  background: color-mix(in srgb, var(--status-good) 14%, transparent);
+  color: var(--status-good);
+}
+
+.rowIcon[data-icon="edits"] {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent-text);
+}
+
+.rowIcon[data-icon="report"] {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.rowIcon[data-icon="response"] {
+  background: var(--accent);
+  color: var(--surface-card);
 }
 
 .heading {
@@ -90,6 +146,28 @@
   color: var(--brand-text);
 }
 
+.bestFor {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.rowText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* What a row actually means, under its label */
+.detail {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
 /* Phone layout: cards */
 .cards {
   display: grid;
@@ -132,7 +210,7 @@
 
 .cardRows li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
 }
 
@@ -166,6 +244,16 @@
 }
 
 @media (min-width: 900px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr) 440px;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .photo {
+    aspect-ratio: 4 / 3;
+  }
+
   .cards {
     display: none;
   }

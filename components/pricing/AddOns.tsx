@@ -1,8 +1,28 @@
-import { TbCoin } from "react-icons/tb";
-import { addOns, usd } from "@/content/pricing";
+import type { IconType } from "react-icons";
+import {
+  TbBolt,
+  TbCalendarPlus,
+  TbCoin,
+  TbFilePlus,
+  TbGauge,
+  TbMail,
+  TbMapPin,
+  TbPencil,
+} from "react-icons/tb";
+import { addOns, usd, type AddOn } from "@/content/pricing";
 import { Button } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import styles from "./AddOns.module.css";
+
+const ICONS: Record<AddOn["icon"], IconType> = {
+  page: TbFilePlus,
+  booking: TbCalendarPlus,
+  gbp: TbMapPin,
+  automation: TbBolt,
+  copy: TbPencil,
+  speed: TbGauge,
+  email: TbMail,
+};
 
 /** Add-on price list beside the "smaller budget?" card. */
 export function AddOns() {
@@ -19,15 +39,26 @@ export function AddOns() {
           </header>
 
           <dl className={styles.list}>
-            {addOns.items.map((a) => (
-              <div key={a.name} className={styles.row}>
-                <dt>
-                  {a.name}
-                  {a.note ? <span className={styles.note}>{a.note}</span> : null}
-                </dt>
-                <dd>{usd(a.price)}</dd>
-              </div>
-            ))}
+            {addOns.items.map((a) => {
+              const Icon = ICONS[a.icon];
+              return (
+                <div key={a.name} className={styles.row} data-icon={a.icon}>
+                  <span className={styles.rowIcon} aria-hidden="true">
+                    <Icon />
+                  </span>
+                  <dt>
+                    {a.name}
+                    {a.note ? <span className={styles.note}>{a.note}</span> : null}
+                  </dt>
+                  <dd>
+                    <span className={styles.plus} aria-hidden="true">
+                      +
+                    </span>
+                    {usd(a.price)}
+                  </dd>
+                </div>
+              );
+            })}
           </dl>
         </div>
 

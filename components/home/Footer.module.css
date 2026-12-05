@@ -101,6 +101,47 @@
   font-family: var(--font-mono);
 }
 
+/* Service areas: full width, one block per county */
+.areas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border-nav);
+}
+
+.areasHeading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.25;
+  color: var(--on-nav);
+}
+
+.areasIntro {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--on-nav-muted);
+}
+
+.regions {
+  display: grid;
+  gap: 14px 32px;
+  margin: 4px 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--on-nav-muted);
+}
+
+.regions strong {
+  display: block;
+  color: var(--on-nav);
+}
+
 .bottom {
   display: flex;
   flex-direction: column;
@@ -124,7 +165,11 @@
 
 @media (min-width: 720px) {
   .columns {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .regions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .bottom {
@@ -146,7 +191,11 @@
   }
 
   .columns {
-    grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+  }
+
+  .regions {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .brandCol {

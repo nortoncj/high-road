@@ -3,6 +3,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { sanityFetch } from "./client";
 import {
   BLOG_INDEX_QUERY,
+  CASE_STUDIES_QUERY,
   CASE_STUDY_QUERY,
   CASE_STUDY_SLUGS_QUERY,
   FEED_QUERY,
@@ -12,7 +13,7 @@ import {
   POST_QUERY,
   POST_SLUGS_QUERY,
 } from "./queries";
-import type { CaseStudyDetail, Industry, IndustryDetail, PostCard, PostDetail } from "./types";
+import type { CaseStudyCard, CaseStudyDetail, Industry, IndustryDetail, PostCard, PostDetail } from "./types";
 
 /**
  * Every Sanity read shares this tag. Posts, case studies and industries link to each other, so a
@@ -60,6 +61,12 @@ export async function getIndustry(slug: string) {
   "use cache";
   tagged();
   return sanityFetch<IndustryDetail | null>(INDUSTRY_QUERY, { slug }, null);
+}
+
+export async function getCaseStudies() {
+  "use cache";
+  tagged();
+  return sanityFetch<CaseStudyCard[]>(CASE_STUDIES_QUERY, {}, []);
 }
 
 export async function getCaseStudySlugs() {
