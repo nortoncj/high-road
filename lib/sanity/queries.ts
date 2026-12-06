@@ -86,8 +86,10 @@ export const INDUSTRY_QUERY = `*[_type == "industry" && slug.current == $slug][0
   "otherCaseStudies": *[_type == "caseStudy" && defined(slug.current) && !(_id in coalesce(^.caseStudies[]._ref, []))]
     | order(featured desc, publishedAt desc)[0...3]{ ${CASE_STUDY_CARD} },
   "others": *[_type == "industry" && defined(slug.current) && _id != ^._id] | ${INDUSTRY_ORDER}{ name, group, "slug": slug.current },
-  // Areas that list this industry, or where one of its case studies is
-  "areas": *[_type == "location" && defined(slug.current) && (references(^._id) || _id in coalesce(^.caseStudies[]->serviceArea._ref, []))]
+  // Areas that list this industry, picked one of its case studies, or are one of its case studies' Service area
+  "areas": *[_type == "location" && defined(slug.current) && (
+      references(^._id) || references(coalesce(^.caseStudies[]._ref, [])) || _id in coalesce(^.caseStudies[]->serviceArea._ref, [])
+    )]
     | ${LOCATION_ORDER}{ name, state, county, "slug": slug.current }
 }`;
 
@@ -106,7 +108,11 @@ export const CASE_STUDY_QUERY = `*[_type == "caseStudy" && slug.current == $slug
   "gallery": gallery[]${IMAGE},
   testimonial{ quote, authorName, authorBusiness, "authorPhoto": authorPhoto${IMAGE} },
   "industryPage": *[_type == "industry" && references(^._id)][0]{ name, "slug": slug.current },
-  "area": serviceArea->{ name, state, "slug": slug.current },
+  // Its Service area, or else the first area that picked it
+  "area": coalesce(
+    serviceArea->{ name, state, "slug": slug.current },
+    *[_type == "location" && defined(slug.current) && references(^._id)] | order(name asc)[0]{ name, state, "slug": slug.current }
+  ),
   // Filter the references (keeps the Studio order), then follow them. Skips unpublished or future posts.
   "pickedPosts": relatedPosts[defined(@->slug.current) && (!defined(@->publishedAt) || @->publishedAt <= now())]->{ ${POST_CARD} },
   "latestPosts": *[${LIVE_POST}] | order(publishedAt desc)[0...3]{ ${POST_CARD} }
@@ -126,8 +132,8 @@ export const FEED_QUERY = `{
 
 /* ---------- Service areas ---------- */
 
-// Client work in an area is every case study whose "Service area" points at it.
-const LOCAL_WORK = `*[_type == "caseStudy" && defined(slug.current) && serviceArea._ref == ^._id]`;
+// Client work in an area: case studies picked on the area, plus any whose "Service area" points at it.
+const LOCAL_WORK = `*[_type == "caseStudy" && defined(slug.current) && (serviceArea._ref == ^._id || _id in coalesce(^.caseStudies[]._ref, []))]`;
 
 export const LOCATIONS_QUERY = `*[_type == "location" && defined(slug.current)] | ${LOCATION_ORDER}{
   _id, name, state, county, line,
@@ -147,6 +153,8 @@ export const LOCATION_QUERY = `*[_type == "location" && slug.current == $slug][0
   "slug": slug.current,
   "updatedAt": _updatedAt,
   "image": image${IMAGE},
+  // Picked order lives here; the page sorts by it (GROQ can't order by position in another array)
+  "pickedWork": caseStudies[]._ref,
   "caseStudies": ${LOCAL_WORK} | order(featured desc, publishedAt desc){
     ${CASE_STUDY_CARD},
     "highlight": coalesce(results[0]{ label, value }, outcomes[0]{ "label": metric, "value": after }),
@@ -155,9 +163,9 @@ export const LOCATION_QUERY = `*[_type == "location" && slug.current == $slug][0
   },
   "pickedIndustries": industries[defined(@->slug.current)]->{ ${INDUSTRY_LINK} },
   // For an area with no client work yet: work from the same county first, then the newest anywhere
-  "countyWork": *[_type == "caseStudy" && defined(slug.current) && serviceArea->county == ^.county && serviceArea._ref != ^._id]
+  "countyWork": *[_type == "caseStudy" && defined(slug.current) && serviceArea->county == ^.county && serviceArea._ref != ^._id && !(_id in coalesce(^.caseStudies[]._ref, []))]
     | order(featured desc, publishedAt desc)[0...3]{ ${CASE_STUDY_CARD} },
-  "latestWork": *[_type == "caseStudy" && defined(slug.current) && !(serviceArea._ref == ^._id)]
+  "latestWork": *[_type == "caseStudy" && defined(slug.current) && !(serviceArea._ref == ^._id) && !(_id in coalesce(^.caseStudies[]._ref, []))]
     | order(featured desc, publishedAt desc)[0...3]{ ${CASE_STUDY_CARD} },
   "nearby": nearby[defined(@->slug.current)]->{ name, state, "slug": slug.current },
   "sameCounty": *[_type == "location" && defined(slug.current) && county == ^.county && _id != ^._id]

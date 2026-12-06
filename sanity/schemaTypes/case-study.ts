@@ -99,7 +99,7 @@ export default defineType({
       to: [{ type: "location" }],
       group: "page",
       description:
-        "The area page this client belongs on. The project then shows on that page, and its industry is listed there. Leave blank for work outside your service areas.",
+        "The area page this client belongs on. The project then shows on that page, and its industry is listed there. You can also pick case studies from the area itself (Service areas → Proof); either way links both pages. Leave blank for work outside your service areas.",
     }),
     defineField({
       name: "liveUrl",

@@ -3,9 +3,9 @@ import { defineArrayMember, defineField, defineType } from "sanity";
 /**
  * One town or city you serve: its card on /service-areas and its own page at /service-areas/<slug>.
  *
- * Client work isn't picked here. Each case study has a "Service area" field (Page sections tab), and
- * the page shows every case study that points at this area. The industries of that work are added to
- * the "Industries" list on the page automatically.
+ * Client work links both ways: pick case studies here (Proof tab), or set "Service area" on the case
+ * study (Page sections tab). The page shows both, picked ones first, and each case study links back.
+ * The industries of that work are added to the "Industries" list on the page automatically.
  */
 export default defineType({
   name: "location",
@@ -15,6 +15,7 @@ export default defineType({
   groups: [
     { name: "card", title: "Card", default: true },
     { name: "page", title: "Page" },
+    { name: "proof", title: "Proof" },
     { name: "links", title: "Industries and nearby" },
     { name: "seo", title: "SEO" },
   ],
@@ -154,6 +155,18 @@ export default defineType({
         defineField({ name: "heading", title: "Heading", type: "string" }),
         defineField({ name: "body", title: "Text", type: "text", rows: 2 }),
       ],
+    }),
+
+    /* ---------- Proof ---------- */
+    defineField({
+      name: "caseStudies",
+      title: "Case studies",
+      type: "array",
+      group: "proof",
+      of: [defineArrayMember({ type: "reference", to: [{ type: "caseStudy" }] })],
+      description:
+        "Client work in this area, shown in this order. Case studies whose “Service area” is set to this area show too, after these. Each one links back here from its own page.",
+      validation: (rule) => rule.unique(),
     }),
 
     /* ---------- Industries and nearby ---------- */

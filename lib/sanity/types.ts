@@ -194,8 +194,10 @@ export type LocationDetail = Omit<Location, "industries" | "work"> & {
   faqs: Faq[] | null;
   cta: { heading?: string | null; body?: string | null } | null;
   seo: { title?: string | null; description?: string | null } | null;
-  /** Case studies whose "Service area" is this one. */
+  /** Picked on the area or whose "Service area" is this one. Picked ones first, in the Studio's order. */
   caseStudies: LocalCaseStudy[];
+  /** Ids of the case studies picked on the area, in order. */
+  pickedWork: string[] | null;
   pickedIndustries: IndustryLink[] | null;
   /** Fallback proof when there's no local work yet. */
   countyWork: CaseStudyCard[];

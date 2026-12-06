@@ -116,7 +116,14 @@ export async function getLocationSlugs() {
 export async function getLocation(slug: string) {
   "use cache";
   tagged();
-  return sanityFetch<LocationDetail | null>(LOCATION_QUERY, { slug }, null);
+  const l = await sanityFetch<LocationDetail | null>(LOCATION_QUERY, { slug }, null);
+  if (!l) return null;
+  // Case studies picked on the area come first, in the Studio's order; the rest keep featured/newest order.
+  const rank = (id: string) => {
+    const i = (l.pickedWork ?? []).indexOf(id);
+    return i === -1 ? Infinity : i;
+  };
+  return { ...l, caseStudies: [...l.caseStudies].sort((a, b) => rank(a._id) - rank(b._id)) };
 }
 
 type Feed = {
