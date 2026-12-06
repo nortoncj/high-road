@@ -6,14 +6,17 @@
  * If you add admin code somewhere else, add an @source line for it.
  */
 /*
- * Layer order. Sanity Studio (v6) loads a global reset in a layer named "sui" (*{padding:0},
- * img{display:block}...). Layers declared later win, and the Studio's CSS loads after this file,
- * so without this line that reset beats every Tailwind utility on the Content page: the sidebar
- * loses its padding and both logo images plus the collapsed icon all show. Naming "sui" here,
- * above Tailwind's base but below its utilities, keeps the Studio's reset over preflight and
- * our utilities over the Studio's reset.
+ * Layer order. Sanity Studio (v6) loads a global reset in a layer named "sui": *{padding:0;
+ * border:0 solid transparent}, img{display:block}, body{background:white or black; font-family}.
+ * Layers declared later win, and the Studio's CSS loads after this file, so left alone that reset
+ * beats all of Tailwind. Once loaded it stays for the session (Next keeps visited pages around),
+ * so every admin page breaks after a visit to Content: lost padding, white or black background,
+ * the wrong font, invisible borders.
+ *
+ * Declaring "sui" first makes it the lowest layer. Only that reset lives in it; the Studio's
+ * component styles are unlayered and still win, and Tailwind's preflight does the same reset job.
  */
-@layer theme, base, sui, components, utilities;
+@layer sui, theme, base, components, utilities;
 
 @import "tailwindcss" source(none);
 @import "tw-animate-css";
