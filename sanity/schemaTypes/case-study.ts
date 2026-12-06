@@ -4,7 +4,7 @@ import { TagsInput } from "../components/TagsInput";
 export default defineType({
   name: "caseStudy",
   title: "Case Study",
-    type: "document",
+  type: "document",
   icon: () => "📁",
   groups: [
     { name: "page", title: "Page sections" },
@@ -78,8 +78,7 @@ export default defineType({
       title: "Excerpt",
       type: "text",
       rows: 3,
-      description:
-        "Short summary shown on the portfolio grid. One sentence on the problem, one on the result.",
+      description: "Short summary shown on the portfolio grid. One sentence on the problem, one on the result.",
       validation: (Rule) => Rule.max(200),
     }),
 
@@ -91,15 +90,32 @@ export default defineType({
       group: "page",
       description: "Shown on cards and above the headline, e.g. 'John R Clark & CO'.",
     }),
-    defineField({ name: "location", title: "Location", type: "string", group: "page", description: "e.g. 'Tarpon Springs, FL'" }),
+    defineField({
+      name: "location",
+      title: "Location",
+      type: "string",
+      group: "page",
+      description: "e.g. 'Tarpon Springs, FL'",
+    }),
+    defineField({
+      name: "serviceAreas",
+      title: "Service areas",
+      type: "array",
+      of: [{ type: "reference", to: [{ type: "location" }] }],
+      validation: (r) => r.unique(),
+      group: "page",
+      description:
+        "Every area page this client belongs on: each town they have a location in or regularly serve. The project shows on each of those pages, and its industry is listed there. The first one is the main area. You can also pick case studies from the area itself (Service areas → Proof); either way links both pages. Leave empty for work outside your service areas.",
+    }),
+    // The old single field. Still read by the site so nothing breaks; shows only while it has a value.
     defineField({
       name: "serviceArea",
-      title: "Service area",
+      title: "Service area (old field)",
       type: "reference",
       to: [{ type: "location" }],
       group: "page",
-      description:
-        "The area page this client belongs on. The project then shows on that page, and its industry is listed there. You can also pick case studies from the area itself (Service areas → Proof); either way links both pages. Leave blank for work outside your service areas.",
+      hidden: ({ value }) => !value,
+      description: "Replaced by “Service areas” above. Add this area there, then clear this field.",
     }),
     defineField({
       name: "liveUrl",
@@ -115,7 +131,8 @@ export default defineType({
       title: "Headline",
       type: "string",
       group: "page",
-      description: "The big line at the top. The story in one sentence, e.g. 'His estimate requests were vanishing. Now every one lands in his inbox.'",
+      description:
+        "The big line at the top. The story in one sentence, e.g. 'His estimate requests were vanishing. Now every one lands in his inbox.'",
       validation: (Rule) => Rule.max(120),
     }),
     defineField({
@@ -271,8 +288,7 @@ export default defineType({
       name: "outcomes",
       title: "Outcomes",
       type: "array",
-      description:
-        "Concrete results. Use real metrics when you have them, estimated impact when you don't.",
+      description: "Concrete results. Use real metrics when you have them, estimated impact when you don't.",
       of: [
         defineArrayMember({
           type: "object",
@@ -393,13 +409,20 @@ export default defineType({
       title: "Before and after",
       type: "array",
       group: "page",
-      description: "Same things, broken then fixed. Visitors flip between the two. Replaces “The Problem” text on the page.",
+      description:
+        "Same things, broken then fixed. Visitors flip between the two. Replaces “The Problem” text on the page.",
       of: [
         defineArrayMember({
           type: "object",
           name: "beforeAfterRow",
           fields: [
-            defineField({ name: "label", title: "What", type: "string", description: "e.g. 'Estimate form'", validation: (Rule) => Rule.required() }),
+            defineField({
+              name: "label",
+              title: "What",
+              type: "string",
+              description: "e.g. 'Estimate form'",
+              validation: (Rule) => Rule.required(),
+            }),
             defineField({ name: "before", title: "Before", type: "string" }),
             defineField({ name: "after", title: "After", type: "string" }),
           ],
@@ -459,7 +482,13 @@ export default defineType({
           name: "resultTile",
           fields: [
             defineField({ name: "label", title: "Label", type: "string", validation: (Rule) => Rule.required() }),
-            defineField({ name: "value", title: "Value", type: "string", description: "e.g. '23' or 'Fixed'", validation: (Rule) => Rule.required() }),
+            defineField({
+              name: "value",
+              title: "Value",
+              type: "string",
+              description: "e.g. '23' or 'Fixed'",
+              validation: (Rule) => Rule.required(),
+            }),
             defineField({ name: "note", title: "Note", type: "string" }),
             defineField({ name: "highlight", title: "Highlight (teal tile)", type: "boolean", initialValue: false }),
           ],
@@ -485,8 +514,19 @@ export default defineType({
               type: "object",
               name: "chartPoint",
               fields: [
-                defineField({ name: "label", title: "Label", type: "string", description: "e.g. 'Mar'", validation: (Rule) => Rule.required() }),
-                defineField({ name: "value", title: "Value", type: "number", validation: (Rule) => Rule.required().min(0) }),
+                defineField({
+                  name: "label",
+                  title: "Label",
+                  type: "string",
+                  description: "e.g. 'Mar'",
+                  validation: (Rule) => Rule.required(),
+                }),
+                defineField({
+                  name: "value",
+                  title: "Value",
+                  type: "number",
+                  validation: (Rule) => Rule.required().min(0),
+                }),
                 defineField({ name: "after", title: "After the work", type: "boolean", initialValue: false }),
               ],
               preview: { select: { title: "label", subtitle: "value" } },

@@ -88,12 +88,7 @@ export type TableBlock = {
 export type BodyImageBlock = SanityImage & { _type: "image"; _key: string };
 
 export type PostBodyBlock =
-  | PortableTextBlock
-  | CalloutCardBlock
-  | ChecklistBlock
-  | CodeBlock
-  | TableBlock
-  | BodyImageBlock;
+  PortableTextBlock | CalloutCardBlock | ChecklistBlock | CodeBlock | TableBlock | BodyImageBlock;
 
 export type Seo = { title?: string | null; description?: string | null; keywords?: string[] | null };
 
@@ -124,7 +119,13 @@ export type Industry = {
   hasCaseStudy: boolean;
 };
 
-export type IndustryStat = { _key: string; value: string; label: string; source: string | null; sourceUrl: string | null };
+export type IndustryStat = {
+  _key: string;
+  value: string;
+  label: string;
+  source: string | null;
+  sourceUrl: string | null;
+};
 export type IndustryProblem = { _key: string; title: string; body: string | null };
 export type IndustrySolution = { _key: string; title: string; body: string | null; points: string[] | null };
 export type Faq = { _key: string; question: string; answer: string };
@@ -145,7 +146,12 @@ export type IndustryDetail = Omit<Industry, "hasCaseStudy"> & {
   solutionsHeading: string | null;
   solutions: IndustrySolution[] | null;
   faqs: Faq[] | null;
-  cta: { heading?: string | null; body?: string | null; secondaryLabel?: string | null; secondaryHref?: string | null } | null;
+  cta: {
+    heading?: string | null;
+    body?: string | null;
+    secondaryLabel?: string | null;
+    secondaryHref?: string | null;
+  } | null;
   seo: { title?: string | null; description?: string | null } | null;
   caseStudies: IndustryCaseStudy[] | null;
   /** Recent work from other industries, for when this one has no case study yet. */
@@ -158,6 +164,13 @@ export type IndustryDetail = Omit<Industry, "hasCaseStudy"> & {
 /* ---------- Service areas ---------- */
 
 export type LocationLink = { name: string; state: string; slug: string; county?: string | null };
+
+/** A case study as the query returns it, before data.ts merges its areas into one list. */
+export type CaseStudyDetailRaw = Omit<CaseStudyDetail, "areas"> & {
+  pickedAreas: (LocationLink & { _id: string })[] | null;
+  oldArea: (LocationLink & { _id: string }) | null;
+  listedOn: (LocationLink & { _id: string })[] | null;
+};
 
 /** Enough of an industry for a linked card on an area page. */
 export type IndustryLink = {
@@ -240,7 +253,12 @@ export type CaseStudyDetail = CaseStudyCard & {
   results: ResultTile[] | null;
   resultsChart: { title?: string | null; note?: string | null; points?: ChartPoint[] | null } | null;
   outcomes: Outcome[] | null;
-  testimonial: { quote?: string | null; authorName?: string | null; authorBusiness?: string | null; authorPhoto?: SanityImage | null } | null;
+  testimonial: {
+    quote?: string | null;
+    authorName?: string | null;
+    authorBusiness?: string | null;
+    authorPhoto?: SanityImage | null;
+  } | null;
   takeaways: Takeaway[] | null;
   underTheHood: string[] | null;
   techStack: string[] | null;
@@ -251,8 +269,8 @@ export type CaseStudyDetail = CaseStudyCard & {
   systemBuilt: PortableTextBlock[] | null;
   seo: { metaTitle?: string | null; metaDescription?: string | null } | null;
   industryPage: { name: string; slug: string } | null;
-  /** The service area page this client belongs on. */
-  area: LocationLink | null;
+  /** The service area pages this client belongs on: its own picks first, then areas that picked it. */
+  areas: LocationLink[];
   pickedPosts: PostCard[] | null;
   latestPosts: PostCard[];
 };

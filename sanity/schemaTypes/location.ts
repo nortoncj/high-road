@@ -3,7 +3,7 @@ import { defineArrayMember, defineField, defineType } from "sanity";
 /**
  * One town or city you serve: its card on /service-areas and its own page at /service-areas/<slug>.
  *
- * Client work links both ways: pick case studies here (Proof tab), or set "Service area" on the case
+ * Client work links both ways: pick case studies here (Proof tab), or add this area to "Service areas" on the case
  * study (Page sections tab). The page shows both, picked ones first, and each case study links back.
  * The industries of that work are added to the "Industries" list on the page automatically.
  */
@@ -69,7 +69,8 @@ export default defineType({
       type: "image",
       group: "card",
       options: { hotspot: true },
-      description: "A real photo of the town if you have one: downtown, the waterfront, a landmark. Shown 4:3 on the card and beside the headline.",
+      description:
+        "A real photo of the town if you have one: downtown, the waterfront, a landmark. Shown 4:3 on the card and beside the headline.",
       fields: [defineField({ name: "alt", title: "Alt text", type: "string" })],
     }),
     defineField({
@@ -118,7 +119,12 @@ export default defineType({
           type: "object",
           name: "localNote",
           fields: [
-            defineField({ name: "title", title: "Title", type: "string", validation: (rule) => rule.required().max(80) }),
+            defineField({
+              name: "title",
+              title: "Title",
+              type: "string",
+              validation: (rule) => rule.required().max(80),
+            }),
             defineField({ name: "body", title: "Detail", type: "text", rows: 3, validation: (rule) => rule.max(320) }),
           ],
           preview: { select: { title: "title", subtitle: "body" } },
@@ -138,7 +144,13 @@ export default defineType({
           name: "locationFaq",
           fields: [
             defineField({ name: "question", title: "Question", type: "string", validation: (rule) => rule.required() }),
-            defineField({ name: "answer", title: "Answer", type: "text", rows: 4, validation: (rule) => rule.required() }),
+            defineField({
+              name: "answer",
+              title: "Answer",
+              type: "text",
+              rows: 4,
+              validation: (rule) => rule.required(),
+            }),
           ],
           preview: { select: { title: "question", subtitle: "answer" } },
         }),
@@ -165,7 +177,7 @@ export default defineType({
       group: "proof",
       of: [defineArrayMember({ type: "reference", to: [{ type: "caseStudy" }] })],
       description:
-        "Client work in this area, shown in this order. Case studies whose “Service area” is set to this area show too, after these. Each one links back here from its own page.",
+        "Client work in this area, shown in this order. Case studies that list this area under “Service areas” show too, after these. Each one links back here from its own page.",
       validation: (rule) => rule.unique(),
     }),
 

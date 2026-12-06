@@ -1,7 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { TbAlertTriangle, TbChartBar, TbChevronDown, TbExternalLink, TbListCheck, TbMapPin, TbQuote } from "react-icons/tb";
+import {
+  TbAlertTriangle,
+  TbChartBar,
+  TbChevronDown,
+  TbExternalLink,
+  TbListCheck,
+  TbMapPin,
+  TbQuote,
+} from "react-icons/tb";
 import { caseStudyPage as copy } from "@/content/case-study";
 import { placeName } from "@/content/locations";
 import { PortableBody, Thumb } from "@/components/blog";
@@ -19,7 +27,11 @@ const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
 
 export function caseStudyCrumbs(c: CaseStudyDetail): Crumb[] {
   return c.industryPage
-    ? [copy.industriesCrumb, { label: c.industryPage.name, href: `/industries/${c.industryPage.slug}` }, { label: c.name }]
+    ? [
+        copy.industriesCrumb,
+        { label: c.industryPage.name, href: `/industries/${c.industryPage.slug}` },
+        { label: c.name },
+      ]
     : [copy.workCrumb, { label: c.name }];
 }
 
@@ -30,7 +42,13 @@ export function caseStudySections(c: CaseStudyDetail) {
     summary: Boolean(s?.problem || s?.plan || s?.result),
     problem: Boolean(c.beforeAfter?.length || c.problem?.length),
     plan: Boolean(c.steps?.length || c.solution?.length),
-    results: Boolean(c.results?.length || c.outcomes?.length || c.resultsChart?.points?.length || c.testimonial?.quote || c.gallery?.length),
+    results: Boolean(
+      c.results?.length ||
+      c.outcomes?.length ||
+      c.resultsChart?.points?.length ||
+      c.testimonial?.quote ||
+      c.gallery?.length,
+    ),
     takeaways: Boolean(c.takeaways?.length || c.underTheHood?.length || c.systemBuilt?.length || c.techStack?.length),
   };
 }
@@ -45,7 +63,17 @@ function liveSite(url: string | null) {
   }
 }
 
-function SectionHead({ id, eyebrow, heading, children }: { id: string; eyebrow: string; heading: string; children?: ReactNode }) {
+function SectionHead({
+  id,
+  eyebrow,
+  heading,
+  children,
+}: {
+  id: string;
+  eyebrow: string;
+  heading: string;
+  children?: ReactNode;
+}) {
   return (
     <header className={styles.sectionHead}>
       <div className={styles.titles}>
@@ -76,12 +104,18 @@ export function CaseStudyArticle({ study: c }: { study: CaseStudyDetail }) {
             <div className={`settle ${styles.badges}`} style={stagger(1)}>
               <span className={styles.badge}>{copy.badge}</span>
               {c.sector ? <span className={styles.badgeQuiet}>{c.sector.trim()}</span> : null}
-              {c.area ? (
-                <Link href={`/service-areas/${c.area.slug}`} className={styles.badgeArea}>
+              {/* One area reads "More work in Tampa, FL"; several get a short pin badge each */}
+              {c.areas.map((a) => (
+                <Link
+                  key={a.slug}
+                  href={`/service-areas/${a.slug}`}
+                  className={styles.badgeArea}
+                  aria-label={c.areas.length > 1 ? copy.areaLink(placeName(a)) : undefined}
+                >
                   <TbMapPin aria-hidden="true" />
-                  {copy.areaLink(placeName(c.area))}
+                  {c.areas.length > 1 ? placeName(a) : copy.areaLink(placeName(a))}
                 </Link>
-              ) : null}
+              ))}
             </div>
             <p className={`settle ${styles.client}`} style={stagger(2)}>
               {c.name}
@@ -157,7 +191,11 @@ export function CaseStudyArticle({ study: c }: { study: CaseStudyDetail }) {
           <div className="container">
             {c.beforeAfter?.length ? (
               <>
-                <SectionHead id="problem-heading" eyebrow={copy.problem.eyebrow} heading={c.problemHeading?.trim() || copy.problem.heading} />
+                <SectionHead
+                  id="problem-heading"
+                  eyebrow={copy.problem.eyebrow}
+                  heading={c.problemHeading?.trim() || copy.problem.heading}
+                />
                 <BeforeAfter
                   rows={c.beforeAfter.map((r) => ({ key: r._key, label: r.label, before: r.before, after: r.after }))}
                   beforeImage={toImg(c.beforeImage, { width: 1040 })}
@@ -166,7 +204,11 @@ export function CaseStudyArticle({ study: c }: { study: CaseStudyDetail }) {
               </>
             ) : (
               <>
-                <SectionHead id="problem-heading" eyebrow={copy.problem.eyebrow} heading={c.problemHeading?.trim() || copy.problem.heading} />
+                <SectionHead
+                  id="problem-heading"
+                  eyebrow={copy.problem.eyebrow}
+                  heading={c.problemHeading?.trim() || copy.problem.heading}
+                />
                 <div className={styles.story}>
                   <PortableBody value={c.problem ?? []} />
                 </div>
@@ -244,7 +286,11 @@ function Results({ study: c }: { study: CaseStudyDetail }) {
                 </figcaption>
                 <ol className={styles.bars}>
                   {points.map((p, i) => (
-                    <li key={p._key} style={{ "--h": `${(p.value / max) * 100}%`, "--i": i } as CSSProperties} data-after={Boolean(p.after)}>
+                    <li
+                      key={p._key}
+                      style={{ "--h": `${(p.value / max) * 100}%`, "--i": i } as CSSProperties}
+                      data-after={Boolean(p.after)}
+                    >
                       <span className={styles.barValue}>{p.value}</span>
                       <span className={styles.bar} aria-hidden="true" />
                       <span className={styles.barLabel}>
@@ -277,7 +323,9 @@ function Results({ study: c }: { study: CaseStudyDetail }) {
                     </span>
                   )}
                   <span>
-                    {c.testimonial?.authorName ? <span className={styles.quoteName}>{c.testimonial.authorName}</span> : null}
+                    {c.testimonial?.authorName ? (
+                      <span className={styles.quoteName}>{c.testimonial.authorName}</span>
+                    ) : null}
                     <span className={styles.quoteBiz}>{c.testimonial?.authorBusiness ?? c.name}</span>
                   </span>
                 </figcaption>
@@ -321,7 +369,13 @@ function Results({ study: c }: { study: CaseStudyDetail }) {
               {gallery.map((g, i) => (
                 <li key={`${g.src}-${i}`}>
                   <figure>
-                    <Image src={g.src} alt={g.alt} width={g.width} height={g.height} sizes="(min-width: 900px) 50vw, 100vw" />
+                    <Image
+                      src={g.src}
+                      alt={g.alt}
+                      width={g.width}
+                      height={g.height}
+                      sizes="(min-width: 900px) 50vw, 100vw"
+                    />
                     {c.gallery?.[i]?.caption ? <figcaption>{c.gallery[i].caption}</figcaption> : null}
                   </figure>
                 </li>
@@ -339,11 +393,19 @@ function Takeaways({ study: c }: { study: CaseStudyDetail }) {
   const stack = [...new Set((c.techStack ?? []).map((t) => t.trim()).filter(Boolean))];
 
   return (
-    <section className={styles.section} aria-labelledby={c.takeaways?.length ? "takeaways-heading" : undefined} aria-label={c.takeaways?.length ? undefined : copy.takeaways.hood}>
+    <section
+      className={styles.section}
+      aria-labelledby={c.takeaways?.length ? "takeaways-heading" : undefined}
+      aria-label={c.takeaways?.length ? undefined : copy.takeaways.hood}
+    >
       <div className="container">
         {c.takeaways?.length ? (
           <>
-            <SectionHead id="takeaways-heading" eyebrow={copy.takeaways.eyebrow} heading={copy.takeaways.heading(c.takeaways.length)} />
+            <SectionHead
+              id="takeaways-heading"
+              eyebrow={copy.takeaways.eyebrow}
+              heading={copy.takeaways.heading(c.takeaways.length)}
+            />
             <ol className={styles.takeaways}>
               {c.takeaways.map((t, i) => (
                 <li key={t._key}>

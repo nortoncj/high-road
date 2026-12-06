@@ -20,6 +20,7 @@ import {
 import type {
   CaseStudyCard,
   CaseStudyDetail,
+  CaseStudyDetailRaw,
   Industry,
   IndustryDetail,
   Location,
@@ -89,10 +90,18 @@ export async function getCaseStudySlugs() {
   return sanityFetch<string[]>(CASE_STUDY_SLUGS_QUERY, {}, []);
 }
 
-export async function getCaseStudy(slug: string) {
+export async function getCaseStudy(slug: string): Promise<CaseStudyDetail | null> {
   "use cache";
   tagged();
-  return sanityFetch<CaseStudyDetail | null>(CASE_STUDY_QUERY, { slug }, null);
+  const raw = await sanityFetch<CaseStudyDetailRaw | null>(CASE_STUDY_QUERY, { slug }, null);
+  if (!raw) return null;
+  const { pickedAreas, oldArea, listedOn, ...study } = raw;
+  // Its own picks in the Studio's order, then the old single field, then areas that picked it. Once each.
+  const seen = new Set<string>();
+  const areas = [...(pickedAreas ?? []), ...(oldArea ? [oldArea] : []), ...(listedOn ?? [])]
+    .filter((a) => a?.slug && !seen.has(a._id) && seen.add(a._id))
+    .map(({ name, state, slug }) => ({ name, state, slug }));
+  return { ...study, areas };
 }
 
 export async function getLocations() {
@@ -127,7 +136,14 @@ export async function getLocation(slug: string) {
 }
 
 type Feed = {
-  posts: { title: string; excerpt: string | null; publishedAt: string | null; slug: string; updatedAt: string; seoDescription: string | null }[];
+  posts: {
+    title: string;
+    excerpt: string | null;
+    publishedAt: string | null;
+    slug: string;
+    updatedAt: string;
+    seoDescription: string | null;
+  }[];
   caseStudies: { slug: string; updatedAt: string }[];
   industries: { slug: string; updatedAt: string }[];
   locations: { slug: string; updatedAt: string }[];

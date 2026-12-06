@@ -14,7 +14,7 @@ export const caseStudyPage = {
   industriesCrumb: { label: "Industries", href: "/industries" },
   workCrumb: { label: "Work", href: "/work" },
   visit: "Visit the site",
-  /** Badge linking to the client's service area page. */
+  /** Badge linking to a service area page the client is on. With several areas, it's the badge's accessible name. */
   areaLink: (place: string) => `More work in ${place}`,
   summary: {
     eyebrow: "No time? Read this",
