@@ -5,6 +5,16 @@
  * source(none) + @source keeps Tailwind from scanning the marketing code for class names.
  * If you add admin code somewhere else, add an @source line for it.
  */
+/*
+ * Layer order. Sanity Studio (v6) loads a global reset in a layer named "sui" (*{padding:0},
+ * img{display:block}...). Layers declared later win, and the Studio's CSS loads after this file,
+ * so without this line that reset beats every Tailwind utility on the Content page: the sidebar
+ * loses its padding and both logo images plus the collapsed icon all show. Naming "sui" here,
+ * above Tailwind's base but below its utilities, keeps the Studio's reset over preflight and
+ * our utilities over the Studio's reset.
+ */
+@layer theme, base, sui, components, utilities;
+
 @import "tailwindcss" source(none);
 @import "tw-animate-css";
 
