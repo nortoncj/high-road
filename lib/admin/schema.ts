@@ -24,6 +24,8 @@ export const tables = {
       message: "message",
       createdAt: "created_at",
     },
+    /** Added by a later migration. Read on its own, so the lead list keeps working before it's run. */
+    foundVia: "found_via",
   },
   leadEvents: {
     table: "lead_events",
@@ -228,6 +230,53 @@ export const leadSourceLabel: Record<LeadSource, string> = {
   home_form: "New lead",
   other: "Other",
 };
+
+/**
+ * Where a lead found you, set by hand in the lead drawer. Not the same as LeadSource (which form they
+ * used). Stored as these keys; "Other" stores whatever you type, and shows as typed.
+ */
+export const foundViaOptions = [
+  "google",
+  "gbp",
+  "google_ads",
+  "referral",
+  "past_client",
+  "instagram",
+  "facebook",
+  "nextdoor",
+  "linkedin",
+  "ai",
+  "outreach",
+  "in_person",
+] as const;
+export type FoundViaOption = (typeof foundViaOptions)[number];
+
+export const foundViaLabel: Record<FoundViaOption, string> = {
+  google: "Google search",
+  gbp: "Google Business Profile",
+  google_ads: "Google Ads",
+  referral: "Referral",
+  past_client: "Past client",
+  instagram: "Instagram",
+  facebook: "Facebook",
+  nextdoor: "Nextdoor",
+  linkedin: "LinkedIn",
+  ai: "ChatGPT or another AI",
+  outreach: "I reached out",
+  in_person: "Met in person",
+};
+
+export function isFoundViaOption(v: unknown): v is FoundViaOption {
+  return typeof v === "string" && (foundViaOptions as readonly string[]).includes(v);
+}
+
+/** Display text: the label for a listed option, otherwise what was typed. */
+export function foundViaText(v: string | null | undefined): string | null {
+  if (!v) return null;
+  return isFoundViaOption(v) ? foundViaLabel[v] : v;
+}
+
+export const FOUND_VIA_MAX = 80;
 
 /* Clients */
 

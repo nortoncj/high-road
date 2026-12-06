@@ -34,6 +34,11 @@ export type Lead = {
   message: string | null;
   /** ISO string: Dates don't love crossing the server/client line. */
   createdAt: string;
+  /**
+   * Where they found you (detail drawer only). undefined = the found_via column doesn't exist yet
+   * (migration not run), so the drawer can say so instead of offering a field that can't save.
+   */
+  foundVia?: string | null;
   /** Set when this lead has been turned into a client (detail drawer only). */
   client?: { id: string; name: string } | null;
 };
@@ -323,12 +328,21 @@ export async function listLeads({ q, status, page }: LeadsQuery): Promise<Loaded
 
 export async function getLead(id: string): Promise<Lead | null> {
   const db = await createSupabase();
-  const [{ data, error }, client] = await Promise.all([
+  const [{ data, error }, client, foundVia] = await Promise.all([
     db.from(L.table).select(leadSelect).eq(L.columns.id, id).maybeSingle(),
     clientForLead(id).catch(() => null),
+    getFoundVia(id),
   ]);
   if (error || !data) return null;
-  return { ...toLead(data as unknown as Row), client };
+  return { ...toLead(data as unknown as Row), client, foundVia };
+}
+
+/** A lead's "Found us via". undefined when the column isn't there yet. */
+export async function getFoundVia(id: string): Promise<string | null | undefined> {
+  const db = await createSupabase();
+  const { data, error } = await db.from(L.table).select(`foundVia:${L.foundVia}`).eq(L.columns.id, id).maybeSingle();
+  if (error) return undefined;
+  return str((data as Row | null)?.foundVia);
 }
 
 /** For the badge on "Leads" in the sidebar. */

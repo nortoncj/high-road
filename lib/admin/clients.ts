@@ -1,6 +1,6 @@
 import "server-only";
 import { createSupabase } from "./supabase";
-import type { Issue, Loaded } from "./data";
+import { getFoundVia, type Issue, type Loaded } from "./data";
 import {
   billingSubscriptionStatuses,
   clientStatuses,
@@ -287,7 +287,14 @@ export function renewalsFrom(clients: Client[], now: number = Date.now()): Renew
 
 export type ClientProject = { id: string; name: string; service: string | null; status: ProjectStatus; dueDate: string | null; completedAt: string | null };
 export type ClientPayment = { id: string; amountCents: number; paidAt: string | null; number: string | null; description: string | null; url: string | null };
-export type ClientOrigin = { id: string; name: string; source: LeadSource; createdAt: string; service: string | null } | null;
+export type ClientOrigin = {
+  id: string;
+  name: string;
+  source: LeadSource;
+  createdAt: string;
+  service: string | null;
+  foundVia: string | null;
+} | null;
 
 export type ClientDetail = {
   client: Client;
@@ -302,7 +309,7 @@ export async function getClient(id: string): Promise<ClientDetail | null> {
   if (error || !data) return null;
   const client = toClient(data as unknown as Row);
 
-  const [projects, payments, lead] = await Promise.all([
+  const [projects, payments, lead, foundVia] = await Promise.all([
     db.from(P.table).select(selectAs(P.columns)).eq(P.columns.clientId, id).order(P.columns.createdAt, { ascending: false }),
     db
       .from(I.table)
@@ -314,6 +321,7 @@ export async function getClient(id: string): Promise<ClientDetail | null> {
     client.leadId
       ? db.from(L.table).select(selectAs(L.columns, ["id", "name", "email", "source", "service", "createdAt"])).eq(L.columns.id, client.leadId).maybeSingle()
       : Promise.resolve({ data: null, error: null }),
+    client.leadId ? getFoundVia(client.leadId) : null,
   ]);
 
   const leadRow = lead.data as Row | null;
@@ -352,6 +360,7 @@ export async function getClient(id: string): Promise<ClientDetail | null> {
           source: toLeadSource(leadRow.source),
           createdAt: String(leadRow.createdAt),
           service: str(leadRow.service),
+          foundVia: foundVia ?? null,
         }
       : null,
   };

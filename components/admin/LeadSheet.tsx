@@ -4,16 +4,26 @@ import { useState, useTransition, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import Link from "next/link";
-import { TbBuildingStore, TbMail, TbPhone, TbUserCheck } from "react-icons/tb";
+import { TbBuildingStore, TbMail, TbPhone, TbTrash, TbUserCheck } from "react-icons/tb";
 import { leadsPage } from "@/content/admin";
 import type { Lead } from "@/lib/admin/data";
 import { fullDateTime, initials } from "@/lib/admin/format";
-import { updateLeadStatus } from "@/lib/admin/lead-actions";
-import { leadSourceLabel, leadStatuses, leadStatusMeta, type LeadStatus } from "@/lib/admin/schema";
+import { deleteLead, updateLeadFoundVia, updateLeadStatus } from "@/lib/admin/lead-actions";
+import {
+  FOUND_VIA_MAX,
+  foundViaLabel,
+  foundViaOptions,
+  isFoundViaOption,
+  leadSourceLabel,
+  leadStatuses,
+  leadStatusMeta,
+  type LeadStatus,
+} from "@/lib/admin/schema";
 import { cn } from "@/lib/admin/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Avatar, AvatarFallback } from "@/components/admin/ui/avatar";
 import { Button } from "@/components/admin/ui/button";
+import { Input } from "@/components/admin/ui/input";
 import { Label } from "@/components/admin/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/admin/ui/select";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/admin/ui/sheet";
@@ -106,6 +116,8 @@ export function LeadSheet({ lead, closeHref }: { lead: Lead | null; closeHref: s
             <StatusSelect key={shown.id} id={shown.id} status={shown.status} />
           </div>
 
+          <FoundViaField key={`via-${shown.id}`} id={shown.id} value={shown.foundVia} />
+
           <section className="flex flex-col gap-2">
             <h3 className="text-sm font-semibold">{s.message}</h3>
             <p
@@ -142,6 +154,15 @@ export function LeadSheet({ lead, closeHref }: { lead: Lead | null; closeHref: s
               <Detail label="Received" value={fullDateTime(new Date(shown.createdAt))} />
             </dl>
           </section>
+
+          <DeleteLead
+            key={`del-${shown.id}`}
+            lead={shown}
+            onDeleted={() => {
+              setDismissed(shown.id);
+              router.replace(closeHref, { scroll: false });
+            }}
+          />
         </div>
       </SheetContent>
     </Sheet>
@@ -191,5 +212,154 @@ function StatusSelect({ id, status }: { id: string; status: LeadStatus }) {
         ))}
       </SelectContent>
     </Select>
+  );
+}
+
+const NONE = "__none";
+const OTHER = "__other";
+
+/**
+ * "Found us via": pick from the list, or Other and type it. A pick saves right away; Other saves
+ * on Save or Enter. Hidden behind a note until the migration adds the column.
+ */
+function FoundViaField({ id, value }: { id: string; value: string | null | undefined }) {
+  const f = leadsPage.sheet.foundVia;
+  const initial = value ? (isFoundViaOption(value) ? value : OTHER) : NONE;
+  const [choice, setChoice] = useState<string>(initial);
+  const [saved, setSaved] = useState<string | null>(value ?? null);
+  const [text, setText] = useState(value && !isFoundViaOption(value) ? value : "");
+  const [pending, startTransition] = useTransition();
+
+  if (value === undefined) {
+    return (
+      <div className="flex flex-col gap-2">
+        <Label>{f.label}</Label>
+        <p className="text-muted-foreground bg-muted rounded-lg p-3 text-xs leading-relaxed">{f.needsMigration}</p>
+      </div>
+    );
+  }
+
+  const save = (next: string | null, rollback: () => void) =>
+    startTransition(async () => {
+      const res = await updateLeadFoundVia(id, next);
+      if (res.ok) {
+        setSaved(next);
+        toast.success(f.saved);
+      } else {
+        rollback();
+        toast.error(leadsPage.sheet.failed, { description: res.error });
+      }
+    });
+
+  const otherText = text.trim();
+  const otherDirty = choice === OTHER && otherText !== "" && otherText !== saved;
+
+  return (
+    <div className="flex flex-col gap-2">
+      <Label htmlFor="lead-found-via">{f.label}</Label>
+      <Select
+        value={choice}
+        disabled={pending}
+        onValueChange={(v) => {
+          const prev = choice;
+          setChoice(v);
+          if (v === OTHER) return; // wait for the text
+          save(v === NONE ? null : v, () => setChoice(prev));
+        }}
+      >
+        <SelectTrigger id="lead-found-via" className="h-10 w-full">
+          <SelectValue placeholder={f.placeholder} />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value={NONE}>
+            <span className="text-muted-foreground">{f.none}</span>
+          </SelectItem>
+          {foundViaOptions.map((o) => (
+            <SelectItem key={o} value={o}>
+              {foundViaLabel[o]}
+            </SelectItem>
+          ))}
+          <SelectItem value={OTHER}>{f.other}</SelectItem>
+        </SelectContent>
+      </Select>
+      {choice === OTHER ? (
+        <form
+          className="flex gap-2"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (otherDirty) save(otherText, () => {});
+          }}
+        >
+          <Input
+            aria-label={f.otherLabel}
+            placeholder={f.otherPlaceholder}
+            value={text}
+            maxLength={FOUND_VIA_MAX}
+            onChange={(e) => setText(e.target.value)}
+            className="h-10"
+            autoFocus={!text}
+          />
+          <Button type="submit" variant="outline" className="h-10" disabled={pending || !otherDirty}>
+            {f.save}
+          </Button>
+        </form>
+      ) : null}
+    </div>
+  );
+}
+
+/** Two steps on purpose: the first press only asks. */
+function DeleteLead({ lead, onDeleted }: { lead: Lead; onDeleted: () => void }) {
+  const d = leadsPage.sheet.remove;
+  const [asking, setAsking] = useState(false);
+  const [pending, startTransition] = useTransition();
+
+  return (
+    <section className="flex flex-col gap-2 border-t pt-5" aria-labelledby="lead-delete-heading">
+      <h3 id="lead-delete-heading" className="text-sm font-semibold">
+        {d.title}
+      </h3>
+      {asking ? (
+        <div role="alert" className="bg-negative-soft flex flex-col gap-3 rounded-lg p-3">
+          <p className="text-sm font-medium">{d.confirm(lead.name)}</p>
+          {lead.client ? <p className="text-muted-foreground text-xs leading-relaxed">{d.clientNote}</p> : null}
+          <div className="grid grid-cols-2 gap-2">
+            <Button variant="outline" className="bg-card" disabled={pending} onClick={() => setAsking(false)}>
+              {d.cancel}
+            </Button>
+            <Button
+              variant="destructive"
+              disabled={pending}
+              onClick={() =>
+                startTransition(async () => {
+                  const res = await deleteLead(lead.id);
+                  if (res.ok) {
+                    toast.success(d.done(lead.name));
+                    onDeleted();
+                  } else {
+                    setAsking(false);
+                    toast.error(d.failed, { description: res.error });
+                  }
+                })
+              }
+            >
+              {pending ? d.deleting : d.yes}
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <>
+          <p className="text-muted-foreground text-xs leading-relaxed">{d.hint}</p>
+          <Button
+            variant="outline"
+            className="text-negative hover:text-negative justify-start"
+            onClick={() => setAsking(true)}
+          >
+            <TbTrash aria-hidden="true" />
+            {d.button}
+          </Button>
+        </>
+      )}
+    </section>
   );
 }

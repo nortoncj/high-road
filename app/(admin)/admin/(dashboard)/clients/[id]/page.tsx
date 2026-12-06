@@ -7,7 +7,7 @@ import { requireAdmin } from "@/lib/admin/auth";
 import { addProject, createStripeCustomer, linkStripe, syncClientStripe } from "@/lib/admin/client-actions";
 import { getClient } from "@/lib/admin/clients";
 import { initials, shortDate, toDate } from "@/lib/admin/format";
-import { leadSourceLabel } from "@/lib/admin/schema";
+import { foundViaText, leadSourceLabel } from "@/lib/admin/schema";
 import { stripeConfigured, stripeDashboardUrl } from "@/lib/admin/stripe-sync";
 import { Avatar, AvatarFallback } from "@/components/admin/ui/avatar";
 import { Button } from "@/components/admin/ui/button";
@@ -153,7 +153,7 @@ export default async function ClientDetailPage({ params }: Props) {
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-medium">{cp.origin.lead(origin.name)}</span>
                     <span className="text-muted-foreground block text-xs">
-                      {[leadSourceLabel[origin.source], origin.service, shortDate(toDate(origin.createdAt), now)].filter(Boolean).join(" · ")}
+                      {[foundViaText(origin.foundVia), leadSourceLabel[origin.source], origin.service, shortDate(toDate(origin.createdAt), now)].filter(Boolean).join(" · ")}
                     </span>
                   </span>
                   <TbArrowUpRight aria-hidden="true" className="text-muted-foreground size-4 shrink-0" />
