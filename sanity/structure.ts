@@ -11,6 +11,17 @@ export const structure: StructureResolver = (S) =>
         .title("Industries")
         .schemaType("industry")
         .child(S.documentTypeList("industry").title("Industries").defaultOrdering([{ field: "sortOrder", direction: "asc" }])),
+      S.listItem()
+        .title("Service areas")
+        .schemaType("location")
+        .child(
+          S.documentTypeList("location")
+            .title("Service areas")
+            .defaultOrdering([
+              { field: "county", direction: "asc" },
+              { field: "sortOrder", direction: "asc" },
+            ]),
+        ),
       S.divider(),
       S.documentTypeListItem("category").title("Categories"),
       S.documentTypeListItem("tag").title("Tags"),

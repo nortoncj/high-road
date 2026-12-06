@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { TbArrowRight, TbCheck, TbChevronDown, TbExternalLink, TbQuote } from "react-icons/tb";
+import { TbArrowRight, TbCheck, TbChevronDown, TbExternalLink, TbMapPin, TbQuote } from "react-icons/tb";
 import { industryPage as copy } from "@/content/industries";
+import { industryAreas, placeName } from "@/content/locations";
 import { CaseStudyRow, Thumb } from "@/components/blog";
 import { caseStudyHref, toCaseStudyCardView } from "@/components/blog/views";
 import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
@@ -177,7 +178,8 @@ export function IndustrySolutions({ industry: it }: { industry: IndustryDetail }
 
 /* ---------- Proof ---------- */
 
-function ProofCard({ study, index }: { study: IndustryCaseStudy; index: number }) {
+/** One case study as a big card. The name link covers the whole card; anything in `footer` sits above it. */
+export function ProofCard({ study, index, footer }: { study: IndustryCaseStudy; index: number; footer?: ReactNode }) {
   const meta = [study.sector, study.location].filter((m): m is string => Boolean(m?.trim()));
   const image = toImg(study.image, { width: 900, aspect: 16 / 10, alt: "" });
   const quote = study.testimonial?.quote?.trim();
@@ -213,6 +215,7 @@ function ProofCard({ study, index }: { study: IndustryCaseStudy; index: number }
           {copy.proof.read}
           <TbArrowRight />
         </span>
+        {footer ? <div className={styles.proofFooter}>{footer}</div> : null}
       </div>
     </Reveal>
   );
@@ -255,11 +258,19 @@ export function IndustryProof({ industry: it }: { industry: IndustryDetail }) {
 
 /* ---------- Questions ---------- */
 
-export function IndustryFaqs({ faqs }: { faqs: NonNullable<IndustryDetail["faqs"]> }) {
+export function IndustryFaqs({
+  faqs,
+  eyebrow = copy.faqs.eyebrow,
+  heading = copy.faqs.heading,
+}: {
+  faqs: NonNullable<IndustryDetail["faqs"]>;
+  eyebrow?: string;
+  heading?: string;
+}) {
   return (
     <section id="faqs" className={styles.section} aria-labelledby="faqs-heading">
       <div className="container">
-        <SectionHead id="faqs-heading" eyebrow={copy.faqs.eyebrow} heading={copy.faqs.heading} />
+        <SectionHead id="faqs-heading" eyebrow={eyebrow} heading={heading} />
         <div className={styles.faqs}>
           {faqs.map((f) => (
             <details key={f._key} className={styles.faq}>
@@ -299,6 +310,38 @@ export function OtherIndustries({ industry: it }: { industry: IndustryDetail }) 
           <li>
             <Link href={copy.crumbs.home.href} className={`${styles.chip} ${styles.chipAll}`}>
               {copy.others.all}
+              <TbArrowRight aria-hidden="true" />
+            </Link>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  );
+}
+
+/* ---------- Service areas ---------- */
+
+/** The towns this industry is listed on, so a Clearwater roofer can find the Clearwater page. */
+export function IndustryAreas({ industry: it }: { industry: IndustryDetail }) {
+  if (!it.areas?.length) return null;
+  return (
+    <nav className={styles.others} aria-labelledby="areas-heading">
+      <div className="container">
+        <h2 id="areas-heading" className={styles.othersHeading}>
+          {industryAreas.label(it.name)}
+        </h2>
+        <ul className={styles.chips}>
+          {it.areas.map((a, i) => (
+            <li key={a.slug} className="settle" style={{ "--i": i % 8 } as CSSProperties}>
+              <Link href={`/service-areas/${a.slug}`} className={styles.chip}>
+                <TbMapPin aria-hidden="true" />
+                {placeName(a)}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link href="/service-areas" className={`${styles.chip} ${styles.chipAll}`}>
+              {industryAreas.all}
               <TbArrowRight aria-hidden="true" />
             </Link>
           </li>

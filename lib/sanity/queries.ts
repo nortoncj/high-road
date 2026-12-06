@@ -57,6 +57,10 @@ export const POST_QUERY = `*[${LIVE_POST} && slug.current == $slug][0]{
 }`;
 
 const INDUSTRY_ORDER = `order(coalesce(sortOrder, 999) asc, name asc)`;
+const LOCATION_ORDER = `order(county asc, coalesce(sortOrder, 999) asc, name asc)`;
+
+/** Enough of an industry for a linked card. */
+const INDUSTRY_LINK = `_id, name, line, group, "slug": slug.current, "image": image${IMAGE}`;
 
 export const INDUSTRIES_QUERY = `*[_type == "industry" && defined(slug.current)] | ${INDUSTRY_ORDER}{
   _id, name, group, line, clientWork,
@@ -81,7 +85,10 @@ export const INDUSTRY_QUERY = `*[_type == "industry" && slug.current == $slug][0
   },
   "otherCaseStudies": *[_type == "caseStudy" && defined(slug.current) && !(_id in coalesce(^.caseStudies[]._ref, []))]
     | order(featured desc, publishedAt desc)[0...3]{ ${CASE_STUDY_CARD} },
-  "others": *[_type == "industry" && defined(slug.current) && _id != ^._id] | ${INDUSTRY_ORDER}{ name, group, "slug": slug.current }
+  "others": *[_type == "industry" && defined(slug.current) && _id != ^._id] | ${INDUSTRY_ORDER}{ name, group, "slug": slug.current },
+  // Areas that list this industry, or where one of its case studies is
+  "areas": *[_type == "location" && defined(slug.current) && (references(^._id) || _id in coalesce(^.caseStudies[]->serviceArea._ref, []))]
+    | ${LOCATION_ORDER}{ name, state, county, "slug": slug.current }
 }`;
 
 export const CASE_STUDIES_QUERY = `*[_type == "caseStudy" && defined(slug.current)] | order(featured desc, publishedAt desc){ ${CASE_STUDY_CARD} }`;
@@ -99,6 +106,7 @@ export const CASE_STUDY_QUERY = `*[_type == "caseStudy" && slug.current == $slug
   "gallery": gallery[]${IMAGE},
   testimonial{ quote, authorName, authorBusiness, "authorPhoto": authorPhoto${IMAGE} },
   "industryPage": *[_type == "industry" && references(^._id)][0]{ name, "slug": slug.current },
+  "area": serviceArea->{ name, state, "slug": slug.current },
   // Filter the references (keeps the Studio order), then follow them. Skips unpublished or future posts.
   "pickedPosts": relatedPosts[defined(@->slug.current) && (!defined(@->publishedAt) || @->publishedAt <= now())]->{ ${POST_CARD} },
   "latestPosts": *[${LIVE_POST}] | order(publishedAt desc)[0...3]{ ${POST_CARD} }
@@ -112,5 +120,46 @@ export const FEED_QUERY = `{
   "caseStudies": *[_type == "caseStudy" && defined(slug.current)] | order(publishedAt desc){
     "slug": slug.current, "updatedAt": _updatedAt
   },
-  "industries": *[_type == "industry" && defined(slug.current)]{ "slug": slug.current, "updatedAt": _updatedAt }
+  "industries": *[_type == "industry" && defined(slug.current)]{ "slug": slug.current, "updatedAt": _updatedAt },
+  "locations": *[_type == "location" && defined(slug.current)]{ "slug": slug.current, "updatedAt": _updatedAt }
+}`;
+
+/* ---------- Service areas ---------- */
+
+// Client work in an area is every case study whose "Service area" points at it.
+const LOCAL_WORK = `*[_type == "caseStudy" && defined(slug.current) && serviceArea._ref == ^._id]`;
+
+export const LOCATIONS_QUERY = `*[_type == "location" && defined(slug.current)] | ${LOCATION_ORDER}{
+  _id, name, state, county, line,
+  "slug": slug.current,
+  "image": image${IMAGE},
+  "industries": industries[defined(@->slug.current)]->name,
+  "work": ${LOCAL_WORK}{ "industry": *[_type == "industry" && defined(slug.current) && references(^._id)][0].name }
+}`;
+
+/** Name and link for every area, for the footer. */
+export const LOCATION_LINKS_QUERY = `*[_type == "location" && defined(slug.current)] | ${LOCATION_ORDER}{ name, state, county, "slug": slug.current }`;
+
+export const LOCATION_SLUGS_QUERY = `*[_type == "location" && defined(slug.current)].slug.current`;
+
+export const LOCATION_QUERY = `*[_type == "location" && slug.current == $slug][0]{
+  _id, name, state, county, line, eyebrow, headline, intro, localNotes, faqs, cta, seo,
+  "slug": slug.current,
+  "updatedAt": _updatedAt,
+  "image": image${IMAGE},
+  "caseStudies": ${LOCAL_WORK} | order(featured desc, publishedAt desc){
+    ${CASE_STUDY_CARD},
+    "highlight": coalesce(results[0]{ label, value }, outcomes[0]{ "label": metric, "value": after }),
+    "testimonial": testimonial{ quote, authorName, authorBusiness },
+    "industry": *[_type == "industry" && defined(slug.current) && references(^._id)][0]{ ${INDUSTRY_LINK} }
+  },
+  "pickedIndustries": industries[defined(@->slug.current)]->{ ${INDUSTRY_LINK} },
+  // For an area with no client work yet: work from the same county first, then the newest anywhere
+  "countyWork": *[_type == "caseStudy" && defined(slug.current) && serviceArea->county == ^.county && serviceArea._ref != ^._id]
+    | order(featured desc, publishedAt desc)[0...3]{ ${CASE_STUDY_CARD} },
+  "latestWork": *[_type == "caseStudy" && defined(slug.current) && !(serviceArea._ref == ^._id)]
+    | order(featured desc, publishedAt desc)[0...3]{ ${CASE_STUDY_CARD} },
+  "nearby": nearby[defined(@->slug.current)]->{ name, state, "slug": slug.current },
+  "sameCounty": *[_type == "location" && defined(slug.current) && county == ^.county && _id != ^._id]
+    | ${LOCATION_ORDER}{ name, state, "slug": slug.current }
 }`;

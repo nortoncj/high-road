@@ -1,0 +1,221 @@
+import { defineArrayMember, defineField, defineType } from "sanity";
+
+/**
+ * One town or city you serve: its card on /service-areas and its own page at /service-areas/<slug>.
+ *
+ * Client work isn't picked here. Each case study has a "Service area" field (Page sections tab), and
+ * the page shows every case study that points at this area. The industries of that work are added to
+ * the "Industries" list on the page automatically.
+ */
+export default defineType({
+  name: "location",
+  title: "Service area",
+  type: "document",
+  icon: () => "📍",
+  groups: [
+    { name: "card", title: "Card", default: true },
+    { name: "page", title: "Page" },
+    { name: "links", title: "Industries and nearby" },
+    { name: "seo", title: "SEO" },
+  ],
+  fields: [
+    /* ---------- Card on /service-areas ---------- */
+    defineField({
+      name: "name",
+      title: "City or town",
+      type: "string",
+      group: "card",
+      description: "Just the name, e.g. 'Tarpon Springs'. The state is added for you.",
+      validation: (rule) => rule.required().max(40),
+    }),
+    defineField({
+      name: "state",
+      title: "State",
+      type: "string",
+      group: "card",
+      initialValue: "FL",
+      validation: (rule) => rule.required().length(2).uppercase(),
+    }),
+    defineField({
+      name: "county",
+      title: "County",
+      type: "string",
+      group: "card",
+      description: "e.g. 'Pinellas County'. Groups the cards on /service-areas and links nearby towns.",
+      validation: (rule) => rule.required().max(40),
+    }),
+    defineField({
+      name: "slug",
+      title: "Slug",
+      type: "slug",
+      group: "card",
+      options: { source: "name", maxLength: 60 },
+      description: "The page lives at /service-areas/<slug>, e.g. tarpon-springs.",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "line",
+      title: "One line",
+      type: "text",
+      rows: 2,
+      group: "card",
+      description: "What you do for businesses here. One sentence. Also the page intro if that's blank.",
+      validation: (rule) => rule.max(160),
+    }),
+    defineField({
+      name: "image",
+      title: "Image",
+      type: "image",
+      group: "card",
+      options: { hotspot: true },
+      description: "A real photo of the town if you have one: downtown, the waterfront, a landmark. Shown 4:3 on the card and beside the headline.",
+      fields: [defineField({ name: "alt", title: "Alt text", type: "string" })],
+    }),
+    defineField({
+      name: "sortOrder",
+      title: "Order",
+      type: "number",
+      group: "card",
+      description: "Lower numbers show first within the county.",
+    }),
+
+    /* ---------- The page ---------- */
+    defineField({
+      name: "eyebrow",
+      title: "Eyebrow",
+      type: "string",
+      group: "page",
+      description: "Small label over the headline. Blank shows “Web design in <name>, <state>”.",
+      validation: (rule) => rule.max(70),
+    }),
+    defineField({
+      name: "headline",
+      title: "Headline",
+      type: "string",
+      group: "page",
+      description: "The H1. Put the town in it, e.g. “Websites that bring Tarpon Springs customers to your door”.",
+      validation: (rule) => rule.required().max(110),
+    }),
+    defineField({
+      name: "intro",
+      title: "Intro",
+      type: "text",
+      rows: 3,
+      group: "page",
+      description: "Two or three sentences under the headline. Say something only true of this town.",
+      validation: (rule) => rule.max(320),
+    }),
+    defineField({
+      name: "localNotes",
+      title: "Working here",
+      type: "array",
+      group: "page",
+      description:
+        "What's different about doing business here: who the customers are, which neighborhoods you cover, how you meet. This is what keeps the page from reading like every other city page, so write it from experience. Two to four.",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "localNote",
+          fields: [
+            defineField({ name: "title", title: "Title", type: "string", validation: (rule) => rule.required().max(80) }),
+            defineField({ name: "body", title: "Detail", type: "text", rows: 3, validation: (rule) => rule.max(320) }),
+          ],
+          preview: { select: { title: "title", subtitle: "body" } },
+        }),
+      ],
+      validation: (rule) => rule.max(4),
+    }),
+    defineField({
+      name: "faqs",
+      title: "Questions",
+      type: "array",
+      group: "page",
+      description: "Questions owners here ask, e.g. “Do you meet in person in Tarpon Springs?” Also shown to Google.",
+      of: [
+        defineArrayMember({
+          type: "object",
+          name: "locationFaq",
+          fields: [
+            defineField({ name: "question", title: "Question", type: "string", validation: (rule) => rule.required() }),
+            defineField({ name: "answer", title: "Answer", type: "text", rows: 4, validation: (rule) => rule.required() }),
+          ],
+          preview: { select: { title: "question", subtitle: "answer" } },
+        }),
+      ],
+    }),
+    defineField({
+      name: "cta",
+      title: "Call to action",
+      type: "object",
+      group: "page",
+      description: "The band at the bottom. Blank fields use the site default.",
+      options: { collapsible: true, collapsed: true },
+      fields: [
+        defineField({ name: "heading", title: "Heading", type: "string" }),
+        defineField({ name: "body", title: "Text", type: "text", rows: 2 }),
+      ],
+    }),
+
+    /* ---------- Industries and nearby ---------- */
+    defineField({
+      name: "industries",
+      title: "Industries",
+      type: "array",
+      group: "links",
+      of: [defineArrayMember({ type: "reference", to: [{ type: "industry" }] })],
+      description:
+        "Trades you serve here, in this order. Industries of your client work in this area are added after these automatically. Each one also lists this area on its own page.",
+      validation: (rule) => rule.unique(),
+    }),
+    defineField({
+      name: "nearby",
+      title: "Nearby areas",
+      type: "array",
+      group: "links",
+      of: [defineArrayMember({ type: "reference", to: [{ type: "location" }] })],
+      description: "Linked at the bottom of the page. Other areas in the same county are added automatically.",
+      validation: (rule) => rule.unique(),
+    }),
+
+    /* ---------- SEO ---------- */
+    defineField({
+      name: "seo",
+      title: "SEO",
+      type: "object",
+      group: "seo",
+      fields: [
+        defineField({
+          name: "title",
+          title: "Title",
+          type: "string",
+          description: "Blank shows “Web Design in <name>, <state>”.",
+          validation: (rule) => rule.max(60),
+        }),
+        defineField({
+          name: "description",
+          title: "Description",
+          type: "text",
+          rows: 3,
+          description: "Blank uses the intro.",
+          validation: (rule) => rule.max(160),
+        }),
+      ],
+    }),
+  ],
+  orderings: [
+    {
+      title: "County, then order",
+      name: "countyOrder",
+      by: [
+        { field: "county", direction: "asc" },
+        { field: "sortOrder", direction: "asc" },
+      ],
+    },
+  ],
+  preview: {
+    select: { name: "name", state: "state", county: "county", media: "image" },
+    prepare({ name, state, county, media }) {
+      return { title: state ? `${name}, ${state}` : name, subtitle: county, media };
+    },
+  },
+});

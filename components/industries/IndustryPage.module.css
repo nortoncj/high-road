@@ -417,6 +417,18 @@
   inset: 0;
 }
 
+/* Extra links under a card (e.g. the industry page), lifted above the card-wide link */
+.proofFooter {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  align-self: stretch;
+}
+
 .proofText {
   margin: 0;
   font-size: 17px;
@@ -546,6 +558,11 @@
 
 .others {
   padding-block: 0 var(--section-y);
+}
+
+/* Areas strip directly above the other-industries strip: one gap, not two sections' worth */
+.others:has(+ .others) {
+  padding-bottom: 32px;
 }
 
 .othersHeading {

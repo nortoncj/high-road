@@ -9,6 +9,8 @@ export {
   IndustrySolutions,
   IndustryStats,
   OtherIndustries,
+  ProofCard,
+  IndustryAreas,
   industryCrumbs,
   industrySections,
 } from "./IndustryPage";

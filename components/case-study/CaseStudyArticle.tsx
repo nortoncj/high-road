@@ -1,7 +1,9 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { TbAlertTriangle, TbChartBar, TbChevronDown, TbExternalLink, TbListCheck, TbQuote } from "react-icons/tb";
+import { TbAlertTriangle, TbChartBar, TbChevronDown, TbExternalLink, TbListCheck, TbMapPin, TbQuote } from "react-icons/tb";
 import { caseStudyPage as copy } from "@/content/case-study";
+import { placeName } from "@/content/locations";
 import { PortableBody, Thumb } from "@/components/blog";
 import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
@@ -74,6 +76,12 @@ export function CaseStudyArticle({ study: c }: { study: CaseStudyDetail }) {
             <div className={`settle ${styles.badges}`} style={stagger(1)}>
               <span className={styles.badge}>{copy.badge}</span>
               {c.sector ? <span className={styles.badgeQuiet}>{c.sector.trim()}</span> : null}
+              {c.area ? (
+                <Link href={`/service-areas/${c.area.slug}`} className={styles.badgeArea}>
+                  <TbMapPin aria-hidden="true" />
+                  {copy.areaLink(placeName(c.area))}
+                </Link>
+              ) : null}
             </div>
             <p className={`settle ${styles.client}`} style={stagger(2)}>
               {c.name}

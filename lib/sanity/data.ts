@@ -10,13 +10,27 @@ import {
   INDUSTRIES_QUERY,
   INDUSTRY_QUERY,
   INDUSTRY_SLUGS_QUERY,
+  LOCATIONS_QUERY,
+  LOCATION_LINKS_QUERY,
+  LOCATION_QUERY,
+  LOCATION_SLUGS_QUERY,
   POST_QUERY,
   POST_SLUGS_QUERY,
 } from "./queries";
-import type { CaseStudyCard, CaseStudyDetail, Industry, IndustryDetail, PostCard, PostDetail } from "./types";
+import type {
+  CaseStudyCard,
+  CaseStudyDetail,
+  Industry,
+  IndustryDetail,
+  Location,
+  LocationDetail,
+  LocationLink,
+  PostCard,
+  PostDetail,
+} from "./types";
 
 /**
- * Every Sanity read shares this tag. Posts, case studies and industries link to each other, so a
+ * Every Sanity read shares this tag. Posts, case studies, industries and areas link to each other, so a
  * publish clears all of it (app/api/sanity/revalidate). The hourly cacheLife is the safety net
  * for when the webhook isn't set up yet.
  */
@@ -81,16 +95,41 @@ export async function getCaseStudy(slug: string) {
   return sanityFetch<CaseStudyDetail | null>(CASE_STUDY_QUERY, { slug }, null);
 }
 
+export async function getLocations() {
+  "use cache";
+  tagged();
+  return sanityFetch<Location[]>(LOCATIONS_QUERY, {}, []);
+}
+
+export async function getLocationLinks() {
+  "use cache";
+  tagged();
+  return sanityFetch<LocationLink[]>(LOCATION_LINKS_QUERY, {}, []);
+}
+
+export async function getLocationSlugs() {
+  "use cache";
+  tagged();
+  return sanityFetch<string[]>(LOCATION_SLUGS_QUERY, {}, []);
+}
+
+export async function getLocation(slug: string) {
+  "use cache";
+  tagged();
+  return sanityFetch<LocationDetail | null>(LOCATION_QUERY, { slug }, null);
+}
+
 type Feed = {
   posts: { title: string; excerpt: string | null; publishedAt: string | null; slug: string; updatedAt: string; seoDescription: string | null }[];
   caseStudies: { slug: string; updatedAt: string }[];
   industries: { slug: string; updatedAt: string }[];
+  locations: { slug: string; updatedAt: string }[];
 };
 
 export async function getFeed() {
   "use cache";
   tagged();
-  return sanityFetch<Feed>(FEED_QUERY, {}, { posts: [], caseStudies: [], industries: [] });
+  return sanityFetch<Feed>(FEED_QUERY, {}, { posts: [], caseStudies: [], industries: [], locations: [] });
 }
 
 /** Picked items first, then the newest ones, without repeats. */

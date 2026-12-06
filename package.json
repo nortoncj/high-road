@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "sanity:seed": "sanity exec sanity/seed/seed.ts --with-user-token"
+    "sanity:seed": "sanity exec sanity/seed/seed.ts --with-user-token",
+    "sanity:seed-areas": "sanity exec sanity/seed/service-areas.ts --with-user-token"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

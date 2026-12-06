@@ -22,6 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...services.map((s) => serviceHref(s.slug)),
     "/work",
     "/industries",
+    "/service-areas",
     "/blog",
   ];
 
@@ -31,7 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   try {
-    const { posts, caseStudies, industries } = await getFeed();
+    const { posts, caseStudies, industries, locations } = await getFeed();
 
     const postRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
       url: `${SITE_URL}/blog/${post.slug}`,
@@ -48,7 +49,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(industry.updatedAt || Date.now()),
     }));
 
-    return [...staticPages, ...industryRoutes, ...postRoutes, ...caseStudyRoutes];
+    const locationRoutes: MetadataRoute.Sitemap = locations.map((location) => ({
+      url: `${SITE_URL}/service-areas/${location.slug}`,
+      lastModified: new Date(location.updatedAt || Date.now()),
+    }));
+
+    return [...staticPages, ...industryRoutes, ...locationRoutes, ...postRoutes, ...caseStudyRoutes];
   } catch (error) {
     console.error("Failed to generate sitemap:", error);
     return staticPages;

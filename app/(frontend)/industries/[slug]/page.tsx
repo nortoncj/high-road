@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { industryPage as copy } from "@/content/industries";
 import { site } from "@/content/home";
 import {
+  IndustryAreas,
   IndustryFaqs,
   IndustryHero,
   IndustryProblems,
@@ -109,6 +110,7 @@ async function Industry({ params }: Props) {
           href: it.cta?.secondaryHref?.trim() || copy.cta.secondaryCta.href,
         }}
       />
+      <IndustryAreas industry={it} />
       <OtherIndustries industry={it} />
     </>
   );

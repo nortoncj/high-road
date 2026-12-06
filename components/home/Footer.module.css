@@ -119,6 +119,16 @@
   color: var(--on-nav);
 }
 
+.areasHeading a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.areasHeading a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .areasIntro {
   margin: 0;
   font-size: 15px;
@@ -140,6 +150,18 @@
 .regions strong {
   display: block;
   color: var(--on-nav);
+}
+
+/* A town with its own page */
+.cityLink {
+  color: var(--on-nav);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--on-nav) 40%, transparent);
+  text-underline-offset: 3px;
+}
+
+.cityLink:hover {
+  text-decoration-color: currentColor;
 }
 
 .bottom {

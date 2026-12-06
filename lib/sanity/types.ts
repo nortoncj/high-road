@@ -151,6 +151,57 @@ export type IndustryDetail = Omit<Industry, "hasCaseStudy"> & {
   /** Recent work from other industries, for when this one has no case study yet. */
   otherCaseStudies: CaseStudyCard[];
   others: { name: string; slug: string; group: IndustryGroup | null }[];
+  /** Service areas that list this industry or hold one of its case studies. */
+  areas: LocationLink[];
+};
+
+/* ---------- Service areas ---------- */
+
+export type LocationLink = { name: string; state: string; slug: string; county?: string | null };
+
+/** Enough of an industry for a linked card on an area page. */
+export type IndustryLink = {
+  _id: string;
+  name: string;
+  slug: string;
+  line: string | null;
+  group: IndustryGroup | null;
+  image: SanityImage | null;
+};
+
+export type Location = {
+  _id: string;
+  name: string;
+  state: string;
+  county: string;
+  slug: string;
+  line: string | null;
+  image: SanityImage | null;
+  /** Industry names picked in the Studio. */
+  industries: string[] | null;
+  /** One entry per local case study, with its industry's name if it has an industry page. */
+  work: { industry: string | null }[];
+};
+
+export type LocalCaseStudy = IndustryCaseStudy & { industry: IndustryLink | null };
+
+export type LocationDetail = Omit<Location, "industries" | "work"> & {
+  updatedAt: string;
+  eyebrow: string | null;
+  headline: string | null;
+  intro: string | null;
+  localNotes: { _key: string; title: string; body: string | null }[] | null;
+  faqs: Faq[] | null;
+  cta: { heading?: string | null; body?: string | null } | null;
+  seo: { title?: string | null; description?: string | null } | null;
+  /** Case studies whose "Service area" is this one. */
+  caseStudies: LocalCaseStudy[];
+  pickedIndustries: IndustryLink[] | null;
+  /** Fallback proof when there's no local work yet. */
+  countyWork: CaseStudyCard[];
+  latestWork: CaseStudyCard[];
+  nearby: LocationLink[] | null;
+  sameCounty: LocationLink[];
 };
 
 /* ---------- Case studies ---------- */
@@ -198,6 +249,8 @@ export type CaseStudyDetail = CaseStudyCard & {
   systemBuilt: PortableTextBlock[] | null;
   seo: { metaTitle?: string | null; metaDescription?: string | null } | null;
   industryPage: { name: string; slug: string } | null;
+  /** The service area page this client belongs on. */
+  area: LocationLink | null;
   pickedPosts: PostCard[] | null;
   latestPosts: PostCard[];
 };

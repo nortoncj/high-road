@@ -92,6 +92,30 @@
   color: var(--on-brand-tint);
 }
 
+/* Links to the client's service area page */
+.badgeArea {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+  color: var(--accent-text);
+  text-decoration: none;
+  transition: border-color var(--dur-quick) ease;
+}
+
+.badgeArea:hover {
+  border-color: var(--accent);
+}
+
+.badgeArea svg {
+  font-size: 14px;
+}
+
 .client {
   margin: 4px 0 0;
   font-family: var(--font-display);

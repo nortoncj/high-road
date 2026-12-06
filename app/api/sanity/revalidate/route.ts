@@ -8,7 +8,7 @@ import { SANITY_TAG } from "@/lib/sanity/data";
  *
  * Set it up at sanity.io/manage → API → Webhooks:
  *   URL: https://www.webtechninjas.com/api/sanity/revalidate   Method: POST   Dataset: your dataset
- *   Filter: _type in ["post", "caseStudy", "industry", "category", "tag"]
+ *   Filter: _type in ["post", "caseStudy", "industry", "location", "category", "tag"]
  *   Trigger on: create, update, delete   Secret: the same value as SANITY_REVALIDATE_SECRET
  */
 

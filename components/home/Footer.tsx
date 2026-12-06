@@ -2,12 +2,46 @@ import Image from "next/image";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { footer, navLinks, site } from "@/content/home";
+import { getLocationLinks } from "@/lib/sanity/data";
 import styles from "./Footer.module.css";
 
 async function CurrentYear() {
   "use cache";
   cacheLife("days");
   return new Date().getFullYear();
+}
+
+/** "St. Petersburg" and "St Petersburg" are the same town. */
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
+
+/** The county list. Towns with a service area page in Sanity are links (cached; a publish refreshes it). */
+async function AreaList() {
+  const pages = await getLocationLinks();
+  const pageFor = (city: string) => pages.find((p) => norm(p.name) === norm(city));
+  return (
+    <ul className={styles.regions}>
+      {footer.areas.regions.map((r) => (
+        <li key={r.name}>
+          <strong>{r.name}:</strong>{" "}
+          {r.cities.map((city, i) => {
+            const page = pageFor(city);
+            return (
+              <span key={city}>
+                {i > 0 ? ", " : null}
+                {page ? (
+                  <Link href={`/service-areas/${page.slug}`} className={styles.cityLink}>
+                    {city}
+                  </Link>
+                ) : (
+                  city
+                )}
+              </span>
+            );
+          })}
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export function Footer() {
@@ -73,16 +107,10 @@ export function Footer() {
 
         <section className={styles.areas} aria-labelledby="footer-areas">
           <h2 id="footer-areas" className={styles.areasHeading}>
-            {areas.heading}
+            <Link href="/service-areas">{areas.heading}</Link>
           </h2>
           <p className={styles.areasIntro}>{areas.intro}</p>
-          <ul className={styles.regions}>
-            {areas.regions.map((r) => (
-              <li key={r.name}>
-                <strong>{r.name}:</strong> {r.cities.join(", ")}
-              </li>
-            ))}
-          </ul>
+          <AreaList />
           <p className={styles.areasIntro}>{areas.remote}</p>
         </section>
 
