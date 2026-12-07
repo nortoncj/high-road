@@ -27,10 +27,10 @@ const scheduler = schedulers.calendly;
 const business = {
   // "Chris Norton Jr., doing business as WebTech Ninjas" or "WebTech Ninjas LLC". Use the exact legal name.
   legalName: "Webtech Systems LLC, doing business as WebTech Ninjas",
-  city: "Orlando",
+  city: "Sarasota, Florida, USA",
   mailingAddress:
-    "WebTech Ninjas, [Mailing address or PO box], [City], FL [ZIP]",
-  emailProvider: "[Your email provider]",
+    "WebTech Ninjas, Sarasota, FL 34232, USA (no street address for privacy)",
+  emailProvider: "Google Workspace (Gmail)",
   /** Only promise a deadline you'll keep. */
   responseDays: 30,
   clientRecordYears: "2",

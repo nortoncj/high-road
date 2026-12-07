@@ -16,7 +16,7 @@ export type TimelineStep = {
 };
 
 export const aboutMeta = {
-  title: "About Chris Norton, Web Designer and Developer in Orlando, FL",
+  title: "About Chris Norton, Web Designer and Developer in Sarasota, FL",
   description:
     "I'm Chris Norton, an engineer turned web designer who builds fast websites that help local businesses get more calls, bookings and leads.",
   path: "/about",
@@ -114,7 +114,7 @@ export const quickFacts = {
   eyebrow: "Quick facts",
   heading: "The short version",
   facts: [
-    { icon: "pin", label: "Based in", value: "Orlando, Florida" },
+    { icon: "pin", label: "Based in", value: "Sarasota, Florida" },
     { icon: "world", label: "Serving", value: "Local businesses anywhere in the US, by phone and video" },
     { icon: "school", label: "Education", value: "B.S. in Electrical Engineering, Florida International University" },
     { icon: "cert", label: "Certifications", value: "AWS Certified Cloud Practitioner, HubSpot Email Marketing" },

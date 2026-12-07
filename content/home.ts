@@ -106,7 +106,7 @@ export const site = {
   phoneHref: "tel:+17278089853", // TODO: real number, digits only
   email: "chris@webtechninjas.com",
   emailHref: "mailto:chris@webtechninjas.com", // TODO
-  city: "Orlando, FL",
+  city: "Sarasota, FL",
   bookHref: "/book",
   demoHref: "/demo",
   // priceFloor: "$1,500",
@@ -835,7 +835,7 @@ export const trustItems: TrustItem[] = [
     label: "Tracking included",
     detail: "Calls, forms, applications",
   },
-  { icon: "pin", label: "Florida based", detail: "Sarasota and Orlando" },
+  { icon: "pin", label: "Florida based", detail: "Sarasota and surrounding areas" },
 ];
 
 export const demo = {
