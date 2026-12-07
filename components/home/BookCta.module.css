@@ -115,6 +115,105 @@
   border-color: #8fd3d1;
 }
 
+/* ---------- Steps ---------- */
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.progressText {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-subtle);
+}
+
+.progressBar {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(251, 250, 247, 0.16);
+  overflow: hidden;
+}
+
+.progressBar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #8fd3d1;
+  transition: width var(--dur-base) var(--ease-settle);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+  animation: swap 240ms var(--ease-settle) both;
+}
+
+/* display: flex above would otherwise beat the hidden attribute */
+.step[hidden] {
+  display: none;
+}
+
+/* The one question on each step, bigger than a normal label */
+.field label.question {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.fieldError {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffb3cb;
+}
+
+.field input[aria-invalid="true"] {
+  border-color: #ffb3cb;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+.actions .submit {
+  flex: 1;
+  padding: 0 16px;
+  white-space: nowrap;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 52px;
+  padding: 0 14px;
+  border: 1px solid rgba(251, 250, 247, 0.4);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.back:hover:not(:disabled) {
+  border-color: var(--ink-muted);
+}
+
+.back:focus-visible {
+  outline: 2px solid #8fd3d1;
+  outline-offset: 3px;
+}
+
 .hint {
   margin: 0;
   font-size: 14px;
@@ -232,8 +331,13 @@
 
 @media (prefers-reduced-motion: reduce) {
   .bg,
-  .done {
+  .done,
+  .step {
     animation: none;
+  }
+
+  .progressBar span {
+    transition: none;
   }
 
   .spin {

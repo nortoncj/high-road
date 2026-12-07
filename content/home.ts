@@ -728,11 +728,15 @@ export const book = {
   heading: "Let's make it easier to win the next job.",
   body: "We'll review your website, Google listing, and how customers reach your business. You'll leave with a clearer picture of what's working, what's missing, and what could improve.",
   image: { src: ctaBg.src, alt: "electrician walking towards van" },
+  // One question per step, same pattern as the /book message form. Everything is sent in one submit at the end.
+  progress: (n: number, total: number) => `Step ${n} of ${total}`,
+  next: "Next",
+  back: "Back",
   fields: {
-    name: { label: "Your name", placeholder: "Dana Ruiz" },
-    business: { label: "Business name", placeholder: "Ruiz Heating & Air" },
+    name: { label: "What's your name?", placeholder: "Dana Ruiz" },
+    business: { label: "What's your business called?", placeholder: "Ruiz Heating & Air" },
     contact: {
-      label: "Best phone or email",
+      label: "Best phone or email to reach you?",
       placeholder: "(555) 555-0142",
       hint: "I'll only use it to set up the call.",
     },
