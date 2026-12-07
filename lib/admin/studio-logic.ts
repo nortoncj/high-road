@@ -81,7 +81,7 @@ export const formats: Record<FormatId, FormatSpec> = {
     png: true,
     fields: [
       { key: "title", label: "Title", kind: "text", placeholder: "How a lead finds you" },
-      { key: "points", label: "Points (one per line, up to 6)", kind: "lines", max: 6, placeholder: "Searches on Google\nSees your reviews\nTaps to call" },
+      { key: "points", label: "Points (one per line, up to 10)", kind: "lines", max: 10, placeholder: "Searches on Google\nSees your reviews\nTaps to call" },
     ],
   },
   thumbnail: {
@@ -127,7 +127,7 @@ export const formats: Record<FormatId, FormatSpec> = {
   carousel: {
     id: "carousel",
     label: "Carousel",
-    blurb: "2 to 6 slides made as one wide image, then cut, so the swipe flows.",
+    blurb: "2 to 10 slides made as one wide image, then cut, so the swipe flows.",
     kind: "carousel",
     ratios: ["1:1", "4:5"],
     defaultRatio: "4:5",
@@ -136,7 +136,7 @@ export const formats: Record<FormatId, FormatSpec> = {
     defaultZone: "top",
     model: "nano-banana-2",
     png: true,
-    fields: [{ key: "slides", label: "Slide text, one line per slide (2 to 6 lines)", kind: "lines", max: 6, placeholder: "Your site gets visits but no calls?\nIt's probably one of these\n1. No tap to call\n2. Slow on phones\n3. No reviews\nBook a free 20 min call" }],
+    fields: [{ key: "slides", label: "Slide text, one line per slide (2 to 10 lines)", kind: "lines", max: 10, placeholder: "Your site gets visits but no calls?\nIt's probably one of these\n1. No tap to call\n2. Slow on phones\n3. No reviews\nBook a free 20 min call" }],
   },
   quote: {
     id: "quote",
@@ -309,7 +309,7 @@ export function textFor(input: Pick<PromptInput, "format" | "fields" | "angle">)
     case "quote":
       return [f.quote && quote(f.quote), f.author && `- ${clean(f.author)}`].filter(Boolean) as string[];
     case "infographic":
-      return [f.title && quote(f.title), ...lines(f.points).map((l, i) => `${i + 1}. ${l}`)].filter(Boolean) as string[];
+      return [f.title && quote(f.title), ...lines(f.points, 10).map((l, i) => `${i + 1}. ${l}`)].filter(Boolean) as string[];
     case "ad":
       return [f.headline && quote(f.headline), f.offer && quote(f.offer), f.cta && `button: ${quote(f.cta)}`].filter(Boolean) as string[];
     case "blog-hero":
@@ -347,7 +347,7 @@ const formatBrief: Record<FormatId, (i: PromptInput) => string[]> = {
   carousel: (i) => {
     const n = i.slides ?? 4;
     const band = Math.round((i.safeBand ?? 1) * 100);
-    const slides = lines(i.fields.slides, 6);
+    const slides = lines(i.fields.slides, 10);
     return [
       `One extra-wide image made of exactly ${n} equal panels side by side. Each panel is one Instagram carousel slide in ${i.ratio} shape. The background and artwork flow continuously from panel to panel so swiping feels seamless, but no text, face or key object crosses the line between two panels.`,
       ...(band < 100 ? [`Keep every piece of text and every face inside the middle ${band}% of the height; the top and bottom will be trimmed.`] : []),

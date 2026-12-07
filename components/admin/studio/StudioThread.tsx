@@ -165,7 +165,7 @@ export function StudioThread({ initial, presets, initialFormat }: { initial: Thr
     const userMsgs = state.messages.filter((m) => m.role === "user");
     const meta = (userMsgs[userMsgs.length - 1]?.meta ?? {}) as { fields?: Record<string, string> };
     const f = meta.fields ?? {};
-    if (a.origin === "slide" && a.slideIndex) return { headline: lines(f.slides)[a.slideIndex - 1] ?? "", zone: "top" };
+    if (a.origin === "slide" && a.slideIndex) return { headline: lines(f.slides, 10)[a.slideIndex - 1] ?? "", zone: "top" };
     return {
       headline: f.headline || f.quote || f.title || f.offer || "",
       sub: f.quote ? (f.author ? `- ${f.author}` : "") : f.headline && f.offer ? f.offer : "",

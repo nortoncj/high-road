@@ -95,7 +95,7 @@ export function planRequests(
   if (f.kind === "carousel") {
     // Only Nano Banana 2 makes the extra-wide strips; it's also the cheap one.
     const m = imageModels["nano-banana-2"];
-    const n = Math.min(6, Math.max(2, lines(p.fields.slides).length || p.slideCount || 4));
+    const n = Math.min(10, Math.max(2, lines(p.fields.slides, 10).length || p.slideCount || 4));
     const c = planCarousel(n, p.ratio, m.ratios);
     const pi: PromptInput = { format: "carousel", brief: p.brief, fields: p.fields, preset: ctx.preset, textMode: p.textMode, zone: p.zone, ratio: p.ratio, editing: false, refs: images.length, slides: n, safeBand: c.safeBand };
     const prompt = buildImagePrompt(pi);

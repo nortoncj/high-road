@@ -111,7 +111,7 @@ export function Composer({
   const vm = videoModels[state.video.model];
   const ratioOptions = (f.kind === "video" ? vm.ratios : f.ratios).map((r) => ({ value: r, label: r }));
   const cents = estimateCents({ format: state.format, quality: state.quality, count: state.count, imageModel: state.imageModel, editing: Boolean(state.base), refs: state.attachments.filter((a) => a.kind === "image").length + (state.base ? 1 : 0), video: state.video });
-  const slideLines = lines(state.fields.slides).length;
+  const slideLines = lines(state.fields.slides, 10).length;
 
   async function attach(files: FileList | null) {
     if (!files?.length) return;
@@ -228,7 +228,7 @@ export function Composer({
         {f.kind === "carousel" && !slideLines ? (
           <Mini label={t.slides}>
             <select className={selectCls} value={state.slideCount} onChange={(e) => set("slideCount", Number(e.target.value))}>
-              {[2, 3, 4, 5, 6].map((n) => (
+              {[2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
                 <option key={n} value={n}>
                   {n}
                 </option>
