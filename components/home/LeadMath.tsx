@@ -38,7 +38,7 @@ export function LeadMath() {
   ];
 
   return (
-    <section className={styles.section} aria-labelledby="math-heading">
+    <section id="lead-math" className={styles.section} aria-labelledby="math-heading">
       <div className={`container ${styles.grid}`}>
         <div className={styles.left}>
           <header className={styles.header}>

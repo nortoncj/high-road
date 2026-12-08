@@ -23,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/industries",
     "/service-areas",
     "/blog",
+    "/resources",
   ];
 
   const staticPages: MetadataRoute.Sitemap = staticRoutes.map((route) => ({

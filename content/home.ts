@@ -125,6 +125,7 @@ export const navLinks: NavLink[] = [
   { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
+  { label: "Resources", href: "/resources" },
 ];
 
 export const hero = {

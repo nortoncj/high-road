@@ -1,0 +1,14 @@
+import "server-only";
+
+/**
+ * What gets emailed for each checklist and download, keyed by the resource's `id` in resources.ts.
+ * Server-only, so these links never ship to the browser and the email gate can't be skipped.
+ *
+ * Either a file in /public (e.g. put the PDF at public/downloads/gbp-checklist.pdf and write
+ * "/downloads/gbp-checklist.pdf"), or a full link such as a Google Doc or Sheet "make a copy" URL.
+ * Then flip that resource to `status: "live"` in resources.ts.
+ */
+export const resourceFiles: Record<string, string> = {
+  // "gbp-checklist": "/downloads/gbp-checklist.pdf",
+  // "lead-tracker": "https://docs.google.com/spreadsheets/d/.../copy",
+};

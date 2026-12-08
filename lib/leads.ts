@@ -18,7 +18,7 @@ export type Lead = {
   phone: string | null;
   website: string | null;
   message: string;
-  source: "contact" | "book";
+  source: "contact" | "book" | "home" | "resource";
   status: LeadStatus;
   email_sent: boolean;
 };
