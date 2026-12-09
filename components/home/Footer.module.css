@@ -97,6 +97,18 @@
   padding-block: 6px;
 }
 
+/* A column title that's also a link (Free resources) keeps the title look */
+.colTitle a {
+  padding-block: 0;
+  color: inherit;
+}
+
+/* "Browse all free resources": the way into the rest, in sea-glass so it reads as the next step */
+.col a.allLink {
+  color: #8fd3d1;
+  font-weight: 700;
+}
+
 .mono {
   font-family: var(--font-mono);
 }
@@ -186,10 +198,6 @@
 }
 
 @media (min-width: 720px) {
-  .columns {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   .regions {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -213,7 +221,7 @@
   }
 
   .columns {
-    grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr));
   }
 
   .regions {

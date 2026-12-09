@@ -24,6 +24,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/service-areas",
     "/blog",
     "/resources",
+    "/resources/missed-call-calculator",
   ];
 
   const staticPages: MetadataRoute.Sitemap = staticRoutes.map((route) => ({

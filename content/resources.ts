@@ -144,7 +144,8 @@ export const resources: Resource[] = [
     title: "Missed call cost calculator",
     body: "How many calls go to voicemail each week, and what's the average job worth? See what slips away every month.",
     meta: ["Calculator", "2 min"],
-    status: "soon",
+    status: "live",
+    href: "/resources/missed-call-calculator",
   },
   {
     id: "gbp-checklist",
@@ -204,6 +205,17 @@ export const resources: Resource[] = [
 
 /** Every resource, the featured tool included. The server looks requests up here, never trusting the form. */
 export const allResources: Resource[] = [featuredTool.resource, ...resources];
+
+/** Where a link to a resource should go: the tool's own page, or its card on /resources. */
+export const resourceLink = (r: Resource) => r.href ?? `${resourcesMeta.path}#${r.id}`;
+
+/** The "Free resources" column in the site footer. Lists live resources only, featured tool first. */
+export const resourcesFooter = {
+  title: "Free resources",
+  /** Most to list before "all" takes over. */
+  max: 5,
+  all: { label: "Browse all free resources", href: resourcesMeta.path },
+};
 
 /** The email form, in the pop-up on /resources and in place of a tool on its own page. */
 export const resourceGate = {

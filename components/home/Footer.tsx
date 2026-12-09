@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { footer, navLinks, site } from "@/content/home";
+import { allResources, resourceLink, resourcesFooter } from "@/content/resources";
 import { getLocationLinks } from "@/lib/sanity/data";
 import styles from "./Footer.module.css";
 
@@ -10,6 +11,11 @@ async function CurrentYear() {
   cacheLife("days");
   return new Date().getFullYear();
 }
+
+/** Only what's out: a "coming soon" resource would be a dead end. */
+const liveResources = allResources
+  .filter((r) => r.status === "live" && (r.href || r.type !== "tool"))
+  .slice(0, resourcesFooter.max);
 
 /** "St. Petersburg" and "St Petersburg" are the same town. */
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
@@ -64,7 +70,8 @@ export function Footer() {
           <nav aria-label="Footer" className={styles.col}>
             <p className={styles.colTitle}>Quick links</p>
             <ul>
-              {navLinks.map((link) => (
+              {/* Resources has its own column below. */}
+              {navLinks.filter((link) => link.href !== resourcesFooter.all.href).map((link) => (
                 <li key={link.href}>
                   <Link href={link.href}>{link.label}</Link>
                 </li>
@@ -74,6 +81,24 @@ export function Footer() {
               </li>
               <li>
                 <Link href={site.bookHref}>Book a free call</Link>
+              </li>
+            </ul>
+          </nav>
+
+          <nav aria-label="Free resources" className={styles.col}>
+            <p className={styles.colTitle}>
+              <Link href={resourcesFooter.all.href}>{resourcesFooter.title}</Link>
+            </p>
+            <ul>
+              {liveResources.map((r) => (
+                <li key={r.id}>
+                  <Link href={resourceLink(r)}>{r.title}</Link>
+                </li>
+              ))}
+              <li>
+                <Link href={resourcesFooter.all.href} className={styles.allLink}>
+                  {resourcesFooter.all.label}
+                </Link>
               </li>
             </ul>
           </nav>
