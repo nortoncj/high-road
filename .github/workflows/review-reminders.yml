@@ -1,0 +1,22 @@
+name: Review reminders
+
+# Once a day: one reminder to anyone who got a review request 3+ days ago and hasn't tapped it.
+# Runs off the Lightsail box on purpose: no node-cron in the app, nothing lost on a pm2 restart.
+on:
+  schedule:
+    - cron: "23 15 * * *" # 15:23 UTC = 10:23 Eastern (9:23 in summer). Nobody wants a 7am text.
+  workflow_dispatch:
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send due reminders
+        env:
+          SITE_URL: ${{ secrets.SITE_URL }}
+          REVIEW_CRON_SECRET: ${{ secrets.REVIEW_CRON_SECRET }}
+        run: |
+          out=$(curl -s -w "\n%{http_code}" -X POST "$SITE_URL/api/reviews/reminders" \
+            -H "x-cron-secret: $REVIEW_CRON_SECRET")
+          echo "$out"
+          test "$(echo "$out" | tail -n1)" = "200"
