@@ -13,6 +13,8 @@ import { Checklist } from "@/components/admin/projects/Checklist";
 import { DriveCard } from "@/components/admin/projects/DriveCard";
 import { DueChip } from "@/components/admin/projects/DueChip";
 import { ProjectStatusSelect } from "@/components/admin/projects/ProjectStatusSelect";
+import { ReviewRequestCard } from "@/components/admin/reviews/ReviewRequestCard";
+import { getReviewCardData } from "@/lib/admin/review-data";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -28,6 +30,7 @@ export default async function ProjectDetailPage({ params }: Props) {
   const { project: p, today } = found;
   const now = new Date();
   const d = projectPage.details;
+  const review = p.status === "done" && p.client ? await getReviewCardData(p.id, p.client.id) : null;
 
   const warning = p.health === "late" ? projectPage.late(p.daysLate) : p.health === "behind" ? projectPage.behind(p.overdueTasks) : null;
 
@@ -98,6 +101,10 @@ export default async function ProjectDetailPage({ params }: Props) {
         </div>
         <div className="flex min-w-0 flex-col gap-4 sm:gap-6 lg:sticky lg:top-20">
           <DriveCard url={p.driveUrl} action={setDriveUrl.bind(null, p.id)} />
+
+          {review && p.client ? (
+            <ReviewRequestCard projectId={p.id} clientName={p.client.name} {...review} />
+          ) : null}
 
           <Card className="gap-4">
             <CardHeader>
