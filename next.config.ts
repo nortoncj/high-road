@@ -67,6 +67,8 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "cdn.sanity.io" },
+      // Reviewer photos from the Places API (components/home/GoogleReviews.tsx)
+      { protocol: "https", hostname: "lh3.googleusercontent.com" },
       {
         protocol: "https",
         hostname: "images.pexels.com",

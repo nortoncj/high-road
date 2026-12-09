@@ -2,6 +2,7 @@ import {
   About,
   BookCta,
   Faq,
+  GoogleReviews,
   Hero,
   LeadMath,
   Packages,
@@ -29,6 +30,7 @@ export default function Home() {
       <Process />
       <ReportPreview />
       <RecentWork />
+      <GoogleReviews />
       <About />
       <Packages />
       <Faq />

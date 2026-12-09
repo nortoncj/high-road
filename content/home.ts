@@ -426,6 +426,45 @@ export const report = {
   },
 };
 
+/** The Google reviews section. Reviews come live from Google (lib/google-reviews.ts); only the words around them live here. */
+export const googleReviewsCopy = {
+  eyebrow: "Reviews",
+  heading: "What clients say on Google",
+  summary: (count: number) =>
+    `from ${count} Google ${count === 1 ? "review" : "reviews"}`,
+  readAll: "Read every review on Google",
+  write: "Worked with me? Leave a review",
+  postedOn: "Posted on Google",
+  stars: (rating: number) => `Rated ${rating} out of 5`,
+
+  /**
+   * Your Google Business Profile's reviews link (on Google, open your profile > Reviews > Share, or
+   * "Get more reviews" for the write link). Reviewer names and "Read every review" point here.
+   * Left blank, the names show as plain text and the links are hidden.
+   */
+  profileHref: "https://share.google/WlzUYQkMBCje2Khn2",
+  writeReviewHref: "https://g.page/r/CdKzonA1cFvjEAE/review",
+
+  /**
+   * Shown until the live feed works (GOOGLE_PLACE_ID / GOOGLE_MAPS_KEY in lib/google-reviews.ts).
+   * Copy each review word for word from Google. `date` is year-month, shown as "November 2026".
+   */
+  manual: [
+    {
+      author: "John Clark",
+      rating: 5,
+      date: "2026-11",
+      text: "Chris is done a great job getting my website up I went from knowing nothing to a QR code it's been a wonderful adventure !",
+    },
+    {
+      author: "Petra",
+      rating: 5,
+      date: "2026-11",
+      text: "This guy does great work! My website looks clean and professional, exactly what i wanted.",
+    },
+  ],
+};
+
 export const recentWork = {
   eyebrow: "Selected work",
   heading: "Built around what each business needs.",

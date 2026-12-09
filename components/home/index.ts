@@ -6,6 +6,7 @@ export { LeadMath } from "./LeadMath";
 export { Process } from "./Process";
 export { ReportPreview } from "./ReportPreview";
 export { RecentWork } from "./RecentWork";
+export { GoogleReviews } from "./GoogleReviews";
 export { About } from "./About";
 export { Packages } from "./Packages";
 export { Faq } from "./Faq";
