@@ -2,6 +2,7 @@ import React from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Footer, TopNav } from "@/components/home";
 import { buildMetadata } from "@/lib/seo";
+import { jsonLdHtml, siteJsonLd } from "@/lib/schema";
 import "../globals.css";
 
 /**
@@ -83,6 +84,8 @@ function Frontendlayout({
         />
       </head>
       <body className="min-h-full flex flex-col">
+        {/* The business and the website, on every page. Page-level schema points at these by @id. */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(siteJsonLd)} />
         <TopNav />
         <div>{children}</div>
         <Footer />

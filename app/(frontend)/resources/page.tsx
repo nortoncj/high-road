@@ -1,8 +1,8 @@
 import { resources, resourcesCta, resourcesMeta } from "@/content/resources";
-import { site } from "@/content/home";
 import { FeaturedTool, ResourceLibrary, ResourcesHero } from "@/components/resources";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { SITE_URL, buildMetadata } from "@/lib/seo";
+import { businessRef } from "@/lib/schema";
 
 export const metadata = buildMetadata({
   title: resourcesMeta.title,
@@ -20,7 +20,7 @@ export default function ResourcesPage() {
     name: resourcesMeta.title,
     description: resourcesMeta.description,
     url: new URL(resourcesMeta.path, SITE_URL).toString(),
-    publisher: { "@type": "ProfessionalService", name: site.name },
+    publisher: businessRef,
     mainEntity: {
       "@type": "ItemList",
       itemListElement: live.map((r, i) => ({

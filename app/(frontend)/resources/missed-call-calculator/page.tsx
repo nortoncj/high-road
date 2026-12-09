@@ -1,4 +1,3 @@
-import { site } from "@/content/home";
 import { missedCallsCta, missedCallsHero, missedCallsMeta } from "@/content/missed-calls";
 import { MissedCallCalculator, MissedCallFixes, ToolGate } from "@/components/resources";
 import styles from "@/components/resources/MissedCalls.module.css";
@@ -6,6 +5,7 @@ import { Breadcrumbs, breadcrumbJsonLd } from "@/components/ui/Breadcrumbs";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { PageHero } from "@/components/ui/PageHero";
 import { SITE_URL, buildMetadata } from "@/lib/seo";
+import { businessRef } from "@/lib/schema";
 
 export const metadata = buildMetadata({
   title: missedCallsMeta.title,
@@ -23,7 +23,7 @@ const jsonLd = [
     applicationCategory: "BusinessApplication",
     operatingSystem: "Any",
     offers: { "@type": "Offer", price: 0, priceCurrency: "USD" },
-    publisher: { "@type": "ProfessionalService", name: site.name },
+    publisher: businessRef,
   },
   breadcrumbJsonLd(missedCallsHero.crumbs, SITE_URL, missedCallsMeta.path),
 ];

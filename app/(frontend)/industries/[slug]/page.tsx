@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { industryPage as copy } from "@/content/industries";
-import { site } from "@/content/home";
 import {
   IndustryAreas,
   IndustryFaqs,
@@ -20,6 +19,7 @@ import { CtaBand } from "@/components/ui/CtaBand";
 import { getIndustry, getIndustrySlugs } from "@/lib/sanity/data";
 import { toImg } from "@/lib/sanity/image";
 import { SITE_URL, buildMetadata } from "@/lib/seo";
+import { businessRef } from "@/lib/schema";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -68,7 +68,7 @@ async function Industry({ params }: Props) {
       description: it.seo?.description || it.intro || it.line || undefined,
       url,
       audience: { "@type": "BusinessAudience", audienceType: it.name },
-      provider: { "@type": "ProfessionalService", name: site.name, email: site.email, url: SITE_URL },
+      provider: businessRef,
     },
     breadcrumbJsonLd(industryCrumbs(it), SITE_URL, path),
     ...(it.faqs?.length

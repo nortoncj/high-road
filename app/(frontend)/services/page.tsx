@@ -1,7 +1,7 @@
 import { FitCheck, ServiceCta, ServiceFaqs, ServiceGrid, ServiceGuide, ServicesHero } from "@/components/services";
-import { site } from "@/content/home";
 import { serviceHref, services, servicesFaq, servicesMeta } from "@/content/services";
 import { SITE_URL, buildMetadata } from "@/lib/seo";
+import { businessRef } from "@/lib/schema";
 
 export const metadata = buildMetadata({
   title: servicesMeta.title,
@@ -23,7 +23,7 @@ const jsonLd = [
         name: s.label,
         description: s.summary,
         url: new URL(serviceHref(s.slug), SITE_URL).toString(),
-        provider: { "@type": "ProfessionalService", name: site.name, email: site.email, url: SITE_URL },
+        provider: businessRef,
       },
     })),
   },

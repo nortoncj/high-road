@@ -9,9 +9,9 @@ import {
   PricingFaq,
   PricingHero,
 } from "@/components/pricing";
-import { site } from "@/content/home";
 import { addOns, care, faq, meta, packages } from "@/content/pricing";
 import { buildMetadata } from "@/lib/seo";
+import { businessRef } from "@/lib/schema";
 
 export const metadata = buildMetadata({
   title: meta.title,
@@ -50,7 +50,7 @@ const jsonLd = [
     "@context": "https://schema.org",
     "@type": "Service",
     serviceType: "Website design",
-    provider: { "@type": "ProfessionalService", name: site.name, email: site.email, telephone: "+1-727-808-9853" },
+    provider: businessRef,
     areaServed: { "@type": "Country", name: "United States" },
     hasOfferCatalog: {
       "@type": "OfferCatalog",

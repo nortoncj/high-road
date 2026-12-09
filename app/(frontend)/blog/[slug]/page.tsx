@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { blogMeta, post as labels } from "@/content/blog";
-import { site } from "@/content/home";
 import { CaseStudyRow, PostArticle, PostRow, postCrumbs } from "@/components/blog";
 import { toCaseStudyCardView, toPostCardView } from "@/components/blog/views";
 import { breadcrumbJsonLd } from "@/components/ui/Breadcrumbs";
 import { getPost, getPostSlugs, topUp } from "@/lib/sanity/data";
 import { toImg } from "@/lib/sanity/image";
 import { SITE_URL, buildMetadata } from "@/lib/seo";
+import { businessRef, personRef } from "@/lib/schema";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -61,8 +61,8 @@ async function Post({ params }: Props) {
       dateModified: p.updatedAt,
       ...(image ? { image: image.src } : {}),
       mainEntityOfPage: new URL(path, SITE_URL).toString(),
-      author: { "@type": "Person", name: "Chris Norton", url: new URL("/about", SITE_URL).toString() },
-      publisher: { "@type": "Organization", name: site.name, url: SITE_URL },
+      author: { ...personRef, "@type": "Person", name: "Chris Norton", url: new URL("/about", SITE_URL).toString() },
+      publisher: businessRef,
     },
     breadcrumbJsonLd(postCrumbs(p), SITE_URL, path),
   ];

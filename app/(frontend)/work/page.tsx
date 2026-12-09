@@ -5,6 +5,7 @@ import { site } from "@/content/home";
 import { caseStudies, meta, moreWork } from "@/content/work";
 import { getCaseStudies } from "@/lib/sanity/data";
 import { SITE_URL, buildMetadata } from "@/lib/seo";
+import { businessRef, personRef } from "@/lib/schema";
 
 export const metadata = buildMetadata({
   title: meta.title,
@@ -14,7 +15,7 @@ export const metadata = buildMetadata({
 
 // Each project as a CreativeWork, credited to you. Showcased projects point at their case study.
 const showcased = new Set(caseStudies.map((s) => s.caseStudy).filter(Boolean));
-const creator = { "@type": "Person", name: "Chris Norton", worksFor: { "@type": "Organization", name: site.name } };
+const creator = { ...personRef, "@type": "Person", name: "Chris Norton", worksFor: businessRef };
 
 const buildJsonLd = (more: { name: string; slug: string }[]) => ({
   "@context": "https://schema.org",

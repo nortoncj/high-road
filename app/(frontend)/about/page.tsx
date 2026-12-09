@@ -1,6 +1,7 @@
 import { AboutCta, AboutHero, Background, HowIWork, QuickFacts, WhyLocal } from "@/components/about";
 import { aboutMeta, person, quickFacts } from "@/content/about";
 import { buildMetadata } from "@/lib/seo";
+import { PERSON_ID, businessRef } from "@/lib/schema";
 
 export const metadata = buildMetadata({
   title: aboutMeta.title,
@@ -15,6 +16,8 @@ const jsonLd = {
   url: person.url,
   mainEntity: {
     "@type": "Person",
+    // Same id the sitewide business schema uses for its founder (lib/schema.ts).
+    "@id": PERSON_ID,
     name: person.name,
     jobTitle: person.jobTitle,
     url: person.url,
@@ -22,7 +25,7 @@ const jsonLd = {
     sameAs: person.sameAs,
     knowsLanguage: person.knowsLanguage,
     alumniOf: { "@type": "CollegeOrUniversity", name: person.alumniOf },
-    worksFor: { "@type": "Organization", name: person.worksFor },
+    worksFor: businessRef,
     homeLocation: { "@type": "Place", name: "Orlando, Florida" },
     hasCredential: quickFacts.facts
       .filter((f) => f.icon === "cert")

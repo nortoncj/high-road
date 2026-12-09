@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { site } from "@/content/home";
 import { locationPage as copy, placeName } from "@/content/locations";
 import { IndustryFaqs } from "@/components/industries";
 import {
@@ -20,6 +19,7 @@ import { CtaBand } from "@/components/ui/CtaBand";
 import { getLocation, getLocationSlugs } from "@/lib/sanity/data";
 import { toImg } from "@/lib/sanity/image";
 import { SITE_URL, buildMetadata } from "@/lib/seo";
+import { businessRef } from "@/lib/schema";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -76,7 +76,7 @@ async function Location({ params }: Props) {
         containedInPlace: { "@type": "AdministrativeArea", name: `${l.county}, ${l.state}` },
       },
       audience: areaIndustries(l).map((it) => ({ "@type": "BusinessAudience", audienceType: it.name })),
-      provider: { "@type": "ProfessionalService", name: site.name, email: site.email, url: SITE_URL },
+      provider: businessRef,
       ...(l.caseStudies.length
         ? {
             subjectOf: l.caseStudies.map((c) => ({

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { caseStudyPage as copy } from "@/content/case-study";
-import { site } from "@/content/home";
 import { PostRow } from "@/components/blog";
 import { toPostCardView } from "@/components/blog/views";
 import { CaseStudyArticle, CopyLink, JumpNav, caseStudyCrumbs, caseStudySections } from "@/components/case-study";
@@ -12,6 +11,7 @@ import { getCaseStudy, getCaseStudySlugs, topUp } from "@/lib/sanity/data";
 import { toImg } from "@/lib/sanity/image";
 import { readMinutes } from "@/lib/sanity/portable-text";
 import { SITE_URL, buildMetadata } from "@/lib/seo";
+import { businessRef, personRef } from "@/lib/schema";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -66,8 +66,8 @@ async function CaseStudy({ params }: Props) {
       ...(image ? { image: image.src } : {}),
       mainEntityOfPage: new URL(path, SITE_URL).toString(),
       about: { "@type": "Organization", name: c.name },
-      author: { "@type": "Person", name: "Chris Norton", url: new URL("/about", SITE_URL).toString() },
-      publisher: { "@type": "Organization", name: site.name, url: SITE_URL },
+      author: { ...personRef, "@type": "Person", name: "Chris Norton", url: new URL("/about", SITE_URL).toString() },
+      publisher: businessRef,
     },
     breadcrumbJsonLd(caseStudyCrumbs(c), SITE_URL, path),
   ];

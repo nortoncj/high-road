@@ -14,9 +14,9 @@ import {
   serviceCrumbs,
 } from "@/components/services";
 import { breadcrumbJsonLd } from "@/components/ui/Breadcrumbs";
-import { site } from "@/content/home";
 import { getService, serviceHref, servicePage as copy, services } from "@/content/services";
 import { SITE_URL, buildMetadata } from "@/lib/seo";
+import { businessRef } from "@/lib/schema";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -61,7 +61,7 @@ async function Service({ params }: Props) {
       description: s.meta.description,
       url: new URL(path, SITE_URL).toString(),
       image: new URL(s.image.src.src, SITE_URL).toString(),
-      provider: { "@type": "ProfessionalService", name: site.name, email: site.email, url: SITE_URL },
+      provider: businessRef,
       // Local first, remote anywhere in the U.S. (matches the footer's service areas)
       areaServed: [
         { "@type": "Place", name: "Tampa Bay, FL" },

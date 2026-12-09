@@ -1,10 +1,10 @@
-import { site } from "@/content/home";
 import { locationsCta, locationsHero, locationsMeta } from "@/content/locations";
 import { AlsoServing, LocationBrowser, toLocationCardView } from "@/components/locations";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { PageHero } from "@/components/ui/PageHero";
 import { getLocations } from "@/lib/sanity/data";
 import { SITE_URL, buildMetadata } from "@/lib/seo";
+import { businessRef } from "@/lib/schema";
 
 export const metadata = buildMetadata({
   title: locationsMeta.title,
@@ -22,7 +22,7 @@ export default async function ServiceAreasPage() {
     name: locationsMeta.title,
     description: locationsMeta.description,
     url: new URL(locationsMeta.path, SITE_URL).toString(),
-    provider: { "@type": "ProfessionalService", name: site.name, email: site.email, url: SITE_URL },
+    provider: businessRef,
     areaServed: [
       { "@type": "Place", name: "Tampa Bay, FL" },
       ...areas.map((a) => ({ "@type": "City", name: a.place, url: new URL(a.href, SITE_URL).toString() })),

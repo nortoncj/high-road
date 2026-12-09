@@ -1,9 +1,9 @@
 import { industriesCta, industriesMeta, industryBrowser, notListed } from "@/content/industries";
-import { site } from "@/content/home";
 import { IndustriesHero, IndustryBrowser, IndustryMarquee, Playbook, toIndustryView } from "@/components/industries";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { getIndustries } from "@/lib/sanity/data";
 import { SITE_URL, buildMetadata } from "@/lib/seo";
+import { businessRef } from "@/lib/schema";
 
 export const metadata = buildMetadata({
   title: industriesMeta.title,
@@ -22,7 +22,7 @@ export default async function IndustriesPage() {
     name: industriesMeta.title,
     description: industriesMeta.description,
     url: new URL(industriesMeta.path, SITE_URL).toString(),
-    provider: { "@type": "ProfessionalService", name: site.name, email: site.email },
+    provider: businessRef,
     audience: industries.map((i) => ({ "@type": "BusinessAudience", audienceType: i.name })),
   };
 
