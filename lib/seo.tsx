@@ -12,11 +12,19 @@ type MetadataInput = {
 /** The canonical host. webtechninjas.com redirects here (next.config.ts). */
 export const SITE_URL = "https://www.webtechninjas.com";
 
+/** Shown when a page is shared and has no image of its own. 16:9, which Facebook, LinkedIn, X and iMessage all crop well. */
+export const DEFAULT_OG_IMAGE = {
+  url: "/brand/og/main-webtech-og.jpeg",
+  width: 1344,
+  height: 756,
+  alt: "WebTech Ninjas: websites and lead systems for service businesses",
+};
+
 export function buildMetadata({
   title,
   description,
-  image = "/og-image.png",
-  url = "https://webtechninjas.com",
+  image,
+  url = SITE_URL,
   keywords = [],
   path,
   type = "website",
@@ -28,8 +36,13 @@ export function buildMetadata({
     description ||
     "Websites and lead systems for Tampa Bay service businesses: phone-first sites, local SEO, lead tracking and automation.";
 
-  // Ensure absolute OG image URL
-  const absoluteImage = image.startsWith("http") ? image : `${url}${image}`;
+  // Absolute URL on the canonical host, so crawlers don't have to follow the bare-domain redirect.
+  const src = image || DEFAULT_OG_IMAGE.url;
+  const absoluteImage = new URL(src, SITE_URL).toString();
+  // Only the default's size is known. Page images (Sanity, static imports) vary, so leave theirs out.
+  const ogImage = image
+    ? { url: absoluteImage, alt: fullTitle }
+    : { url: absoluteImage, width: DEFAULT_OG_IMAGE.width, height: DEFAULT_OG_IMAGE.height, alt: DEFAULT_OG_IMAGE.alt };
 
   return {
     // -------------------------
@@ -55,14 +68,7 @@ export function buildMetadata({
       description: fullDescription,
       url: canonical,
       siteName: "Webtech Ninjas",
-      images: [
-        {
-          url: absoluteImage,
-          width: 1200,
-          height: 630,
-          alt: fullTitle,
-        },
-      ],
+      images: [ogImage],
       locale: "en_US",
       type,
     },
@@ -74,13 +80,13 @@ export function buildMetadata({
       card: "summary_large_image",
       title: fullTitle,
       description: fullDescription,
-      images: [absoluteImage],
+      images: [{ url: absoluteImage, alt: ogImage.alt }],
       creator: "@chrisnortonjr",
     },
 
     // -------------------------
     // 📱 iMessage / SMS / WhatsApp
     // -------------------------
-    metadataBase: new URL(url),
+    metadataBase: new URL(SITE_URL),
   };
 }
