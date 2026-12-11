@@ -20,9 +20,9 @@ const business = {
 export const termsMeta = {
   title: "Text and Email Terms, WebTech Ninjas",
   description:
-    "What texts and emails WebTech Ninjas sends, how often, and how to stop them. Reply STOP to any text to opt out.",
+    "What texts and emails WebTech Ninjas sends, how often, and how to stop them. Promotions come by email only. Reply STOP to any text to opt out.",
   path: "/terms",
-  effectiveDate: "December 10, 2026",
+  effectiveDate: "December 11, 2026",
 };
 
 const LAWYER = "Check with a lawyer:";
@@ -36,10 +36,12 @@ export const terms = {
   shortVersionTitle: "The short version",
   shortVersion: [
     "I only text you if you said it's OK.",
-    "Texts are about your project or a request for a Google review. No ads.",
+    "Texts are only about your project or a request for a Google review. No promotions or offers by text.",
     "Reply **STOP** to any text to stop them. Reply **HELP** for help.",
     "Message and data rates may apply.",
     "I never sell or share your phone number for marketing.",
+    "Emails can include announcements, promotions and exclusive offers. Texts never do.",
+    "Every promotional email has an unsubscribe link.",
   ],
   tocLabel: "On this page",
 
@@ -69,7 +71,7 @@ export const terms = {
             "**Program name:** WebTech Ninjas project and review texts",
             "**How often:** a review request is one text, plus one reminder 3 days later if you haven't tapped the link. Project texts vary with the work, usually a few a month while we're building.",
             "**Cost:** message and data rates may apply, depending on your phone plan.",
-            "**No ads:** I don't send marketing or promotional texts.",
+            "**No promotions by text:** I don't send ads, offers or announcements by text. Those only go out by email.",
           ],
         },
         {
@@ -131,11 +133,22 @@ export const terms = {
       blocks: [
         {
           type: "p",
-          text: `If we work together, I'll email you about your project, invoices and, once the project is done, a request for a Google review (one email, plus one reminder 3 days later). I won't add you to a newsletter or marketing list unless you ask to join one.`,
+          text: "I send two kinds of email:",
+        },
+        {
+          type: "list",
+          items: [
+            "**Project and account emails.** If we work together: your project, invoices and, once the project is done, a request for a Google review (one email, plus one reminder 3 days later). These continue while we're working together.",
+            "**Promotional emails.** Announcements, news, promotions and exclusive offers from WebTech Ninjas. You may get these if you're a client, contacted me, booked a call or downloaded a free resource. I send them a few times a month at most.",
+          ],
         },
         {
           type: "p",
-          text: `Don't want the review emails? Reply to any of them and say so, or email ${site.email}. Project and billing emails continue while we're working together.`,
+          text: `**To stop promotional emails,** click the unsubscribe link at the bottom of any of them, or email ${site.email}. I'll take you off within 10 business days. Unsubscribing doesn't stop project, billing or review emails. To stop review emails, reply to one and say so.`,
+        },
+        {
+          type: "p",
+          text: "Promotions and offers only ever come by email, never by text.",
         },
       ],
     },

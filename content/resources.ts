@@ -238,7 +238,7 @@ export const resourceGate = {
   } satisfies Record<ResourceType, string>,
   sending: "Sending...",
   opening: "Opening...",
-  consent: "No spam, ever. I won't sell or share your email, and you can unsubscribe any time.",
+  consent: "I'll also email you occasional news and offers. Unsubscribe any time. I won't sell or share your email.",
   privacy: { label: "Privacy policy", href: "/privacy" },
   close: "Close",
   sent: {

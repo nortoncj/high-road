@@ -60,6 +60,6 @@ export const book = {
     },
     submit: "Send message",
     sending: "Sending",
-    privacy: "I'll only use this to reply to you. No newsletters, no list.",
+    privacy: "I'll use this to reply to you, plus occasional news and offers by email. Unsubscribe any time. [Privacy policy](/privacy) · [Terms](/terms)",
   },
 };

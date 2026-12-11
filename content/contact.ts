@@ -53,7 +53,7 @@ export const contactForm = {
   },
   submit: "Send message",
   sending: "Sending...",
-  privacy: "By sending this, you agree to the [Privacy policy](/privacy).",
+  privacy: "By sending this, you agree to the [Privacy policy](/privacy) and [Text and email terms](/terms).",
   errors: {
     name: "Please add your name.",
     email: "That email doesn't look right.",

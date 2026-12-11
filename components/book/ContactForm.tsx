@@ -279,7 +279,9 @@ export function ContactForm() {
           </div>
           <p className={styles.privacy}>
             <TbLock aria-hidden="true" />
-            {m.privacy}
+            <span>
+              <RichText text={m.privacy} />
+            </span>
           </p>
         </div>
       </form>

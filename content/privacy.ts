@@ -41,7 +41,7 @@ export const privacyMeta = {
   description:
     "What webtechninjas.com collects, why, who it's shared with, and how to have your information deleted. Plain English, no fine print games.",
   path: "/privacy",
-  effectiveDate: "December 10, 2026",
+  effectiveDate: "December 11, 2026",
 };
 
 const LAWYER = "Check with a lawyer:";
@@ -64,7 +64,7 @@ export const privacy = {
   shortVersionTitle: "The short version",
   shortVersion: [
     "I collect what you type into my contact form or scheduler, plus basic data about how people use the site.",
-    "I use it to reply to you, run our call, and see which pages work.",
+    "I use it to reply to you, run our call, see which pages work, and send you emails about news and offers (unsubscribe any time).",
     "I don't sell your information for money.",
     `I use ${trackers}, which use cookies. You can block them.`,
     "Email me and I'll delete your information.",
@@ -140,11 +140,11 @@ export const privacy = {
         },
         {
           type: "p",
-          text: "I won't add you to a newsletter or marketing email list unless you ask to join one.",
+          text: "**Promotional emails:** if you're a client, contacted me, booked a call or downloaded a free resource, I may email you announcements, promotions and exclusive offers. Every one has an unsubscribe link, and unsubscribing takes you off for good. Details are in the [text and email terms](/terms).",
         },
         {
           type: "p",
-          text: "**Texts:** I only text you about your project or to ask for a Google review, and only if you said it's OK. Reply STOP to any text to stop them. The [text and email terms](/terms) cover how often and how to opt out.",
+          text: "**Texts:** I only text you about your project or to ask for a Google review, and only if you said it's OK. I never send promotions or offers by text. Reply STOP to any text to stop them. The [text and email terms](/terms) cover how often and how to opt out.",
         },
         {
           type: "p",
@@ -185,7 +185,7 @@ export const privacy = {
             ],
             [
               "[Brevo](https://www.brevo.com/legal/privacypolicy/)",
-              "Sends me an email alert when you send the contact form, and sends clients their review request emails",
+              "Sends me an email alert when you send the contact form, sends review request emails, and sends promotional emails and handles unsubscribes",
             ],
             ...ifMeta([
               "[Meta](https://www.facebook.com/privacy/policy)",
@@ -305,6 +305,10 @@ export const privacy = {
             [
               "Client contracts, invoices and project records",
               `As long as tax and business laws require, usually ${business.clientRecordYears} years`,
+            ],
+            [
+              "The list of people who unsubscribed from promotional emails",
+              "For good, so you're never emailed promotions again by mistake",
             ],
             [
               "Google Analytics data",
