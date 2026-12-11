@@ -30,7 +30,7 @@ export function pageTitle(title?: string): string {
 
 /** Shown when a page is shared and has no image of its own. 16:9, which Facebook, LinkedIn, X and iMessage all crop well. */
 export const DEFAULT_OG_IMAGE = {
-  url: "/brand/og/main-webtech-og.jpeg",
+  url: "/brand/og/main-webtech-og.png",
   width: 1344,
   height: 756,
   alt: "WebTech Ninjas: websites and lead systems for service businesses",
