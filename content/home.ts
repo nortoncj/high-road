@@ -842,7 +842,7 @@ export const footer = {
   },
   legal: [
     { label: "Privacy policy", href: "/privacy" },
-    { label: "Terms of service", href: "/terms" },
+    { label: "Text and email terms", href: "/terms" },
   ] satisfies NavLink[],
 };
 

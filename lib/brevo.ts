@@ -8,6 +8,8 @@ export type LeadForEmail = {
   website: string | null;
   message: string;
   source: string;
+  /** Ticked "OK to text me" on the form. */
+  smsConsent?: boolean;
 };
 
 const esc = (s: string) =>
@@ -33,6 +35,7 @@ export async function sendLeadAlert(lead: LeadForEmail): Promise<boolean> {
   const lines = [
     `Name: ${lead.name}`,
     reach,
+    ...(lead.phone ? [`OK to text: ${lead.smsConsent ? "yes" : "no"}`] : []),
     `Website: ${lead.website || "none"}`,
     `From: ${origin}`,
     "",

@@ -95,7 +95,14 @@ export async function saveClient(_prev: FormState, fd: FormData): Promise<FormSt
       return { error: error.message, values: typed(fd) };
     }
     savedId = String((data as Record<string, unknown>)[C.columns.id]);
-    if (leadId) await db.from(L.table).update({ [L.columns.status]: "won" }).eq(L.columns.id, leadId);
+    if (leadId) {
+      await db.from(L.table).update({ [L.columns.status]: "won" }).eq(L.columns.id, leadId);
+      // They ticked "OK to text me" on the website form: carry that proof over so you don't have to ask again.
+      const { data: lead } = await db.from(L.table).select("sms_consent_at").eq(L.columns.id, leadId).maybeSingle<{ sms_consent_at: string | null }>();
+      if (lead?.sms_consent_at) {
+        await db.from(C.table).update({ sms_consent_at: lead.sms_consent_at, sms_consent_source: "web_form" }).eq(C.columns.id, savedId);
+      }
+    }
   }
 
   revalidatePath("/admin", "layout");

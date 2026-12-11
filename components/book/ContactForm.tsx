@@ -5,6 +5,7 @@ import { TbArrowLeft, TbArrowRight, TbLoader2, TbLock } from "react-icons/tb";
 import posthog from "posthog-js";
 import { book } from "@/content/book";
 import { contactForm } from "@/content/contact";
+import { RichText } from "@/components/legal/RichText";
 import { submitLead, type ContactState, type Field } from "@/components/contact/actions";
 import styles from "./ContactForm.module.css";
 
@@ -232,6 +233,12 @@ export function ContactForm() {
                 {f.phone.hint}
               </p>
               {fieldError("phone")}
+              <label className={styles.consent}>
+                <input type="checkbox" name="sms_consent" value="yes" defaultChecked={v.smsConsent === "yes"} />
+                <span>
+                  <RichText text={contactForm.smsConsent} />
+                </span>
+              </label>
             </div>
           </div>
         </fieldset>

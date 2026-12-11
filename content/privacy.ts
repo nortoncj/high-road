@@ -41,7 +41,7 @@ export const privacyMeta = {
   description:
     "What webtechninjas.com collects, why, who it's shared with, and how to have your information deleted. Plain English, no fine print games.",
   path: "/privacy",
-  effectiveDate: "October 1, 2023",
+  effectiveDate: "December 10, 2026",
 };
 
 const LAWYER = "Check with a lawyer:";
@@ -142,6 +142,14 @@ export const privacy = {
           type: "p",
           text: "I won't add you to a newsletter or marketing email list unless you ask to join one.",
         },
+        {
+          type: "p",
+          text: "**Texts:** I only text you about your project or to ask for a Google review, and only if you said it's OK. Reply STOP to any text to stop them. The [text and email terms](/terms) cover how often and how to opt out.",
+        },
+        {
+          type: "p",
+          text: "**I never sell, rent or share your phone number or your OK to be texted with anyone for their marketing.**",
+        },
       ],
     },
     {
@@ -177,12 +185,16 @@ export const privacy = {
             ],
             [
               "[Brevo](https://www.brevo.com/legal/privacypolicy/)",
-              "Sends me an email alert when you send the contact form",
+              "Sends me an email alert when you send the contact form, and sends clients their review request emails",
             ],
             ...ifMeta([
               "[Meta](https://www.facebook.com/privacy/policy)",
               "The Meta Pixel measures ad results and helps show my ads on Facebook and Instagram",
             ]),
+            [
+              "[Twilio](https://www.twilio.com/en-us/legal/privacy)",
+              "Delivers text messages and handles STOP replies. It only uses your number to deliver texts",
+            ],
             [
               "[Hostinger](https://www.hostinger.com/privacy-policy)",
               "Hosts the website and keeps server logs",
@@ -303,6 +315,10 @@ export const privacy = {
               "Kept by Meta under [its own policy](https://www.facebook.com/privacy/policy)",
             ]),
             ["Server logs", "Kept by Hostinger on its own schedule"],
+            [
+              "Your OK to be texted, and STOP replies",
+              "As long as you're a client or on the opt-out list, so a STOP is never forgotten",
+            ],
           ],
         },
         {

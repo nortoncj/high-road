@@ -313,3 +313,43 @@
     animation-duration: 3s;
   }
 }
+
+/* Optional texting opt-in under the phone field. Small print, but a real, tappable checkbox. */
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink-subtle);
+  cursor: pointer;
+}
+
+.consent input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  accent-color: var(--focus);
+}
+
+.consent a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+/* .field label / .field input above are for text boxes. Undo them for the checkbox row. */
+.field label.consent {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.field .consent input {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  accent-color: var(--brand);
+}
