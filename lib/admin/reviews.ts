@@ -66,6 +66,10 @@ function email(c: ReviewClient, link: string, reminder: boolean) {
   const lead = reminder
     ? "Just a gentle reminder in case my last note got buried."
     : "Thank you for trusting WebTech Ninjas with your website. It was a pleasure working with you.";
+  const footer = reminder
+    ? "This is my last note about it. Questions? Just reply."
+    : "One reminder follows in 3 days if you haven't had a chance. Rather not get it? Just reply and let me know.";
+  const terms = `${siteUrl()}/terms`;
   // Big text, one giant button, nothing else to click. Built for people who hate email.
   const html = `<!doctype html><html><body style="margin:0;background:#f6f6f6;font-family:Arial,Helvetica,sans-serif;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 16px;">
@@ -75,8 +79,9 @@ function email(c: ReviewClient, link: string, reminder: boolean) {
 <p style="margin:0 0 28px;">If you have a minute, a short Google review helps other business owners find us. Just tap the button below, pick your stars, and say a few words.</p>
 <p style="margin:0 0 28px;text-align:center;"><a href="${link}" style="display:inline-block;background:#1a73e8;color:#ffffff;text-decoration:none;font-size:21px;font-weight:bold;padding:18px 34px;border-radius:10px;">Leave a Google review</a></p>
 <p style="margin:0;">Thank you so much,<br>Chris Norton<br>WebTech Ninjas</p>
+<p style="margin:28px 0 0;font-size:14px;line-height:1.5;color:#666666;">${footer} <a href="${terms}" style="color:#666666;">Text and email terms</a></p>
 </td></tr></table></td></tr></table></body></html>`;
-  const text = `Hi ${firstName(c)},\n\n${lead}\n\nIf you have a minute, a short Google review helps other business owners find us:\n${link}\n\nThank you so much,\nChris Norton\nWebTech Ninjas`;
+  const text = `Hi ${firstName(c)},\n\n${lead}\n\nIf you have a minute, a short Google review helps other business owners find us:\n${link}\n\nThank you so much,\nChris Norton\nWebTech Ninjas\n\n${footer}\nText and email terms: ${terms}`;
   return { subject, html, text };
 }
 

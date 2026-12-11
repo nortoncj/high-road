@@ -32,11 +32,12 @@ export function toE164(raw: string | null | undefined): string | null {
   return null;
 }
 
-export async function sendSms(to: string, body: string): Promise<SmsResult> {
-  return provider() === "brevo" ? sendBrevo(to, body) : sendTwilio(to, body);
+/** opts.from: send from this number instead of the default (a client business's own Twilio number). */
+export async function sendSms(to: string, body: string, opts: { from?: string | null } = {}): Promise<SmsResult> {
+  return provider() === "brevo" ? sendBrevo(to, body) : sendTwilio(to, body, opts.from ?? null);
 }
 
-async function sendTwilio(to: string, body: string): Promise<SmsResult> {
+async function sendTwilio(to: string, body: string, fromOverride: string | null): Promise<SmsResult> {
   const sid = process.env.TWILIO_ACCOUNT_SID;
   const token = process.env.TWILIO_AUTH_TOKEN;
   const service = process.env.TWILIO_MESSAGING_SERVICE_SID;
@@ -44,7 +45,8 @@ async function sendTwilio(to: string, body: string): Promise<SmsResult> {
   if (!sid || !token || (!service && !from)) return { ok: false, error: "Texting isn't set up yet (TWILIO_* env vars)." };
 
   const form = new URLSearchParams({ To: to, Body: body });
-  if (service) form.set("MessagingServiceSid", service);
+  if (fromOverride) form.set("From", fromOverride);
+  else if (service) form.set("MessagingServiceSid", service);
   else form.set("From", from!);
 
   try {

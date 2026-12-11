@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { toast } from "sonner";
 import { TbStar } from "react-icons/tb";
 import { sendProjectReviewRequest } from "@/lib/admin/review-actions";
+import { CONSENT_SOURCE_LABEL, MANUAL_CONSENT_SOURCES, type ConsentSource } from "@/lib/sms-consent";
 import { Button } from "@/components/admin/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/admin/ui/card";
 
@@ -41,6 +42,7 @@ export function ReviewRequestCard({
   existing: Existing | null;
 }) {
   const [consent, setConsent] = useState(false);
+  const [source, setSource] = useState<ConsentSource>("verbal");
   const [pending, startTransition] = useTransition();
 
   return (
@@ -73,17 +75,35 @@ export function ReviewRequestCard({
               Sends {clientName} one text and one email with a single button to your Google review page.
             </p>
             {hasPhone && !hasConsent ? (
-              <label className="flex items-start gap-2">
-                <input type="checkbox" className="mt-0.5 size-4" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-                <span>They said it’s OK to text them</span>
-              </label>
+              <div className="flex flex-col gap-2">
+                <label className="flex items-start gap-2">
+                  <input type="checkbox" className="mt-0.5 size-4" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+                  <span>They said it’s OK to get a review text (one text, plus one reminder 3 days later)</span>
+                </label>
+                {consent ? (
+                  <label className="flex items-center gap-2 pl-6">
+                    <span className="text-muted-foreground">How?</span>
+                    <select
+                      className="border-input bg-background h-8 rounded-md border px-2"
+                      value={source}
+                      onChange={(e) => setSource(e.target.value as ConsentSource)}
+                    >
+                      {MANUAL_CONSENT_SOURCES.map((s) => (
+                        <option key={s} value={s}>
+                          {CONSENT_SOURCE_LABEL[s]}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                ) : null}
+              </div>
             ) : null}
             <Button
               className="h-10"
               disabled={pending}
               onClick={() =>
                 startTransition(async () => {
-                  const res = await sendProjectReviewRequest(projectId, consent);
+                  const res = await sendProjectReviewRequest(projectId, consent ? source : null);
                   if (res.ok) toast.success(res.message);
                   else toast.error("Couldn't send", { description: res.error });
                 })

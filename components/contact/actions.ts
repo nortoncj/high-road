@@ -19,6 +19,8 @@ export type ContactState = {
 
 const SOURCES = new Set(["contact", "book", "home"]);
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+/** "[Terms](/terms)" → "Terms (/terms)", "**x**" → "x": plain text for the saved consent record. */
+const plain = (t: string) => t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, "$1 ($2)").replace(/\*\*|`/g, "");
 const str = (fd: FormData, k: string) => String(fd.get(k) ?? "").trim();
 
 export async function submitLead(_prev: ContactState, fd: FormData): Promise<ContactState> {
@@ -31,6 +33,7 @@ export async function submitLead(_prev: ContactState, fd: FormData): Promise<Con
     website: str(fd, "website"),
     message: str(fd, "message"),
     business: str(fd, "business"),
+    smsConsent: str(fd, "sms_consent") === "yes" ? "yes" : "",
   };
 
   // The homepage form has one "phone or email" box and no message, so fill those in here.
@@ -88,6 +91,8 @@ export async function submitLead(_prev: ContactState, fd: FormData): Promise<Con
     website: values.website || null,
     message: values.message,
     source,
+    // Only counts with a phone number to text.
+    smsConsent: Boolean(values.smsConsent && values.phone),
   };
 
   // ---- 1. Email first, so you get the lead even if the database is down or paused ----
@@ -96,7 +101,7 @@ export async function submitLead(_prev: ContactState, fd: FormData): Promise<Con
   // ---- 2. Then save it ----
   let saved = false;
   try {
-    const { error } = await supabaseAdmin().from("leads").insert({
+    const row = {
       name: lead.name,
       contact_method: lead.contactMethod,
       email: lead.email,
@@ -105,7 +110,16 @@ export async function submitLead(_prev: ContactState, fd: FormData): Promise<Con
       message: lead.message,
       source: lead.source,
       email_sent: emailed,
-    });
+    };
+    const consent = lead.smsConsent
+      ? { sms_consent_at: new Date().toISOString(), sms_consent_text: plain(contactForm.smsConsent) }
+      : {};
+    let { error } = await supabaseAdmin().from("leads").insert({ ...row, ...consent });
+    // PGRST204 = unknown column: the consent migration hasn't run yet. Never lose a lead over it.
+    if (error?.code === "PGRST204" && lead.smsConsent) {
+      console.error("[lead] sms consent columns missing, run the sms_consent migration", error.message);
+      ({ error } = await supabaseAdmin().from("leads").insert(row));
+    }
     if (error) console.error("[lead] Supabase insert failed", error.message);
     saved = !error;
   } catch (err) {

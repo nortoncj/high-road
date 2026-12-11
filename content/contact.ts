@@ -35,6 +35,12 @@ export const contactForm = {
   },
   email: { label: "Email", placeholder: "you@youragency.com" },
   phone: { label: "Phone", placeholder: "(941) 555-0123" },
+  /**
+   * Optional texting opt-in. Never pre-check it and never make it required. The exact wording is saved
+   * with the lead as proof, so edit freely; old leads keep what they saw.
+   */
+  smsConsent:
+    "Yes, you can text me about my message and project. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help. [Text and email terms](/terms) · [Privacy policy](/privacy)",
   website: {
     label: "Agency website",
     optional: "optional",

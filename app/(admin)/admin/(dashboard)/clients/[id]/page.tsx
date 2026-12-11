@@ -22,6 +22,9 @@ import { taskRefs, todosForClient } from "@/lib/admin/tasks";
 import { addSite, setSiteActive } from "@/lib/admin/report-actions";
 import { sitesForClient, snippetFor } from "@/lib/admin/reports";
 import { TrackingCard } from "@/components/admin/reports/TrackingCard";
+import { ReviewTextingCard } from "@/components/admin/clients/ReviewTextingCard";
+import { getReviewBusiness, reviewTextingNumber } from "@/lib/admin/review-business";
+import { saveReviewBusiness } from "@/lib/admin/review-business-actions";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -33,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ClientDetailPage({ params }: Props) {
   await requireAdmin();
   const { id } = await params;
-  const [detail, todos, refs, sites] = await Promise.all([getClient(id), todosForClient(id), taskRefs(), sitesForClient(id)]);
+  const [detail, todos, refs, sites, reviewBiz] = await Promise.all([getClient(id), todosForClient(id), taskRefs(), sitesForClient(id), getReviewBusiness(id)]);
   if (!detail) notFound();
   const { client: c, origin } = detail;
   const now = new Date();
@@ -164,6 +167,13 @@ export default async function ClientDetailPage({ params }: Props) {
               )}
             </CardContent>
           </Card>
+
+          <ReviewTextingCard
+            business={reviewBiz}
+            textNumber={reviewBiz ? reviewTextingNumber(reviewBiz) : null}
+            defaults={{ displayName: c.name, ownerPhone: c.phone }}
+            action={saveReviewBusiness.bind(null, c.id)}
+          />
 
           <TrackingCard
             clientId={c.id}

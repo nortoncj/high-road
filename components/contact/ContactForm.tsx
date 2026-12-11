@@ -166,6 +166,12 @@ export function ContactForm({ source = "contact" }: Props) {
             className={styles.input}
           />
           <FieldError id={id("phone-error")} msg={err.phone} />
+          <label className={styles.consent}>
+            <input type="checkbox" name="sms_consent" value="yes" defaultChecked={v.smsConsent === "yes"} />
+            <span>
+              <RichText text={copy.smsConsent} />
+            </span>
+          </label>
         </div>
       )}
 

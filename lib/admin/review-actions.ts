@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { requireAdmin } from "./auth";
 import { createSupabase } from "./supabase";
 import { tables } from "./schema";
+import { CONSENT_SOURCES, type ConsentSource } from "@/lib/sms-consent";
 import { anythingSent, deliverReviewRequest, googleReviewUrl, type ReviewClient } from "./reviews";
 
 export type ReviewActionResult = { ok: true; message: string } | { ok: false; error: string };
@@ -14,9 +15,10 @@ const P = tables.projects;
 
 /**
  * The "Ask for a review" button on a finished project.
- * smsConsent: you ticked "they said texts are OK". Saved on the client so you only tick it once.
+ * smsConsent: how they said texts are OK (you ticked the box and picked how), or null.
+ * Saved on the client so you only do it once.
  */
-export async function sendProjectReviewRequest(projectId: string, smsConsent: boolean): Promise<ReviewActionResult> {
+export async function sendProjectReviewRequest(projectId: string, smsConsent: ConsentSource | null): Promise<ReviewActionResult> {
   await requireAdmin();
   if (!googleReviewUrl()) return { ok: false, error: "Set GOOGLE_REVIEW_URL (or GOOGLE_PLACE_ID) first so the link has somewhere to go." };
 
@@ -33,8 +35,12 @@ export async function sendProjectReviewRequest(projectId: string, smsConsent: bo
   const { data: existing } = await db.from("review_requests").select("id").eq("project_id", projectId).maybeSingle();
   if (existing) return { ok: false, error: "Already asked for this project." };
 
-  if (smsConsent) {
-    await db.from(C.table).update({ sms_consent_at: new Date().toISOString() }).eq(C.columns.id, project.clientId).is("sms_consent_at", null);
+  if (smsConsent && CONSENT_SOURCES.includes(smsConsent)) {
+    await db
+      .from(C.table)
+      .update({ sms_consent_at: new Date().toISOString(), sms_consent_source: smsConsent })
+      .eq(C.columns.id, project.clientId)
+      .is("sms_consent_at", null);
   }
 
   const { data: client, error: cErr } = await db
