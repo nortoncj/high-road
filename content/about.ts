@@ -16,7 +16,7 @@ export type TimelineStep = {
 };
 
 export const aboutMeta = {
-  title: "About Chris Norton, Web Designer and Developer in Sarasota, FL",
+  title: "About Chris Norton, Sarasota Web Designer",
   description:
     "I'm Chris Norton, an engineer turned web designer who builds fast websites that help local businesses get more calls, bookings and leads.",
   path: "/about",

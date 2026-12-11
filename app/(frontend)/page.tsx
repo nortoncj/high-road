@@ -16,7 +16,7 @@ import { site } from "@/content/home";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: `Websites for service businesses | ${site.name}`,
+  title: "Websites for Service Businesses",
   description: site.oneLiner,
 });
 
