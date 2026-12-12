@@ -94,7 +94,11 @@ export const featuredTool = {
 export const resourceLibrary = {
   eyebrow: "The toolkit",
   heading: "Tools, checklists and downloads",
-  steps: ["Pick a resource", "Enter your email", "Tools open right away. Checklists and downloads land in your inbox."],
+  steps: [
+    "Pick a resource",
+    "Enter your email",
+    "Tools open right away. Checklists and downloads land in your inbox.",
+  ],
   filterLabel: "Filter resources",
   all: "All",
   types: {
@@ -126,7 +130,8 @@ export const resourceLibrary = {
     download: "Open the download",
   } satisfies Record<ResourceType, string>,
   soon: "Coming soon",
-  showing: (shown: number, total: number) => `Showing ${shown} of ${total} resources`,
+  showing: (shown: number, total: number) =>
+    `Showing ${shown} of ${total} resources`,
 };
 
 export const resources: Resource[] = [
@@ -242,7 +247,8 @@ export const resources: Resource[] = [
 export const allResources: Resource[] = [featuredTool.resource, ...resources];
 
 /** Where a link to a resource should go: the tool's own page, or its card on /resources. */
-export const resourceLink = (r: Resource) => r.href ?? `${resourcesMeta.path}#${r.id}`;
+export const resourceLink = (r: Resource) =>
+  r.href ?? `${resourcesMeta.path}#${r.id}`;
 
 /** The "Free resources" column in the site footer. Lists live resources only, featured tool first. */
 export const resourcesFooter = {
@@ -261,8 +267,10 @@ export const resourceGate = {
   } satisfies Record<ResourceType, string>,
   body: {
     tool: "Enter your email and it opens right away. One email unlocks every tool in the toolkit.",
-    checklist: "Enter your email and the checklist will be in your inbox in a minute.",
-    download: "Enter your email and the download will be in your inbox in a minute.",
+    checklist:
+      "Enter your email and the checklist will be in your inbox in a minute.",
+    download:
+      "Enter your email and the download will be in your inbox in a minute.",
   } satisfies Record<ResourceType, string>,
   firstName: { label: "First name", optional: "optional", placeholder: "Dana" },
   email: { label: "Email", placeholder: "you@yourbusiness.com" },
@@ -273,7 +281,8 @@ export const resourceGate = {
   } satisfies Record<ResourceType, string>,
   sending: "Sending...",
   opening: "Opening...",
-  consent: "I'll also email you occasional news and offers. Unsubscribe any time. I won't sell or share your email.",
+  consent:
+    "I'll also email you occasional news and offers. Unsubscribe any time. I won't sell or share your email.",
   privacy: { label: "Privacy policy", href: "/privacy" },
   close: "Close",
   sent: {
@@ -286,7 +295,8 @@ export const resourceGate = {
     email: "That email doesn't look right.",
     tooLong: "That's a bit long. Can you trim it down?",
     unavailable: "That one isn't ready yet. Check back soon.",
-    rateLimited: "Looks like you've asked for a few already. Give it a few minutes.",
+    rateLimited:
+      "Looks like you've asked for a few already. Give it a few minutes.",
     server: "Something went wrong on my end. Please try again in a minute.",
   },
 };
@@ -301,15 +311,18 @@ export const resourceEmail = {
   preheader: "Your download is inside, plus a free check of your website.",
   eyebrow: "Your download",
   headline: (title: string) => `Here's your ${title}.`,
-  greeting: (firstName?: string) => (firstName ? `Hi ${firstName},` : "Hi there,"),
+  greeting: (firstName?: string) =>
+    firstName ? `Hi ${firstName},` : "Hi there,",
   intro: "Thanks for grabbing it. Your copy is one click away.",
   button: {
     checklist: "Download it now",
     download: "Download it now",
   } satisfies Record<Exclude<ResourceType, "tool">, string>,
   tip: {
-    checklist: "Quick tip: read it with your own website open in another tab. You'll spot the fixes faster.",
-    download: "Quick tip: save a copy to your computer first, then fill it in as you go.",
+    checklist:
+      "Quick tip: read it with your own website open in another tab. You'll spot the fixes faster.",
+    download:
+      "Quick tip: save a copy to your computer first, then fill it in as you go.",
   } satisfies Record<Exclude<ResourceType, "tool">, string>,
   /** Used when a resource has no emailFact of its own. */
   defaultFact: {
@@ -321,14 +334,28 @@ export const resourceEmail = {
     heading: "Want us to check your site for you?",
     lead: "Send us your web address and we'll look at the 3 things that cost small businesses the most leads:",
     items: [
-      { icon: "icon-website.png", title: "Speed and mobile", body: "How fast your site loads on a phone, and where visitors give up." },
-      { icon: "icon-search.png", title: "Google visibility", body: "Whether you show up on Google Maps and in local searches for what you do." },
-      { icon: "icon-automation.png", title: "Follow-up", body: "What happens after someone fills out your form, and how fast they hear back." },
+      {
+        icon: "icon-website.png",
+        title: "Speed and mobile",
+        body: "How fast your site loads on a phone, and where visitors give up.",
+      },
+      {
+        icon: "icon-search.png",
+        title: "Google visibility",
+        body: "Whether you show up on Google Maps and in local searches for what you do.",
+      },
+      {
+        icon: "icon-automation.png",
+        title: "Follow-up",
+        body: "What happens after someone fills out your form, and how fast they hear back.",
+      },
     ],
-    outro: "You get a short video walkthrough with your top 3 fixes. Free, and no sales call required.",
+    outro:
+      "You get a short video walkthrough with your top 3 fixes. Free, and no sales call required.",
     bandEyebrow: "Free site audit",
     bandHeading: "Find out what your site is costing you.",
-    bandBody: "Reply to this email with your website, or hit the button. Your audit lands in your inbox within 3 business days.",
+    bandBody:
+      "Reply to this email with your website, or hit the button. Your audit lands in your inbox within 3 business days.",
     bandNote: "Takes 30 seconds to request.",
     // No /audit page yet: the /book message form asks for their website.
     cta: { label: "Get my free site audit", href: "/book#message" },
@@ -339,11 +366,15 @@ export const resourceEmail = {
   signatureLine: "WebTech Ninjas · Websites, SEO and automation",
   tagline: "Websites · SEO · Automation",
   /** Footer links. Add Instagram or LinkedIn once you have them: { label: "Instagram", href: "https://www.instagram.com/..." }. */
-  social: [{ label: "Website", href: "/" }] as { label: string; href: string }[],
-  footer: "You're getting this because you downloaded a free resource from WebTech Ninjas.",
+  social: [{ label: "Website", href: "/" }] as {
+    label: string;
+    href: string;
+  }[],
+  footer:
+    "You're getting this because you downloaded a free resource from WebTech Ninjas.",
   unsubscribe: "Unsubscribe",
   /** CAN-SPAM: promotional email must show a real postal address. A PO box or virtual mailbox is fine. */
-  mailingAddress: "Sarasota, FL 34232", // TODO: your PO box or virtual mailbox
+  mailingAddress: "5146 Kernwood CT, Palm Harbor, FL 34685", // TODO: your PO box or virtual mailbox
 };
 
 export const resourcesCta = {
