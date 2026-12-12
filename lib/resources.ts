@@ -3,7 +3,7 @@ import "server-only";
 import { cookies } from "next/headers";
 import { site } from "@/content/home";
 import { resourceEmail, resourceLibrary, type Resource } from "@/content/resources";
-import { SITE_URL } from "@/lib/seo";
+import { buildResourceEmail, unsubscribeMailto } from "@/lib/resource-email";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
 /** Set once someone gives their email for a tool. Unlocks every tool for a year. */
@@ -14,12 +14,6 @@ export const TOOLS_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 export async function hasToolAccess() {
   return (await cookies()).has(TOOLS_COOKIE);
 }
-
-const esc = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
-
-/** "/downloads/x.pdf" → https://www.webtechninjas.com/downloads/x.pdf. Full URLs pass through. */
-const absolute = (href: string) => (/^https?:\/\//.test(href) ? href : new URL(href, SITE_URL).toString());
 
 /**
  * Adds (or updates) the contact in Brevo on BREVO_RESOURCES_LIST_ID. Never the newsletter list: the gate
@@ -115,53 +109,23 @@ export async function sendResourceEmail({
     return false;
   }
 
-  const e = resourceEmail;
-  const link = absolute(file);
-  const book = absolute(e.psLink.href);
-  const button = e.button[resource.type];
-
-  const text = [
-    e.greeting(firstName),
-    "",
-    e.intro(resource.title),
-    "",
-    `${button}: ${link}`,
-    "",
-    e.outro,
-    "",
-    e.signoff,
-    "",
-    `${e.ps} ${book}`,
-    "",
-    e.footer(resource.title),
-  ].join("\n");
-
-  const html = `
-    <div style="font-family:system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.6;color:#211c16;max-width:560px">
-      <p style="margin:0 0 16px">${esc(e.greeting(firstName))}</p>
-      <p style="margin:0 0 24px">${esc(e.intro(resource.title))}</p>
-      <p style="margin:0 0 24px">
-        <a href="${esc(link)}" style="display:inline-block;padding:14px 22px;border-radius:6px;background:#1f5c63;color:#ffffff;font-weight:700;text-decoration:none">${esc(button)}</a>
-      </p>
-      <p style="margin:0 0 16px">${esc(e.outro)}</p>
-      <p style="margin:0 0 24px">${esc(e.signoff)}</p>
-      <p style="margin:0 0 24px;color:#56524c">${esc(e.ps)} <a href="${esc(book)}" style="color:#1f5c63">${esc(e.psLink.label)}</a></p>
-      <p style="margin:0;font-size:13px;color:#6c6863">${esc(e.footer(resource.title))}</p>
-    </div>`;
+  const { subject, html, text } = buildResourceEmail({ firstName, resource, file });
 
   try {
     const res = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
       headers: { "api-key": apiKey, "content-type": "application/json", accept: "application/json" },
       body: JSON.stringify({
-        sender: { name: e.senderName, email: from },
+        sender: { name: resourceEmail.senderName, email: from },
         to: [{ email: to, ...(firstName ? { name: firstName } : {}) }],
         // Replies go to your real inbox, not the sending address.
         replyTo: { email: site.email, name: site.name },
-        subject: e.subject(resource.title),
+        subject,
         htmlContent: html,
         textContent: text,
         tags: ["resource", resource.id],
+        // Gmail and Apple Mail show their own unsubscribe button from this.
+        headers: { "List-Unsubscribe": `<${unsubscribeMailto}>` },
       }),
       signal: AbortSignal.timeout(8000),
     });
