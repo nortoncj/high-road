@@ -9,6 +9,6 @@ import "server-only";
  * Then flip that resource to `status: "live"` in resources.ts.
  */
 export const resourceFiles: Record<string, string> = {
-  // "gbp-checklist": "/downloads/gbp-checklist.pdf",
-  // "lead-tracker": "https://docs.google.com/spreadsheets/d/.../copy",
+   "gbp-checklist": "/downloads/Google-Business-Profile-Checklist.pdf",
+  "lead-tracker": "/downloads/lead-tracker.zip",
 };

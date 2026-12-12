@@ -154,7 +154,7 @@ export const resources: Resource[] = [
     title: "Google Business Profile checklist",
     body: "Every field, photo and setting that helps you show up in the map pack, in the order that matters most.",
     meta: ["PDF", "20 min"],
-    status: "soon",
+    status: "live",
   },
   {
     id: "website-health-check",
@@ -199,7 +199,7 @@ export const resources: Resource[] = [
     title: "Lead tracking spreadsheet",
     body: "Log every call and form, where it came from and whether it turned into a job. See which marketing actually pays.",
     meta: ["Google Sheet"],
-    status: "soon",
+    status: "live",
   },
 ];
 
