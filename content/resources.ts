@@ -197,7 +197,7 @@ export const resources: Resource[] = [
       source: "Google/SOASTA research, 2017",
       url: "https://www.thinkwithgoogle.com/marketing-strategies/app-and-mobile/page-load-time-statistics/",
     },
-    status: "soon",
+    status: "live",
   },
   {
     id: "review-templates",

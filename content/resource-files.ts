@@ -11,5 +11,6 @@ import "server-only";
 export const resourceFiles: Record<string, string> = {
   "gbp-checklist": "/downloads/Google-Business-Profile-Checklist.pdf",
   "website-health-check": "/downloads/15-minute-checklist.pdf",
-  "lead-tracker": "/downloads/lead-tracker.xlsx"
+  "lead-tracker": "/downloads/lead-tracker.xlsx",
+  "launch-checklist": "/downloads/new-website-launch-checklist.pdf",
 };
