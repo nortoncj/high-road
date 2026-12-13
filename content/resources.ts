@@ -183,7 +183,7 @@ export const resources: Resource[] = [
       source: "Google research, 2016",
       url: "https://www.thinkwithgoogle.com/marketing-strategies/app-and-mobile/mobile-page-speed-new-industry-benchmarks/",
     },
-    status: "soon",
+    status: "live",
   },
   {
     id: "launch-checklist",
