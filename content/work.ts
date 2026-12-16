@@ -37,7 +37,7 @@ const shot = (slug: string, view: "desktop" | "mobile", alt: string): Shot =>
 export const meta = {
   title: "Work",
   description:
-    "Websites built start to finish by Chris Norton for local businesses: a contractor, a custom woodworker, a sushi pop-up and an assisted living community. Desktop and mobile views of each.",
+    "Websites and brands built start to finish by Chris Norton for local businesses: a contractor, a custom woodworker, a sushi pop-up and an assisted living community. Desktop and mobile views of each.",
   path: "/work",
 };
 
@@ -79,6 +79,7 @@ export const caseStudies: CaseStudy[] = [
     problem:
       "John has 30+ years of work behind him, but his estimate requests were vanishing. His contact form was sending emails that never arrived, so customers who were ready to hire him were getting silence.",
     built: [
+      "The logo and brand: colors and fonts used across the whole site", // TODO: one detail about this brand
       "A custom WordPress site with a services hub, a page for every service, and a filterable project gallery",
       "An estimate request form that actually delivers, rebuilt on authenticated email so requests land in his inbox instead of disappearing",
       "A Google Business Profile set up and filled with reviews from past customers",
@@ -111,6 +112,7 @@ export const caseStudies: CaseStudy[] = [
     problem:
       "Troy's work sells itself once people see it, but his old setup buried it. Customers had to dig to find photos, and he had no easy way to show off new pieces.",
     built: [
+      "The logo and brand: colors and fonts used across the whole site", // TODO: one detail about this brand
       "A custom WordPress theme designed to feel like a coffee-table book, made to attract high-end clients without scaring off everyone else",
       "A gallery you can filter by product type and wood species, with full-screen photos",
       "A gallery Troy updates himself from his phone, with no developer needed",
@@ -160,6 +162,7 @@ export const caseStudies: CaseStudy[] = [
     problem:
       "Families choosing senior housing need to trust you before they ever visit. Casa de la Paz needed a site that felt warm, clear and easy to read at any age.",
     built: [
+      "The logo and brand: colors and fonts used across the whole site", // TODO: one detail about this brand
       "A clean, easy-to-read site with large type and plain language for older readers and the adult children helping them",
       "Click-to-call on every page, so families reach a real person in one tap",
     ],

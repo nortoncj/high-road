@@ -40,6 +40,7 @@ export const price = {
   automation: addOn("Custom automation"),
   speedFix: addOn("Speed fix for an existing site"),
   email: addOn("Business email setup"),
+  brand: addOn("Logo and brand design"),
   hosted: carePlan("hosted"),
   handled: carePlan("handled"),
   growth: carePlan("growth"),

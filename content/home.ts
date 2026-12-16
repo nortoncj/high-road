@@ -101,7 +101,7 @@ export const site = {
   oneLiner:
     "Websites for service businesses that answer the phone, book the job and help you hire.",
   altOneLiner:
-    "Fast, phone-first websites for HVAC, plumbing, roofing, cleaning and home care businesses. Leads that come straight to you, after-hours booking, and a hiring page. Tiered prices, quoted up front.",
+    "Fast, phone-first websites for HVAC, plumbing, roofing, cleaning and home care businesses. Logo and brand design, leads that come straight to you, after-hours booking, and a hiring page. Tiered prices, quoted up front.",
   phone: "727-808-9853",
   phoneHref: "tel:+17278089853", // TODO: real number, digits only
   email: "chris@webtechninjas.com",
@@ -135,7 +135,7 @@ export const hero = {
   // One string per paragraph.
   body: [
     "WebTech Ninjas helps contractors and local service businesses across Tampa Bay turn Google searches into direct calls, quote requests, and booked jobs.",
-    "From website development and local SEO to lead tracking and automation, we build the systems that help local businesses get found and convert more customers.",
+    "From logo and brand design to website development, local SEO, lead tracking and automation, we build the brand and the systems that help local businesses get found and convert more customers.",
   ],
   local: "Based in Florida. Built for businesses across Tampa Bay.",
   primaryCta: "Book a free call",
@@ -468,7 +468,7 @@ export const googleReviewsCopy = {
 export const recentWork = {
   eyebrow: "Selected work",
   heading: "Built around what each business needs.",
-  aside: "Strategy, design, and development.",
+  aside: "Branding, design, and development.",
   featured: {
     name: "Casa de la Paz",
     industry: "Assisted living and senior housing",
@@ -574,6 +574,7 @@ export const packages = {
       features: [
         "Everything in Launch, up to 10 pages",
         "I write your copy",
+        "Logo and brand design",
         "Booking or quote form, with email and text alerts",
         "Google Business Profile set up",
         "Local SEO for your service areas",
@@ -728,6 +729,10 @@ export const faq = {
         {
           q: "How long does a website take to build?",
           a: "About 2 weeks for Launch, 3 to 4 weeks for Grow and 5 to 6 weeks for Run, as long as photos and approvals come back on time. Your timeline is agreed before work begins.",
+        },
+        {
+          q: "Can you design my logo too?",
+          a: "Yes. Logo and brand design is included in Grow and Run: a logo in every version you need, brand colors and fonts, laid out on your cards, truck, signs and shirts. You can also get it on its own, or add it to Launch.",
         },
         {
           q: "Do you only work with one industry?",

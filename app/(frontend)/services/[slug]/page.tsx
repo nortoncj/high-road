@@ -88,7 +88,7 @@ async function Service({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <ServiceHero service={s} />
-      {s.work ? <WorkStrip /> : null}
+      {s.work ? <WorkStrip pick={s.work === true ? undefined : s.work} /> : null}
       <ServicePains service={s} />
       <ServiceFeatures service={s} />
       <ServiceTools service={s} />

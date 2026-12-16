@@ -581,17 +581,20 @@ export default defineType({
       type: "object",
       group: "seo",
       fields: [
+        // Same names as service areas, industries and posts: title and description.
         defineField({
-          name: "metaTitle",
-          title: "Meta Title",
+          name: "title",
+          title: "Title",
           type: "string",
+          description: "Blank shows “<client> case study”.",
           validation: (Rule) => Rule.max(60),
         }),
         defineField({
-          name: "metaDescription",
-          title: "Meta Description",
+          name: "description",
+          title: "Description",
           type: "text",
           rows: 3,
+          description: "Blank uses the result, then the excerpt.",
           validation: (Rule) => Rule.max(160),
         }),
       ],

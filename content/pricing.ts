@@ -43,9 +43,9 @@ export type AddOn = {
   price: number;
   note?: string;
   /** Picks the icon in components/pricing/AddOns.tsx */
-  icon: "page" | "booking" | "gbp" | "automation" | "copy" | "speed" | "email";
+  icon: "page" | "booking" | "gbp" | "automation" | "copy" | "speed" | "email" | "logo";
 };
-export type Excluded = { text: string; icon: "logo" | "photo" | "ads" | "store" | "tools" };
+export type Excluded = { text: string; icon: "photo" | "ads" | "store" | "tools" };
 export type Faq = { q: string; a: string };
 
 export const usd = (n: number) =>
@@ -115,6 +115,7 @@ export const packages = {
       features: [
         "Everything in Launch, up to 10 pages",
         "I write your copy",
+        "Logo and brand design: logo, colors and fonts",
         "Booking or quote form, with email and text alerts the second a lead comes in",
         "Google Business Profile set up",
         "Local SEO for your service areas",
@@ -318,6 +319,7 @@ export const addOns = {
   heading: "Need one more thing?",
   body: "Add it to any package.",
   items: [
+    { name: "Logo and brand design", price: 60, note: "Included in Grow and Run", icon: "logo" },
     { name: "Extra page", price: 200, icon: "page" },
     { name: "Online booking setup", price: 300, icon: "booking" },
     { name: "Google Business Profile setup", price: 350, note: "Launch only", icon: "gbp" },
@@ -337,7 +339,6 @@ export const notIncluded = {
   eyebrow: "What's not included",
   heading: "So nothing surprises you later.",
   items: [
-    { text: "Logo or brand design", icon: "logo" },
     { text: "Photography (I can recommend someone)", icon: "photo" },
     { text: "Paid ads management", icon: "ads" },
     { text: "Online stores with lots of products", icon: "store" },
@@ -389,6 +390,10 @@ export const faq = {
     {
       q: "Do I own the website?",
       a: "Yes. Your domain, your content and your photos are yours. On pay monthly, the site is fully yours once the first year is done.",
+    },
+    {
+      q: "Do you design logos?",
+      a: `Yes. Logo and brand design is included in Grow and Run: your logo in every version you need, brand colors and fonts, laid out on your cards, truck, signs and shirts. On Launch, or on its own without a website, it's ${usd(addOns.items.find((a) => a.icon === "logo")!.price)}.`,
     },
     {
       q: "Can I upgrade later?",

@@ -7,6 +7,7 @@ import {
   TbGauge,
   TbMail,
   TbMapPin,
+  TbPalette,
   TbPencil,
 } from "react-icons/tb";
 import { addOns, usd, type AddOn } from "@/content/pricing";
@@ -22,6 +23,7 @@ const ICONS: Record<AddOn["icon"], IconType> = {
   copy: TbPencil,
   speed: TbGauge,
   email: TbMail,
+  logo: TbPalette,
 };
 
 /** Add-on price list beside the "smaller budget?" card. */

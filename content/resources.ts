@@ -211,7 +211,7 @@ export const resources: Resource[] = [
       source: "BrightLocal Local Consumer Review Survey, 2023",
       url: "https://www.brightlocal.com/research/local-consumer-review-survey-2023/",
     },
-    status: "soon",
+    status: "live",
   },
   {
     id: "service-page-template",

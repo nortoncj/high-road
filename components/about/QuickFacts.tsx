@@ -1,5 +1,5 @@
 import type { IconType } from "react-icons";
-import { TbArrowUpRight, TbCertificate, TbCode, TbMapPin, TbSchool, TbWorld } from "react-icons/tb";
+import { TbArrowUpRight, TbCertificate, TbCode, TbMapPin, TbPalette, TbSchool, TbWorld } from "react-icons/tb";
 import { quickFacts } from "@/content/about";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import styles from "./QuickFacts.module.css";
@@ -10,6 +10,7 @@ const icons: Record<(typeof quickFacts.facts)[number]["icon"], IconType> = {
   school: TbSchool,
   cert: TbCertificate,
   code: TbCode,
+  palette: TbPalette,
 };
 
 export function QuickFacts() {

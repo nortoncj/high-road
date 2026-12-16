@@ -18,6 +18,7 @@ import {
   TbChevronDown,
   TbCloud,
   TbCode,
+  TbColorSwatch,
   TbDatabase,
   TbDeviceMobile,
   TbFileAnalytics,
@@ -30,11 +31,15 @@ import {
   TbMapPin,
   TbMessage,
   TbPhoneCall,
+  TbPhoto,
   TbPlugConnected,
+  TbPrinter,
   TbQuote,
   TbRoute,
   TbShieldCheck,
   TbStar,
+  TbTypography,
+  TbVectorBezier2,
 } from "react-icons/tb";
 import { serviceHref, servicePage as copy, services } from "@/content/services";
 import type { Faq, Service, ToolIcon } from "@/content/services/types";
@@ -173,6 +178,11 @@ const toolIcons: Record<ToolIcon, IconType> = {
   cloud: TbCloud,
   backup: TbHistory,
   shield: TbShieldCheck,
+  vector: TbVectorBezier2,
+  image: TbPhoto,
+  palette: TbColorSwatch,
+  type: TbTypography,
+  print: TbPrinter,
 };
 
 export function ServiceTools({ service: s }: { service: Service }) {
@@ -300,7 +310,7 @@ export function OtherServices({ current }: { current: Service }) {
               <li key={o.slug}>
                 <Link href={serviceHref(o.slug)} className={styles.otherCard}>
                   <span className={styles.otherMedia}>
-                    <Image src={o.image.src} alt="" fill placeholder="blur" sizes="(min-width: 1080px) 230px, (min-width: 720px) 33vw, 96px" className={styles.img} />
+                    <Image src={o.image.src} alt="" fill placeholder="blur" sizes="(min-width: 1280px) 200px, (min-width: 1080px) 33vw, 96px" className={styles.img} />
                   </span>
                   <span className={styles.otherBody}>
                     <span className={styles.otherLabel}>

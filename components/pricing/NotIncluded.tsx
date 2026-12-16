@@ -1,11 +1,10 @@
 import type { IconType } from "react-icons";
-import { TbCamera, TbPalette, TbShoppingCart, TbSpeakerphone, TbTools, TbX } from "react-icons/tb";
+import { TbCamera, TbShoppingCart, TbSpeakerphone, TbTools, TbX } from "react-icons/tb";
 import { notIncluded, type Excluded } from "@/content/pricing";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import styles from "./NotIncluded.module.css";
 
 const ICONS: Record<Excluded["icon"], IconType> = {
-  logo: TbPalette,
   photo: TbCamera,
   ads: TbSpeakerphone,
   store: TbShoppingCart,

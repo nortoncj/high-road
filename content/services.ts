@@ -5,6 +5,7 @@ import { about, recentWork, site } from "@/content/home";
 import { mockupPhoneSite } from "@img/services";
 import { hiringPages } from "./services/hiring-pages";
 import { leadAlerts } from "./services/lead-alerts-and-booking";
+import { logoAndBrandDesign } from "./services/logo-and-brand-design";
 import { localSeo } from "./services/local-seo";
 import { price } from "./services/prices";
 import { trackingAndAutomation } from "./services/tracking-and-automation";
@@ -12,8 +13,8 @@ import type { Service } from "./services/types";
 import { websiteCare } from "./services/website-care";
 import { websiteDesign } from "./services/website-design";
 
-/** In the order they show on /services: the site, getting found, getting the call, then everything around it. */
-export const services: Service[] = [websiteDesign, localSeo, leadAlerts, hiringPages, trackingAndAutomation, websiteCare];
+/** In the order they show on /services: the site and the brand, getting found, getting the call, then everything around it. */
+export const services: Service[] = [websiteDesign, logoAndBrandDesign, localSeo, leadAlerts, hiringPages, trackingAndAutomation, websiteCare];
 
 export const serviceHref = (slug: string) => `/services/${slug}`;
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
@@ -21,14 +22,14 @@ export const getService = (slug: string) => services.find((s) => s.slug === slug
 export const servicesMeta = {
   title: "Services for local service businesses",
   description:
-    "Websites, Google Maps, lead alerts and booking, hiring pages, lead tracking and website care for local businesses that run on calls. Plain English, prices up front.",
+    "Websites, logos and branding, Google Maps, lead alerts and booking, hiring pages, lead tracking and website care for local businesses that run on calls. Plain English, prices up front.",
   path: "/services",
 };
 
 export const servicesHero = {
   eyebrow: "Services",
   headline: "Everything between a Google search and a booked job",
-  body: "I build your website, get you on the map, text you every new lead, and show you what's working. Pick the one thing you need, or let me set up the whole system. Plain English, prices up front.",
+  body: "I design your logo, build your website, get you on the map, text you every new lead, and show you what's working. Pick the one thing you need, or let me set up the whole system. Plain English, prices up front.",
   primaryCta: { label: "Book a free call", href: site.bookHref },
   secondaryCta: { label: "Not sure where to start?", href: "#where-to-start" },
   menuLabel: "What I do",
@@ -36,7 +37,7 @@ export const servicesHero = {
 
 export const serviceGrid = {
   eyebrow: "What I do",
-  heading: "Six services, explained in plain English",
+  heading: "Seven services, explained in plain English",
   more: "See how it works",
 };
 
@@ -46,6 +47,7 @@ export const serviceGuide = {
   body: "Pick the line that sounds like you. Each one goes to the service that fixes it.",
   items: [
     { quote: "I don't have a website, or I'm embarrassed by mine.", service: websiteDesign },
+    { quote: "My logo looks homemade, or I don't have one.", service: logoAndBrandDesign },
     { quote: "People can't find me on Google Maps.", service: localSeo },
     { quote: "I miss calls while I'm on a job.", service: leadAlerts },
     { quote: "I can't find good help.", service: hiringPages },
@@ -62,6 +64,7 @@ export const fit = {
     items: [
       "Your business makes money when someone calls, books or fills out a form",
       "Your website is out of date, slow, hard to update, or missing",
+      "Your logo looks homemade, or your truck, cards and website don't match",
       "You've had leads slip through the cracks and want that to stop",
       "You'd rather work with one person who answers the phone than a big agency",
     ],
@@ -81,7 +84,7 @@ export const servicesFaq = {
   items: [
     {
       q: "Do I have to buy everything?",
-      a: "No. Most owners start with a website and add the rest when they're ready. Several of these come bundled in the Grow and Run packages, so you don't pay for them twice.",
+      a: "No. Most owners start with a website or a logo and add the rest when they're ready. Several of these come bundled in the Grow and Run packages, so you don't pay for them twice.",
     },
     {
       // TODO: confirm which services you take on for sites you didn't build.
@@ -94,11 +97,11 @@ export const servicesFaq = {
     },
     {
       q: "Who will I actually be working with?",
-      a: "Me, Chris. I build every site myself and answer my own phone. No account managers, no handoffs.",
+      a: "Me, Chris. I design every logo and build every site myself and answer my own phone. No account managers, no handoffs.",
     },
     {
       q: "How much does it cost?",
-      a: `Websites start as low as ${price.from}, care plans start at ${price.hosted}, and every price is on the pricing page. Package prices are the most each tier costs, and you'll get an exact quote before I start.`,
+      a: `Websites start as low as ${price.from}, a logo and brand is ${price.brand} on its own, care plans start at ${price.hosted}, and every price is on the pricing page. Package prices are the most each tier costs, and you'll get an exact quote before I start.`,
     },
   ],
 };
@@ -270,5 +273,32 @@ export const mockups = {
       { label: "Padlock (SSL)", value: "Renews on its own" },
     ],
     uptime: "Last 30 days",
+  },
+  // The made-up brand in the logo and branding pictures. Colors are the example brand's, not the site's.
+  brand: {
+    name: "Ruiz",
+    line: "Heating & Air",
+    phone: "(555) 555-0142",
+    logoSet: {
+      title: "Your logo, every way",
+      versions: { main: "Main", stacked: "Stacked", icon: "Icon", mono: "One color" },
+    },
+    palette: {
+      title: "Colors and fonts",
+      colors: [
+        { name: "Gulf blue", hex: "#1F4E79" },
+        { name: "Sunset", hex: "#E8743B" },
+        { name: "Sand", hex: "#F3E6D0" },
+        { name: "Charcoal", hex: "#23262B" },
+      ],
+      fonts: [
+        { role: "Headings", sample: "Cool again in an hour." },
+        { role: "Body text", sample: "Same-day AC repair across Tampa Bay. Call or book online." },
+      ],
+    },
+    applied: {
+      card: { name: "Luis Ruiz", role: "Owner" },
+      tag: "Print-ready files",
+    },
   },
 };

@@ -50,6 +50,14 @@
       "prompt": "A house cleaning business owner in her mid 30s sits at her kitchen table in the evening and closes her laptop with a relaxed smile, a mug of tea beside it, warm pendant light overhead, a cozy lived-in kitchen softly lit behind her. Subject centered in the frame. Candid documentary photo, shot on Sony A7IV, 35mm lens, f/2.8, natural light, warm cinematic color grade, slight film grain, shallow depth of field, real skin texture, unposed, suburban American neighborhood. No text, no logos, no lettering, no watermarks.",
       "count": 1,
       "params": { "image_size": { "width": 1600, "height": 1200 } }
+    },
+    {
+      "id": "brand",
+      "model": "flux-2-pro",
+      "mode": "t2i",
+      "prompt": "A pest control business owner in her late 30s, wearing a plain teal polo with no logos, stands at a large worktable in a small bright studio and smiles as she looks down at printed design proofs spread across it: a few blank business cards, a strip of colored paint swatches and a sheet of simple abstract shape sketches, none with readable text. A plain white work van with no logos or text is softly out of focus through the window behind her. Subject centered in the frame with space around her. Candid documentary photo, shot on Sony A7IV, 35mm lens, f/2.8, natural light, warm cinematic color grade, slight film grain, shallow depth of field, real skin texture, unposed. No text, no logos, no lettering, no watermarks.",
+      "count": 1,
+      "params": { "image_size": { "width": 1600, "height": 1200 } }
     }
   ]
 }

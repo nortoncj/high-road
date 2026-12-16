@@ -18,7 +18,7 @@ export type TimelineStep = {
 export const aboutMeta = {
   title: "About Chris Norton, Sarasota Web Designer",
   description:
-    "I'm Chris Norton, an engineer turned web designer who builds fast websites that help local businesses get more calls, bookings and leads.",
+    "I'm Chris Norton, an engineer turned web and brand designer who builds logos and fast websites that help local businesses get more calls, bookings and leads.",
   path: "/about",
 };
 
@@ -26,7 +26,7 @@ export const aboutHero = {
   eyebrow: "About me",
   headline: "I build websites that make local businesses' phones ring",
   intro:
-    "Hi, I'm Chris Norton. I'm an engineer, a web designer, and the only person you'll deal with at WebTech Ninjas. I build websites for local businesses that make money when someone calls, books, or fills out a form, and I build them to do exactly that.",
+    "Hi, I'm Chris Norton. I'm an engineer, a web and brand designer, and the only person you'll deal with at WebTech Ninjas. I design logos and build websites for local businesses that make money when someone calls, books, or fills out a form, and I build them to do exactly that.",
   secondLine: "When you call, I pick up. When you need a change, you text me.",
   cta: { label: "Book a free call", href: site.bookHref },
   caption: { name: "Chris Norton", role: "Owner and developer, WebTech Ninjas" },
@@ -74,7 +74,7 @@ export const background = {
     {
       icon: "rocket",
       label: "WebTech Ninjas",
-      body: "Since then I've built and launched websites for local businesses on my own, from a custom woodworker to a contractor to a sushi pop-up to an assisted living provider. I found every one of those clients myself, mostly by phone and word of mouth.",
+      body: "Since then I've designed logos and brands and built websites for local businesses on my own, from a custom woodworker to a contractor to a sushi pop-up to an assisted living provider. I found every one of those clients myself, mostly by phone and word of mouth.",
     },
     {
       icon: "bolt",
@@ -119,6 +119,7 @@ export const quickFacts = {
     { icon: "school", label: "Education", value: "B.S. in Electrical Engineering, Florida International University" },
     { icon: "cert", label: "Certifications", value: "AWS Certified Cloud Practitioner, HubSpot Email Marketing" },
     { icon: "code", label: "Builds with", value: "WordPress for sites you edit yourself, custom code for everything else" },
+    { icon: "palette", label: "Also designs", value: "Logos and brands: colors, fonts, cards, trucks and signs" },
   ] as const,
   portfolio: {
     heading: "Want to see the engineering side?",
@@ -138,7 +139,7 @@ export const aboutCta = {
 // Used by the Person schema to help Google and AI search tell you apart from the other Chris Norton.
 export const person = {
   name: "Chris Norton",
-  jobTitle: "Web designer and developer",
+  jobTitle: "Web and brand designer, developer",
   worksFor: "WebTech Ninjas",
   url: "https://webtechninjas.com/about",
   image: "https://webtechninjas.com/images/chris-norton.jpg", // TODO: your real photo's public URL

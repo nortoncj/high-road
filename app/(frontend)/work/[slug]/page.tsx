@@ -26,8 +26,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!c) return {};
   const og = toImg(c.image, { width: 1200, aspect: 1200 / 630 });
   return buildMetadata({
-    title: c.seo?.metaTitle || `${c.name} case study`,
-    description: c.seo?.metaDescription || c.summary?.result || c.excerpt || undefined,
+    title: c.seo?.title || c.seo?.metaTitle || `${c.name} case study`,
+    description: c.seo?.description || c.seo?.metaDescription || c.summary?.result || c.excerpt || undefined,
     image: og?.src,
     path: `/work/${c.slug}`,
     type: "article",
@@ -60,7 +60,7 @@ async function CaseStudy({ params }: Props) {
       "@context": "https://schema.org",
       "@type": "Article",
       headline: c.headline || c.title,
-      description: c.seo?.metaDescription || c.excerpt || undefined,
+      description: c.seo?.description || c.seo?.metaDescription || c.excerpt || undefined,
       datePublished: c.publishedAt ?? undefined,
       dateModified: c.updatedAt,
       ...(image ? { image: image.src } : {}),

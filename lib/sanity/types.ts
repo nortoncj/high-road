@@ -267,7 +267,14 @@ export type CaseStudyDetail = CaseStudyCard & {
   problem: PortableTextBlock[] | null;
   solution: PortableTextBlock[] | null;
   systemBuilt: PortableTextBlock[] | null;
-  seo: { metaTitle?: string | null; metaDescription?: string | null } | null;
+  /** metaTitle and metaDescription are the old names, read until every case study is moved over
+   *  (npm run sanity:rename-seo). */
+  seo: {
+    title?: string | null;
+    description?: string | null;
+    metaTitle?: string | null;
+    metaDescription?: string | null;
+  } | null;
   industryPage: { name: string; slug: string } | null;
   /** The service area pages this client belongs on: its own picks first, then areas that picked it. */
   areas: LocationLink[];

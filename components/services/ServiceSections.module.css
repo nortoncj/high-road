@@ -566,8 +566,9 @@
     padding: 4px 32px;
   }
 
+  /* Every service but this one: six cards, three to a row so none sits alone */
   .otherGrid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .otherCard {
@@ -584,6 +585,12 @@
 
   .otherBody {
     padding: 14px 16px 18px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .otherGrid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 

@@ -13,6 +13,8 @@ import {
   TbMapPinFilled,
   TbMessage,
   TbMessageCircle,
+  TbPalette,
+  TbPrinter,
   TbPhone,
   TbPhoneCall,
   TbSearch,
@@ -57,6 +59,9 @@ const pictures: Record<MockupName, () => JSX.Element> = {
   automation: Automation,
   care: Care,
   report: Report,
+  logoSet: LogoSet,
+  palette: Palette,
+  applied: Applied,
 };
 
 export function Mockup({ name }: { name: MockupName }) {
@@ -509,6 +514,147 @@ function Care() {
           ))}
         </span>
       </div>
+    </div>
+  );
+}
+
+/* ---------- Logo and brand: one made-up brand, shown every way it gets used ---------- */
+
+const brand = copy.brand;
+
+/** The example brand's mark: a roof line over a breeze. `mono` draws it in one color with no tile. */
+function Mark({ mono = false, className }: { mono?: boolean; className?: string }) {
+  return (
+    <svg viewBox="0 0 32 32" className={className ?? styles.mark} data-mono={mono || undefined}>
+      {mono ? null : <rect width="32" height="32" rx="8" className={styles.markTile} />}
+      <path d="M7 17 16 9l9 8" className={styles.markLine} />
+      <path d="M8.5 23c2.5-2.4 5-2.4 7.5 0s5 2.4 7.5 0" className={styles.markLine} />
+    </svg>
+  );
+}
+
+function Wordmark({ stacked = false }: { stacked?: boolean }) {
+  return (
+    <span className={styles.wordmark} data-stacked={stacked || undefined}>
+      <strong>{brand.name}</strong>
+      <span>{brand.line}</span>
+    </span>
+  );
+}
+
+function LogoSet() {
+  const v = brand.logoSet.versions;
+  const tiles = [
+    { label: v.main, art: (<><Mark /><Wordmark /></>) },
+    { label: v.stacked, art: (<><Mark /><Wordmark stacked /></>), stacked: true },
+    { label: v.icon, art: <Mark className={styles.markBig} /> },
+    { label: v.mono, art: (<><Mark mono /><Wordmark /></>), dark: true },
+  ];
+  return (
+    <div className={styles.card}>
+      <div className={styles.cardTop}>
+        <span className={styles.cardTitle}>
+          <TbPalette />
+          {brand.logoSet.title}
+        </span>
+        <Example />
+      </div>
+      <ul className={styles.logoTiles}>
+        {tiles.map((t, i) => (
+          <li key={t.label} className={styles.logoTile} data-dark={t.dark || undefined} style={stagger(i)}>
+            <span className={styles.logoArt} data-stacked={t.stacked || undefined}>
+              {t.art}
+            </span>
+            <span className={styles.logoLabel}>{t.label}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Palette() {
+  const p = brand.palette;
+  return (
+    <div className={styles.card}>
+      <div className={styles.cardTop}>
+        <span className={styles.cardTitle}>
+          <TbPalette />
+          {p.title}
+        </span>
+        <Example />
+      </div>
+      <ul className={styles.swatches}>
+        {p.colors.map((c, i) => (
+          <li key={c.hex} className={styles.swatch} style={stagger(i)}>
+            <span className={styles.swatchChip} style={{ background: c.hex }} />
+            <span className={styles.swatchName}>{c.name}</span>
+            <span className={styles.swatchHex}>{c.hex}</span>
+          </li>
+        ))}
+      </ul>
+      <ul className={styles.fonts}>
+        {p.fonts.map((f, i) => (
+          <li key={f.role} className={styles.fontRow} style={stagger(i + 4)}>
+            <span className={styles.fontRole}>{f.role}</span>
+            <span className={i === 0 ? styles.fontHead : styles.fontBody}>{f.sample}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function Applied() {
+  const a = brand.applied;
+  return (
+    <div className={styles.appliedScene}>
+      <svg viewBox="0 0 320 150" className={styles.van}>
+        {/* Cargo box, cab, window, wheels */}
+        <rect x="6" y="14" width="214" height="104" rx="10" className={styles.vanBody} />
+        <path d="M218 44h46c9 0 15 4 20 12l18 28c3 5 4 9 4 14v20H218z" className={styles.vanBody} />
+        <path d="M236 54h26c5 0 8 2 11 6l13 20h-50z" className={styles.vanGlass} />
+        <rect x="6" y="100" width="300" height="10" className={styles.vanStripe} />
+        <circle cx="62" cy="120" r="18" className={styles.vanTire} />
+        <circle cx="62" cy="120" r="7" className={styles.vanHub} />
+        <circle cx="258" cy="120" r="18" className={styles.vanTire} />
+        <circle cx="258" cy="120" r="7" className={styles.vanHub} />
+        {/* The logo on the side */}
+        <g transform="translate(24 30) scale(1.45)">
+          <rect width="32" height="32" rx="8" className={styles.markTile} />
+          <path d="M7 17 16 9l9 8" className={styles.markLine} />
+          <path d="M8.5 23c2.5-2.4 5-2.4 7.5 0s5 2.4 7.5 0" className={styles.markLine} />
+        </g>
+        <text x="80" y="56" className={styles.vanName}>
+          {brand.name.toUpperCase()}
+        </text>
+        <text x="81" y="72" className={styles.vanLine}>
+          {brand.line.toUpperCase()}
+        </text>
+        <text x="81" y="90" className={styles.vanPhone}>
+          {brand.phone}
+        </text>
+      </svg>
+
+      <div className={styles.bizCard}>
+        <span className={styles.bizBrand}>
+          <Mark />
+          <Wordmark />
+        </span>
+        <span className={styles.bizPerson}>
+          <strong>{a.card.name}</strong>
+          <span>{a.card.role}</span>
+        </span>
+        <span className={styles.bizPhone}>
+          <TbPhone />
+          {brand.phone}
+        </span>
+      </div>
+
+      <span className={styles.appliedTag}>
+        <TbPrinter />
+        {a.tag}
+      </span>
     </div>
   );
 }

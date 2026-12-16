@@ -175,6 +175,53 @@
   color: var(--ink-muted);
 }
 
+/* The last cell on a pick: more clients, named but not shown */
+.moreCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: 16px 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-card);
+  box-shadow: var(--shadow-lift);
+}
+
+.moreHeading {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.moreList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.moreList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.moreList svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--brand-text);
+}
+
 @media (min-width: 640px) {
   .grid {
     gap: 24px 20px;
@@ -185,6 +232,10 @@
   }
 
   .industry {
+    font-size: 14px;
+  }
+
+  .moreList li {
     font-size: 14px;
   }
 }
