@@ -225,7 +225,7 @@ export const resources: Resource[] = [
       source: "Google, 2016",
       url: "https://www.thinkwithgoogle.com/marketing-strategies/app-and-mobile/mobile-search-trends-consumers-to-stores/",
     },
-    status: "soon",
+    status: "live",
   },
   {
     id: "lead-tracker",

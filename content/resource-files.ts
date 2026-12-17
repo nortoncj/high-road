@@ -14,5 +14,5 @@ export const resourceFiles: Record<string, string> = {
   "lead-tracker": "/downloads/lead-tracker.xlsx",
   "launch-checklist": "/downloads/new-website-launch-checklist.pdf",
   "review-templates": "/downloads/review-templates.pdf",
-  // "service-page-template": "/downloads/service-page-outline.pdf",
+  "service-page-template": "/downloads/service-page-outline.pdf",
 };
