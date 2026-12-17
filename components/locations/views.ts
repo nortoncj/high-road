@@ -13,6 +13,10 @@ export type LocationCardView = {
   /** "Tarpon Springs, FL" */
   place: string;
   county: string;
+  /** "FL" */
+  state: string;
+  /** "27.9506, -82.4572", or null to sit in the middle of the state on the map. */
+  pin: string | null;
   line: string | null;
   image: Img | null;
   /** "2 local projects", or null with none. */
@@ -30,6 +34,8 @@ export function toLocationCardView(l: Location): LocationCardView {
     name: l.name,
     place: placeName(l),
     county: l.county,
+    state: l.state,
+    pin: l.mapPin ?? null,
     line: l.line,
     image: toImg(l.image, { width: 640, aspect: 4 / 3, alt: "" }),
     workLabel: l.work.length ? locationBrowser.localWork(l.work.length) : null,

@@ -43,7 +43,7 @@ function Frontendlayout({
           loading it twice downloaded the same 177 KB again and doubled page views.
           This lives in <head>, not <body>: PostHog injects its extension scripts before the first
           `body > script` ahead of hydration, which would land on top of a React-rendered script
-          there and cause a mismatch.
+          there and cause a mismatch. Keep every script the layout renders in <head>.
         */}
         {/* eslint-disable-next-line @next/next/next-script-for-ga -- <GoogleTagManager> loads right after hydration, the cost this avoids. */}
         <script
@@ -82,10 +82,11 @@ function Frontendlayout({
           `,
           }}
         />
+        {/* The business and the website, on every page. Page-level schema points at these by @id.
+            In <head> for the same PostHog reason as above: no React-rendered `body > script`. */}
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(siteJsonLd)} />
       </head>
       <body className="min-h-full flex flex-col">
-        {/* The business and the website, on every page. Page-level schema points at these by @id. */}
-        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(siteJsonLd)} />
         <TopNav />
         <div>{children}</div>
         <Footer />

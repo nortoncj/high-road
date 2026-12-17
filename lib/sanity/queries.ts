@@ -138,7 +138,7 @@ export const FEED_QUERY = `{
 const LOCAL_WORK = `*[_type == "caseStudy" && defined(slug.current) && (references(^._id) || _id in coalesce(^.caseStudies[]._ref, []))]`;
 
 export const LOCATIONS_QUERY = `*[_type == "location" && defined(slug.current)] | ${LOCATION_ORDER}{
-  _id, name, state, county, line,
+  _id, name, state, county, line, mapPin,
   "slug": slug.current,
   "image": image${IMAGE},
   "industries": industries[defined(@->slug.current)]->name,

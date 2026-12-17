@@ -39,8 +39,8 @@ export function TopNav() {
           <Image
             src={site.logo.onDark}
             alt="Webtech Ninjas"
-            width={700}
-            height={38}
+            width={848}
+            height={80}
             className={styles.mark}
             priority
           />

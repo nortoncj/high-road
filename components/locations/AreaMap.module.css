@@ -1,0 +1,267 @@
+/* /service-areas: the US map with a pulsing dot on every area, and the same areas by state. */
+
+.section {
+  padding-block: var(--section-y) 0;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 760px;
+  margin-bottom: 32px;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(32px, 5.5vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.layout {
+  display: grid;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ---------- Map ---------- */
+
+.frame {
+  padding: clamp(12px, 3vw, 32px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-rest);
+}
+
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.state,
+.served {
+  stroke: var(--surface-card);
+  stroke-width: 1px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.state {
+  fill: var(--surface-sunken);
+}
+
+.served {
+  fill: var(--brand-tint);
+  stroke: var(--brand-tint-border);
+}
+
+.pin {
+  cursor: pointer;
+  outline: none;
+}
+
+.dot,
+.pulse {
+  fill: var(--brand);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.dot {
+  stroke: var(--surface-card);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+  transition: transform var(--dur-base) var(--ease-settle);
+}
+
+/* Each dot starts at a different point in the beat, so they don't throb in unison */
+.pulse {
+  opacity: 0;
+  animation: pulse 2.6s var(--ease-settle) infinite;
+  animation-delay: calc(var(--i, 0) * -430ms);
+  pointer-events: none;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(3.6);
+  }
+}
+
+.hit {
+  fill: transparent;
+}
+
+.label {
+  font-family: var(--font-text);
+  font-weight: 700;
+  font-size: 17px;
+  fill: var(--ink);
+  /* A halo in the card color keeps the name readable over borders and other dots */
+  paint-order: stroke;
+  stroke: var(--surface-card);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-quick) ease;
+}
+
+.pin:hover .dot {
+  transform: scale(1.35);
+  fill: var(--brand-hover);
+}
+
+.pin:hover .label {
+  opacity: 1;
+}
+
+/* ---------- Areas by state ---------- */
+
+.states {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.group {
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+}
+
+.stateName {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.count {
+  min-width: 26px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--brand-tint);
+  color: var(--brand-text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.towns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.town {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    border-color var(--dur-quick) ease,
+    background-color var(--dur-quick) ease;
+}
+
+.town:hover {
+  border-color: var(--brand);
+  background: var(--brand-tint);
+}
+
+.town:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.townDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+/* The map shrinks to a third of its size on a phone; the dots and the area around them don't */
+@media (max-width: 639px) {
+  .dot,
+  .pulse {
+    r: 13px;
+  }
+
+  .hit {
+    r: 30px;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1079px) {
+  .states {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .layout {
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+  }
+
+  /* A long list scrolls beside the map instead of pushing the page down */
+  .states {
+    max-height: 560px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+    opacity: 0.25;
+    transform: scale(2);
+  }
+
+  .dot,
+  .label,
+  .town {
+    transition: none;
+  }
+}

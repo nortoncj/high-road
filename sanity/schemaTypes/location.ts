@@ -46,6 +46,21 @@ export default defineType({
       validation: (rule) => rule.required().max(40),
     }),
     defineField({
+      name: "mapPin",
+      title: "Map pin",
+      type: "string",
+      group: "card",
+      description:
+        "Where the dot goes on the map at /service-areas. In Google Maps, right-click the town and click the numbers at the top to copy them, then paste here, e.g. 27.9506, -82.4572. Blank puts the dot in the middle of the state.",
+      validation: (rule) =>
+        rule.custom((value) => {
+          if (!value) return true;
+          const m = value.match(/^\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*$/);
+          if (!m) return "Paste it as latitude, longitude, e.g. 27.9506, -82.4572";
+          return Math.abs(Number(m[1])) <= 90 && Math.abs(Number(m[2])) <= 180 ? true : "Those numbers aren't on the map";
+        }),
+    }),
+    defineField({
       name: "slug",
       title: "Slug",
       type: "slug",

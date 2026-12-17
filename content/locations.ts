@@ -19,6 +19,16 @@ export const locationsHero = {
   body: "I build for the trades and local businesses of Florida's Gulf Coast, from Tarpon Springs to Sarasota. Pick your town to see the work I've done nearby and the industries I serve there.",
 };
 
+/** The map of the US on /service-areas: one pulsing dot per area. */
+export const locationMap = {
+  eyebrow: "On the map",
+  heading: "Based in Tampa Bay, building for businesses across the country",
+  body: (areas: number, states: number) =>
+    `${areas} service ${areas === 1 ? "area" : "areas"} in ${states} ${states === 1 ? "state" : "states"}, and I work remotely with businesses anywhere else. Pick a town to see the work I've done there.`,
+  mapLabel: (places: string) => `Map of the United States with a dot on each service area: ${places}.`,
+  listLabel: "Service areas by state",
+};
+
 export const locationBrowser = {
   eyebrow: "Pick your town",
   heading: "Where I work",

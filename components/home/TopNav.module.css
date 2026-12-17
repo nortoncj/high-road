@@ -34,7 +34,8 @@
 
 .mark {
   width: 250px;
-  height: 30px;
+  /* The wordmark's own shape (848 x 80); a fixed height boxed it and Next warned on every page */
+  height: auto;
   display: block;
 }
 

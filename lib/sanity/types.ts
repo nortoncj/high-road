@@ -189,6 +189,8 @@ export type Location = {
   county: string;
   slug: string;
   line: string | null;
+  /** "27.9506, -82.4572", pasted from Google Maps. */
+  mapPin: string | null;
   image: SanityImage | null;
   /** Industry names picked in the Studio. */
   industries: string[] | null;
@@ -198,7 +200,7 @@ export type Location = {
 
 export type LocalCaseStudy = IndustryCaseStudy & { industry: IndustryLink | null };
 
-export type LocationDetail = Omit<Location, "industries" | "work"> & {
+export type LocationDetail = Omit<Location, "industries" | "work" | "mapPin"> & {
   updatedAt: string;
   eyebrow: string | null;
   headline: string | null;

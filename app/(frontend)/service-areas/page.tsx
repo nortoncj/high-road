@@ -1,5 +1,5 @@
 import { locationsCta, locationsHero, locationsMeta } from "@/content/locations";
-import { AlsoServing, LocationBrowser, toLocationCardView } from "@/components/locations";
+import { AlsoServing, AreaMap, LocationBrowser, toLocationCardView } from "@/components/locations";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { PageHero } from "@/components/ui/PageHero";
 import { getLocations } from "@/lib/sanity/data";
@@ -37,6 +37,7 @@ export default async function ServiceAreasPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
       <PageHero id="areas-hero-heading" {...locationsHero} />
+      <AreaMap areas={areas} />
       <LocationBrowser areas={areas} />
       <AlsoServing areas={areas} />
       <CtaBand id="areas-cta" {...locationsCta} />
