@@ -40,7 +40,7 @@ export const contactForm = {
    * with the lead as proof, so edit freely; old leads keep what they saw.
    */
   smsConsent:
-    "Yes, you can text me about my message and project. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help. [Text and email terms](/terms) · [Privacy policy](/privacy)",
+    "Yes, WebTech Ninjas can text me about my message and project. Message frequency varies. Msg & data rates may apply. Reply STOP to opt out, HELP for help. [Text and email terms](/terms) · [Privacy policy](/privacy)",
   website: {
     label: "Agency website",
     optional: "optional",
